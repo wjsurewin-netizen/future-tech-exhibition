@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>首页 · 未来科技展览</title>
+    <link rel="icon" type="image/svg+xml" href="images/brand-mark.svg" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/main.js" defer></script>
+  </head>
+  <body class="home" data-page="index">
+    <header class="site-header over-hero">
+      <div class="header-inner">
+        <a class="site-logo" href="index.html"><img src="images/brand-mark.svg" alt="" width="32" height="32">未来科技展览</a>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-controls="site-nav" aria-expanded="false">菜单</button>
+        <nav class="site-nav" id="site-nav" aria-label="主导航">
+          <ul>
+            <li><a href="index.html" class="active">首页</a></li>
+            <li>
+              <a href="exhibits.html">展品 ▾</a>
+              <ul class="sub-nav">
+                <li><a href="zone-ai.html">人工智能</a></li>
+                <li><a href="zone-space.html">航空航天</a></li>
+              </ul>
+            </li>
+            <li>
+              <a href="visit.html">服务 ▾</a>
+              <ul class="sub-nav">
+                <li><a href="visit.html">预约参观</a></li>
+                <li><a href="guide.html">参观指南</a></li>
+                <li><a href="news.html">展览动态</a></li>
+                <li><a href="quiz.html">趣味科技倾向测试</a></li>
+                <li><a href="feedback.html">观众留言</a></li>
+              </ul>
+            </li>
+            <li><a href="about.html">关于</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero-carousel" aria-label="首页焦点展板轮播">
+        <div class="board hero-slide active board-rocket">
+          <video
+            id="hero-video"
+            src="video/spacex-crs34-hero.mp4"
+            poster="images/spacex-crs34-hero.jpg"
+            muted
+            autoplay
+            playsinline
+          ></video>
+          <div class="board-head">
+            <h1>
+              <img class="spacex-wordmark" src="images/spacex-wordmark.svg" alt="SpaceX">
+              <span class="rocket-title">可回收火箭</span>
+            </h1>
+            <p class="board-sub">
+              实拍 Falcon 9 火箭点火升空，随后助推器垂直返回着陆。
+            </p>
+          </div>
+          <div class="board-actions">
+            <a class="btn btn-dark" href="exhibits.html?cat=航空航天"
+              >查看展品</a
+            >
+            <a class="btn btn-light" href="visit.html">预约参观</a>
+          </div>
+        </div>
+
+        <div class="board hero-slide board-driving">
+          <div class="board-head">
+            <h2>智能辅助驾驶</h2>
+            <p class="board-sub">车窗外的路，在中控屏上是什么样？</p>
+          </div>
+          <div class="board-actions">
+            <a class="btn btn-dark" href="zone-ai.html#driving"
+              >查看展品</a
+            >
+            <a class="btn btn-light" href="visit.html">预约参观</a>
+          </div>
+        </div>
+
+        <div class="board hero-slide board-robot" data-nav="dark">
+          <div class="board-head">
+            <h2>宇树 G1 人形机器人</h2>
+            <p class="board-sub">观察人形机器人行走与保持平衡的动作。</p>
+          </div>
+          <div class="board-actions">
+            <a class="btn btn-dark" href="exhibits.html?cat=人工智能"
+              >查看展品</a
+            >
+            <a class="btn btn-light" href="visit.html">预约参观</a>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          class="carousel-arrow carousel-prev"
+          id="hero-prev"
+          aria-label="上一张"
+        >
+          <span aria-hidden="true"></span>
+        </button>
+        <button
+          type="button"
+          class="carousel-arrow carousel-next"
+          id="hero-next"
+          aria-label="下一张"
+        >
+          <span aria-hidden="true"></span>
+        </button>
+
+        <div class="carousel-dots" id="hero-dots" aria-label="轮播切换点">
+          <button
+            type="button"
+            class="carousel-dot active"
+            aria-label="第 1 屏视频"
+          ></button>
+          <button
+            type="button"
+            class="carousel-dot"
+            aria-label="第 2 屏：智能辅助驾驶"
+          ></button>
+          <button
+            type="button"
+            class="carousel-dot"
+            aria-label="第 3 屏图片"
+          ></button>
+        </div>
+      </section>
+
+      <section class="home-discover" aria-label="探索展区">
+        <div class="home-section-heading">
+          <h2>探索展区</h2>
+          <p>从芯片到火箭，挑一个方向开始参观。</p>
+        </div>
+        <div class="home-card-row">
+          <article class="home-card home-card-ai">
+            <div class="home-card-text">
+              <h3>人工智能 · 图形芯片</h3>
+              <p>近距离看看 NVIDIA GeForce RTX 3090 的 GPU 芯片。</p>
+            </div>
+            <div class="home-card-actions">
+              <a class="btn btn-light" href="zone-ai.html">进入展区</a>
+              <a class="btn btn-dark" href="exhibits.html?cat=人工智能"
+                >查看展品</a
+              >
+            </div>
+          </article>
+          <article class="home-card home-card-space home-card-last">
+            <div class="home-card-text">
+              <h3>航空航天</h3>
+              <p>一起了解载人航天与可回收火箭。</p>
+            </div>
+            <div class="home-card-actions">
+              <a class="btn btn-light" href="zone-space.html">进入展区</a>
+              <a class="btn btn-dark" href="exhibits.html?cat=航空航天"
+                >查看展品</a
+              >
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="home-feature" aria-label="机器人专题">
+        <div class="home-feature-inner">
+          <div class="home-feature-copy">
+            <h2>Tesla Optimus</h2>
+            <p>从人形结构到灵巧手，认识 Tesla Bot 的设计方向与应用设想。</p>
+            <a class="btn btn-dark" href="exhibits.html?cat=人工智能"
+              >查看展品</a
+            >
+          </div>
+          <div
+            class="home-feature-photo"
+            role="img"
+            aria-label="Tesla Optimus 人形机器人"
+          ></div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">未来科技展览 · 学生课程期末展示</footer>
+  </body>
+</html>

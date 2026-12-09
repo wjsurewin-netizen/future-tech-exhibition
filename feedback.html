@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>观众留言 · 未来科技展览</title>
+  <link rel="icon" type="image/svg+xml" href="images/brand-mark.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body data-page="feedback">
+<header class="site-header">
+  <div class="header-inner">
+    <a class="site-logo" href="index.html"><img src="images/brand-mark.svg" alt="" width="32" height="32">未来科技展览</a>
+    <button type="button" class="menu-toggle" id="menu-toggle" aria-controls="site-nav" aria-expanded="false">菜单</button>
+    <nav class="site-nav" id="site-nav" aria-label="主导航">
+      <ul>
+        <li><a href="index.html">首页</a></li>
+        <li>
+          <a href="exhibits.html">展品 ▾</a>
+          <ul class="sub-nav">
+            <li><a href="zone-ai.html">人工智能</a></li>
+            <li><a href="zone-space.html">航空航天</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="visit.html" class="active">服务 ▾</a>
+          <ul class="sub-nav">
+            <li><a href="visit.html">预约参观</a></li>
+            <li><a href="guide.html">参观指南</a></li>
+            <li><a href="news.html">展览动态</a></li>
+            <li><a href="quiz.html">趣味科技倾向测试</a></li>
+            <li><a href="feedback.html" class="active">观众留言</a></li>
+          </ul>
+        </li>
+        <li><a href="about.html">关于</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-intro">
+    <h1>观众留言</h1>
+    <p>逛完展厅或者做完科技小测试后，可以在这里顺手留一句观展感受。当前仅在页面内临时展示，刷新后会恢复默认内容。</p>
+  </section>
+
+  <section class="visit-wrap">
+    <form id="feedback-form" class="visit-form">
+      <div class="form-row">
+        <label>留言人姓名
+          <input name="author" type="text" required maxlength="20" placeholder="请输入你的姓名或昵称">
+        </label>
+      </div>
+      <div class="form-row">
+        <label>留言内容
+          <textarea name="content" rows="3" required maxlength="120" placeholder="说说最喜欢哪个展区，或者希望补充什么内容"></textarea>
+        </label>
+      </div>
+      <div class="form-submit">
+        <button type="submit" class="btn btn-dark">发布留言</button>
+      </div>
+      <p id="feedback-message" class="status-msg"></p>
+    </form>
+
+    <h2 class="records-head">留言列表</h2>
+    <div id="feedback-list"></div>
+  </section>
+</main>
+
+<footer class="site-footer">未来科技展览 · 学生课程期末展示</footer>
+</body>
+</html>

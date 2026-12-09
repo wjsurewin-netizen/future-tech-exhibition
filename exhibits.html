@@ -1,0 +1,280 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>展品 · 未来科技展览</title>
+    <link rel="icon" type="image/svg+xml" href="images/brand-mark.svg" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="js/main.js" defer></script>
+  </head>
+  <body data-page="exhibits">
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="site-logo" href="index.html"><img src="images/brand-mark.svg" alt="" width="32" height="32">未来科技展览</a>
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-controls="site-nav" aria-expanded="false">菜单</button>
+        <nav class="site-nav" id="site-nav" aria-label="主导航">
+          <ul>
+            <li><a href="index.html">首页</a></li>
+            <li>
+              <a href="exhibits.html" class="active">展品 ▾</a>
+              <ul class="sub-nav">
+                <li><a href="zone-ai.html">人工智能</a></li>
+                <li><a href="zone-space.html">航空航天</a></li>
+              </ul>
+            </li>
+            <li>
+              <a href="visit.html">服务 ▾</a>
+              <ul class="sub-nav">
+                <li><a href="visit.html">预约参观</a></li>
+                <li><a href="guide.html">参观指南</a></li>
+                <li><a href="news.html">展览动态</a></li>
+                <li><a href="quiz.html">趣味科技倾向测试</a></li>
+                <li><a href="feedback.html">观众留言</a></li>
+              </ul>
+            </li>
+            <li><a href="about.html">关于</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <section class="page-intro">
+        <h1>展品介绍</h1>
+        <p>
+          在人工智能和航空航天两个展区中，按分类浏览或输入关键词查找展品。
+        </p>
+      </section>
+
+      <section class="exhibit-controls">
+        <div class="filters" aria-label="展品分类">
+          <button
+            type="button"
+            class="btn btn-light btn-sm active"
+            data-filter="全部"
+          >
+            全部
+          </button>
+          <button
+            type="button"
+            class="btn btn-light btn-sm"
+            data-filter="人工智能"
+          >
+            人工智能
+          </button>
+          <button
+            type="button"
+            class="btn btn-light btn-sm"
+            data-filter="航空航天"
+          >
+            航空航天
+          </button>
+        </div>
+        <div class="search-row">
+          <input
+            id="search-input"
+            type="text"
+            placeholder="输入关键词，如：机器人、神舟、SpaceX、芯片"
+          />
+        </div>
+      </section>
+
+      <section class="exhibit-list" id="exhibit-list">
+        <article class="exhibit-row" data-category="人工智能">
+          <div class="exhibit-media">
+            <img
+              src="images/nvidia-rtx-3090-chip.jpg"
+              alt="NVIDIA GeForce RTX 3090 GPU 芯片实拍"
+            />
+          </div>
+          <div class="exhibit-info">
+            <span class="exhibit-tag">人工智能</span>
+            <h2>NVIDIA 图形芯片</h2>
+            <p class="exhibit-desc">
+              通过 GeForce RTX 3090 的 GPU
+              芯片实拍图，观察图形处理器的封装和周围电路。
+            </p>
+            <button type="button" class="btn btn-light btn-sm detail-btn">
+              查看详情
+            </button>
+            <div class="exhibit-detail">
+              <p>
+                这张图片展示的是 GeForce RTX 3090 所用的 GA102
+                图形处理器。可以从芯片表面标识与电路板细节认识显卡的核心部件。
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="exhibit-row reverse" data-category="人工智能">
+          <div class="exhibit-media">
+            <img
+              class="robot-product-photo"
+              src="images/unitree-g1.jpg"
+              alt="宇树 G1 人形机器人"
+            />
+          </div>
+          <div class="exhibit-info">
+            <span class="exhibit-tag">人工智能 · 机器人</span>
+            <h2>宇树 G1 人形机器人</h2>
+            <p class="exhibit-desc">
+              了解 G1 的人形结构和动作控制，观察它如何协调身体保持平衡。
+            </p>
+            <button type="button" class="btn btn-light btn-sm detail-btn">
+              查看详情
+            </button>
+            <div class="exhibit-detail">
+              <p>
+                宇树科技将 G1
+                设计为具备灵活关节运动能力的人形机器人。图片展示了机器人的外观和双足结构。
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="exhibit-row" data-category="航空航天">
+          <div class="exhibit-media">
+            <img
+              src="images/rocket.jpg"
+              alt="两枚 Falcon Heavy 侧助推器垂直降落"
+            />
+          </div>
+          <div class="exhibit-info">
+            <span class="exhibit-tag">航空航天</span>
+            <h2>
+              <img class="spacex-wordmark" src="images/spacex-wordmark.svg" alt="SpaceX">
+              <span class="rocket-title">可回收火箭</span>
+            </h2>
+            <p class="exhibit-desc">
+              这张 SpaceX 可回收火箭照片拍下了两枚 Falcon Heavy 侧助推器垂直降落的瞬间，可以看到展开的着陆腿和尾部的喷焰。
+            </p>
+            <button type="button" class="btn btn-light btn-sm detail-btn">
+              查看详情
+            </button>
+            <div class="exhibit-detail">
+              <p>
+                左侧助推器接近地面，右侧助推器仍在空中。可以对比两枚助推器的高度、喷焰和着陆腿。
+              </p>
+              <p>
+                首页视频：<a
+                  href="https://commons.wikimedia.org/wiki/File:NASA%27s_SpaceX_34th_Commercial_Resupply_Services_Mission_Launch_(KSC-20260515-MH-SPX01-0001-SpaceX_CRS_34_Launch_SLC_40-M21111).webm"
+                  >NASA CRS-34 发射与助推器回收实拍</a
+                >，公有领域素材，已去掉片头说明页并剪为约 23.7 秒。
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="exhibit-row reverse" data-category="航空航天">
+          <div class="exhibit-media">
+            <img
+              src="images/space.jpg"
+              alt="近地轨道视角下的地球云层与航天器局部"
+            />
+          </div>
+          <div class="exhibit-info">
+            <span class="exhibit-tag">航空航天</span>
+            <h2>神舟二十四号与轨道观测</h2>
+            <p class="exhibit-desc">
+              借一张 NASA 轨道照片，观察海面上空的云带和弧形地平线。
+            </p>
+            <button type="button" class="btn btn-light btn-sm detail-btn">
+              查看详情
+            </button>
+            <div class="exhibit-detail">
+              <p>
+                据<a
+                  href="https://www.cmse.gov.cn/xwzx/202611/t20261125_57891.html"
+                  >中国载人航天官方网站</a
+                >，神舟二十四号于 2026 年 11 月 25
+                日发射并进入预定轨道。用于说明轨道视角的<a
+                  href="https://unsplash.com/photos/view-of-earth-and-satellite-yZygONrUBe8"
+                  >NASA 照片</a>发表于 2015 年。
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="exhibit-row" data-category="人工智能">
+          <div class="exhibit-media">
+            <img
+              src="images/tesla-optimus.png"
+              alt="Tesla Optimus 人形机器人"
+            />
+          </div>
+          <div class="exhibit-info">
+            <span class="exhibit-tag">人工智能 · 机器人</span>
+            <h2>Tesla Optimus</h2>
+            <p class="exhibit-desc">
+              认识 Tesla Bot 的人形结构与灵巧手，了解其面向日常任务的设计方向。
+            </p>
+            <button type="button" class="btn btn-light btn-sm detail-btn">
+              查看详情
+            </button>
+            <div class="exhibit-detail">
+              <p>
+                Optimus 是 Tesla
+                的人形机器人项目。这张官方图片展示了机器人与人互动的场景，可结合外观观察它的手臂和双腿结构。
+              </p>
+            </div>
+          </div>
+        </article>
+
+        <article class="exhibit-row reverse" data-category="人工智能">
+          <div class="exhibit-media">
+            <img
+              src="images/brain-computer-interface.jpg"
+              alt="佩戴脑电帽的参与者进行脑机接口实验"
+            />
+          </div>
+          <div class="exhibit-info">
+            <span class="exhibit-tag">人工智能</span>
+            <h2>脑机接口实验</h2>
+            <p class="exhibit-desc">
+              观察脑电信号的采集与分析，了解人如何尝试用脑电控制屏幕光标。
+            </p>
+            <button type="button" class="btn btn-light btn-sm detail-btn">
+              查看详情
+            </button>
+            <div class="exhibit-detail">
+              <p>
+                照片中，参与者佩戴脑电采集帽；右侧屏幕记录脑电活动，中间屏幕显示控制目标。脑机接口研究如何将采集到的信号转换为计算机指令。
+              </p>
+              <p>
+                图片：<a
+                  href="https://commons.wikimedia.org/wiki/File:Brain-computer_interface_experiment.jpg"
+                  >Laurens R. Krol / Wikimedia Commons</a
+                >，按
+                <a href="https://creativecommons.org/licenses/by/4.0/"
+                  >CC BY 4.0</a
+                >
+                使用。
+              </p>
+            </div>
+          </div>
+        </article>
+        <article class="exhibit-row" data-category="人工智能">
+          <div class="exhibit-media">
+            <img src="images/tesla-fsd.jpg" alt="Tesla FSD 行驶片段截图" />
+          </div>
+          <div class="exhibit-info">
+            <span class="exhibit-tag">人工智能</span>
+            <h2>智能辅助驾驶</h2>
+            <p class="exhibit-desc">车怎样感知道路？观看 Tesla FSD 片段，再看看华为乾崑 ADS 的案例。</p>
+            <button type="button" class="btn btn-light btn-sm detail-btn">查看详情</button>
+            <div class="exhibit-detail">
+              <a class="btn btn-dark btn-sm" href="zone-ai.html#driving">查看展品</a>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <p id="no-results" class="empty-tip">
+        没有找到符合条件的展品，换个关键词试试看。
+      </p>
+    </main>
+
+    <footer class="site-footer">未来科技展览 · 学生课程期末展示</footer>
+  </body>
+</html>

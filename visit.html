@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>预约参观 · 未来科技展览</title>
+  <link rel="icon" type="image/svg+xml" href="images/brand-mark.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body data-page="visit">
+<header class="site-header">
+  <div class="header-inner">
+    <a class="site-logo" href="index.html"><img src="images/brand-mark.svg" alt="" width="32" height="32">未来科技展览</a>
+    <button type="button" class="menu-toggle" id="menu-toggle" aria-controls="site-nav" aria-expanded="false">菜单</button>
+    <nav class="site-nav" id="site-nav" aria-label="主导航">
+      <ul>
+        <li><a href="index.html">首页</a></li>
+        <li>
+          <a href="exhibits.html">展品 ▾</a>
+          <ul class="sub-nav">
+            <li><a href="zone-ai.html">人工智能</a></li>
+            <li><a href="zone-space.html">航空航天</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="visit.html" class="active">服务 ▾</a>
+          <ul class="sub-nav">
+            <li><a href="visit.html" class="active">预约参观</a></li>
+            <li><a href="guide.html">参观指南</a></li>
+            <li><a href="news.html">展览动态</a></li>
+            <li><a href="quiz.html">趣味科技倾向测试</a></li>
+            <li><a href="feedback.html">观众留言</a></li>
+          </ul>
+        </li>
+        <li><a href="about.html">关于</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-intro">
+    <h1>预约参观</h1>
+    <p>本页提供参观预约演示。记录仅保存在当前浏览器中，提交后可在下方查看或取消。</p>
+  </section>
+
+  <section class="visit-wrap">
+    <form id="visit-form" class="visit-form">
+      <div class="form-row">
+        <div class="form-col">
+          <label>参观人姓名
+            <input name="visitor" type="text" required maxlength="20" placeholder="请输入姓名">
+          </label>
+        </div>
+        <div class="form-col-right">
+          <label>参观展区
+            <select name="zone" required>
+              <option value="全馆通览">全馆通览</option>
+              <option value="人工智能">人工智能</option>
+              <option value="航空航天">航空航天</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="form-col">
+          <label>参观日期
+            <input name="day" type="date" required>
+          </label>
+        </div>
+        <div class="form-col-right">
+          <label>参观时段
+            <select name="slot" required>
+              <option value="">请选择时段</option>
+              <option value="上午 09:30-11:30">上午 09:30-11:30</option>
+              <option value="下午 14:00-16:30">下午 14:00-16:30</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="form-submit">
+        <button type="submit" class="btn btn-dark">提交预约</button>
+      </div>
+      <p id="visit-message" class="status-msg"></p>
+    </form>
+
+    <h2 class="records-head">预约记录</h2>
+    <div id="visit-records"></div>
+  </section>
+</main>
+
+<footer class="site-footer">未来科技展览 · 学生课程期末展示</footer>
+</body>
+</html>

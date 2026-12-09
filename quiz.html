@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>趣味科技倾向测试 · 未来科技展览</title>
+  <link rel="icon" type="image/svg+xml" href="images/brand-mark.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body data-page="quiz">
+<header class="site-header">
+  <div class="header-inner">
+    <a class="site-logo" href="index.html"><img src="images/brand-mark.svg" alt="" width="32" height="32">未来科技展览</a>
+    <button type="button" class="menu-toggle" id="menu-toggle" aria-controls="site-nav" aria-expanded="false">菜单</button>
+    <nav class="site-nav" id="site-nav" aria-label="主导航">
+      <ul>
+        <li><a href="index.html">首页</a></li>
+        <li>
+          <a href="exhibits.html">展品 ▾</a>
+          <ul class="sub-nav">
+            <li><a href="zone-ai.html">人工智能</a></li>
+            <li><a href="zone-space.html">航空航天</a></li>
+          </ul>
+        </li>
+        <li>
+          <a href="visit.html" class="active">服务 ▾</a>
+          <ul class="sub-nav">
+            <li><a href="visit.html">预约参观</a></li>
+            <li><a href="guide.html">参观指南</a></li>
+            <li><a href="news.html">展览动态</a></li>
+            <li><a href="quiz.html" class="active">趣味科技倾向测试</a></li>
+            <li><a href="feedback.html">观众留言</a></li>
+          </ul>
+        </li>
+        <li><a href="about.html">关于</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="page-intro">
+    <h1>趣味科技倾向测试</h1>
+    <p>选完下面五道小题，看看你逛展时最可能先停在哪一块。</p>
+  </section>
+
+  <section class="quiz-wrap">
+    <form id="quiz-form">
+      <div class="quiz-item">
+        <h2>1. 周末来逛展览，一进门你最先往哪边走？</h2>
+        <label class="quiz-option"><input type="radio" name="q0" value="ai"> 先看图形芯片和脑机接口图片</label>
+        <label class="quiz-option"><input type="radio" name="q0" value="space"> 先看双助推器降落和近地轨道图片</label>
+        <label class="quiz-option"><input type="radio" name="q0" value="robot"> 先看宇树 G1 和 Tesla Optimus</label>
+        <label class="quiz-option"><input type="radio" name="q0" value="all"> 先拿张导览图把每个区走一遍</label>
+      </div>
+
+      <div class="quiz-item">
+        <h2>2. 平时刷科技新闻，哪类标题最容易让你点进去？</h2>
+        <label class="quiz-option"><input type="radio" name="q1" value="ai"> 图形芯片和脑电信号如何处理信息</label>
+        <label class="quiz-option"><input type="radio" name="q1" value="space"> 两枚助推器垂直降落的画面</label>
+        <label class="quiz-option"><input type="radio" name="q1" value="robot"> 宇树 G1 与 Tesla Optimus 的外观对比</label>
+        <label class="quiz-option"><input type="radio" name="q1" value="all"> 几项常见技术合在一起做出的新产品</label>
+      </div>
+
+      <div class="quiz-item">
+        <h2>3. 这学期如果要选一门动手课，你更想做哪种小作品？</h2>
+        <label class="quiz-option"><input type="radio" name="q2" value="ai"> 搭一个能帮自己整理课堂笔记的小工具</label>
+        <label class="quiz-option"><input type="radio" name="q2" value="space"> 用软件算一遍卫星绕地飞行的轨道参数</label>
+        <label class="quiz-option"><input type="radio" name="q2" value="robot"> 焊一块控制板让小车按路线自己避障</label>
+        <label class="quiz-option"><input type="radio" name="q2" value="all"> 和不同专业的同学一起拼一套完整方案</label>
+      </div>
+
+      <div class="quiz-item">
+        <h2>4. 浏览展品图片时，你更容易盯着什么细节看半天？</h2>
+        <label class="quiz-option"><input type="radio" name="q3" value="ai"> 芯片的封装和脑电记录波形</label>
+        <label class="quiz-option"><input type="radio" name="q3" value="space"> 图片中助推器展开的着陆腿</label>
+        <label class="quiz-option"><input type="radio" name="q3" value="robot"> 机械关节怎么转动、脚底怎么找平衡</label>
+        <label class="quiz-option"><input type="radio" name="q3" value="all"> 这套设备真放到生活里好不好上手</label>
+      </div>
+
+      <div class="quiz-item">
+        <h2>5. 离开页面前只收藏一张展品图片，你会选哪一张？</h2>
+        <label class="quiz-option"><input type="radio" name="q4" value="ai"> NVIDIA 图形芯片的近景照片</label>
+        <label class="quiz-option"><input type="radio" name="q4" value="space"> 两枚助推器垂直降落的照片</label>
+        <label class="quiz-option"><input type="radio" name="q4" value="robot"> 宇树 G1 的全身照片</label>
+        <label class="quiz-option"><input type="radio" name="q4" value="all"> 想把两类展品的图片都收藏起来</label>
+      </div>
+
+      <div class="quiz-actions">
+        <button type="submit" class="btn btn-dark">查看测试结果</button>
+        <button type="reset" class="btn btn-light" id="quiz-reset">重新选择</button>
+      </div>
+    </form>
+
+    <div id="quiz-result" class="quiz-result"></div>
+  </section>
+</main>
+
+<footer class="site-footer">未来科技展览 · 学生课程期末展示</footer>
+</body>
+</html>
