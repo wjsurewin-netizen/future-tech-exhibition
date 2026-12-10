@@ -92,21 +92,29 @@ textarea {
   margin-left: 0;
 }
 
-.site-nav a {
+.site-nav a,
+.site-nav .nav-parent {
   display: block;
   padding: 8px 2px;
   font-size: 14px;
   line-height: 20px;
   color: #5c5e62;
   border-bottom: 2px solid transparent;
+  border-top: 0;
+  border-right: 0;
+  border-left: 0;
+  background: transparent;
+  cursor: pointer;
   transition: color 0.2s, border-color 0.2s;
 }
 
-.site-nav a:hover {
+.site-nav a:hover,
+.site-nav .nav-parent:hover {
   color: #171a20;
 }
 
-.site-nav a.active {
+.site-nav a.active,
+.site-nav .nav-parent.active {
   color: #171a20;
   font-weight: bold;
   border-bottom: 2px solid #171a20;
@@ -130,7 +138,8 @@ textarea {
 }
 
 .site-nav li:hover > .sub-nav,
-.site-nav li:focus-within > .sub-nav {
+.site-nav li:focus-within > .sub-nav,
+.site-nav li.submenu-open > .sub-nav {
   opacity: 1;
   visibility: visible;
   max-height: 280px;
@@ -215,12 +224,15 @@ textarea {
 }
 
 .over-hero .site-logo,
-.over-hero .site-nav > ul > li > a {
+.over-hero .site-nav > ul > li > a,
+.over-hero .site-nav > ul > li > .nav-parent {
   color: inherit;
 }
 
 .over-hero .site-nav > ul > li > a.active,
-.over-hero .site-nav > ul > li > a:hover {
+.over-hero .site-nav > ul > li > a:hover,
+.over-hero .site-nav > ul > li > .nav-parent.active,
+.over-hero .site-nav > ul > li > .nav-parent:hover {
   border-bottom-color: currentColor;
 }
 
@@ -1104,13 +1116,15 @@ textarea {
     border-top: 1px solid #f0f0f0;
   }
 
-  .site-nav a {
+  .site-nav a,
+  .site-nav .nav-parent {
     padding: 10px 4px;
     font-size: 15px;
     border-bottom: none;
   }
 
-  .site-nav a.active {
+  .site-nav a.active,
+  .site-nav .nav-parent.active {
     border-bottom: none;
   }
 
@@ -1484,20 +1498,25 @@ textarea {
     border-top: 0;
   }
 
-  .site-nav a {
+  .site-nav a,
+  .site-nav .nav-parent {
     color: #171a20;
     text-shadow: none;
   }
 
   .over-hero .site-nav > ul > li > a,
   .over-hero .site-nav > ul > li > a.active,
-  .over-hero .site-nav > ul > li > a:hover {
+  .over-hero .site-nav > ul > li > a:hover,
+  .over-hero .site-nav > ul > li > .nav-parent,
+  .over-hero .site-nav > ul > li > .nav-parent.active,
+  .over-hero .site-nav > ul > li > .nav-parent:hover {
     color: #171a20;
     text-shadow: none;
   }
 
   .site-nav li:hover > .sub-nav,
   .site-nav li:focus-within > .sub-nav,
+  .site-nav li.submenu-open > .sub-nav,
   .sub-nav {
     display: none;
     max-height: none;

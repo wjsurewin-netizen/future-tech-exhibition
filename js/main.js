@@ -453,13 +453,9 @@ const initMobileNav = () => {
     }
   });
 
-  nav.querySelectorAll(":scope > ul > li > a").forEach((link) => {
+  nav.querySelectorAll(":scope > ul > li > .nav-parent").forEach((link) => {
     if (!link.nextElementSibling?.classList.contains("sub-nav")) return;
-    link.classList.add("nav-parent");
-    link.setAttribute("aria-expanded", "false");
-    link.addEventListener("click", (event) => {
-      if (window.innerWidth > 768) return;
-      event.preventDefault();
+    link.addEventListener("click", () => {
       const parent = link.parentElement;
       const opening = !parent.classList.contains("submenu-open");
       nav.querySelectorAll(".submenu-open").forEach((item) => item.classList.remove("submenu-open"));
@@ -509,7 +505,7 @@ const initFeedback = () => {
 };
 
 // 页面加载入口
-window.addEventListener("load", () => {
+document.addEventListener("DOMContentLoaded", () => {
   initMobileNav();
 
   switch (document.body.dataset.page) {
