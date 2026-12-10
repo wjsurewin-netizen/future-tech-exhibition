@@ -579,7 +579,7 @@ textarea {
   width: 56%;
   height: 76vh;
   border-radius: 12px;
-  background-image: url("../images/tesla-optimus.png");
+  background-image: url("../images/tesla-optimus.jpg");
   background-size: cover;
   background-position: center;
 }
@@ -755,6 +755,10 @@ textarea {
   font-size: 14px;
   line-height: 1.75;
   color: #5c5e62;
+}
+
+.exhibit-detail p + p {
+  margin-top: 8px;
 }
 
 .empty-tip {
@@ -1298,5 +1302,295 @@ textarea {
 
   .record-side {
     padding-top: 10px;
+  }
+}
+
+/* 展品书签避开固定页眉。 */
+.exhibit-row[id],
+#rocket-video {
+  scroll-margin-top: 80px;
+}
+
+.guide-quiz a,
+.news-wrap a:not(.btn) {
+  color: #171a20;
+  text-decoration: underline;
+}
+
+.form-note {
+  margin: 0 0 16px;
+  font-size: 13px;
+  color: #5c5e62;
+}
+
+.visit-summary {
+  overflow: hidden;
+  margin-top: 20px;
+}
+
+.summary-card {
+  float: left;
+  width: 48%;
+  padding: 20px 16px;
+  border: 1px solid #e5e5e5;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.summary-card + .summary-card {
+  float: right;
+}
+
+.summary-card h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.summary-card p {
+  margin: 0;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.count-all {
+  padding: 12px 0;
+  text-align: center;
+  color: #5c5e62;
+}
+
+.visit-details {
+  margin-top: 26px;
+}
+
+.visit-details summary {
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+.feedback-item small {
+  display: block;
+  margin-top: 10px;
+  color: #5c5e62;
+  font-size: 13px;
+}
+
+.feedback-item p {
+  color: #171a20;
+}
+
+.news-wrap {
+  width: 92%;
+  max-width: 900px;
+  margin: 0 auto 84px;
+}
+
+.news-lead {
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid #e5e5e5;
+}
+
+.news-lead img {
+  display: block;
+  width: 100%;
+  height: 330px;
+  object-fit: cover;
+}
+
+.news-lead-copy {
+  padding: 24px 28px 28px;
+}
+
+.news-lead h2,
+.news-small h2 {
+  margin: 0 0 8px;
+  font-size: 26px;
+}
+
+.news-lead p,
+.news-small p {
+  margin: 0 0 12px;
+  color: #5c5e62;
+}
+
+.news-small {
+  overflow: hidden;
+  margin-top: 30px;
+  padding-bottom: 30px;
+  border-bottom: 1px solid #e5e5e5;
+}
+
+.news-small img {
+  float: left;
+  width: 28%;
+  height: 130px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.news-small div {
+  float: right;
+  width: 68%;
+}
+
+.news-small h2 {
+  font-size: 21px;
+}
+
+@media (max-width: 768px) {
+  .menu-toggle {
+    border-radius: 999px;
+    padding: 6px 16px;
+  }
+
+  .site-nav {
+    display: block;
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    width: 100%;
+    padding: 8px 16px;
+    border: 1px solid #e5e5e5;
+    border-radius: 16px;
+    background-color: #fffffff2;
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    box-shadow: 0 12px 28px #171a2026;
+    color: #171a20;
+    text-shadow: none;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    pointer-events: none;
+    max-height: calc(100vh - 92px);
+    overflow-y: auto;
+    transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+  }
+
+  .site-nav.open,
+  .over-hero .site-nav.open {
+    display: block;
+    max-height: calc(100vh - 92px);
+    overflow-y: auto;
+    background-color: #fffffff2;
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .site-nav li:first-child {
+    border-top: 0;
+  }
+
+  .site-nav a {
+    color: #171a20;
+    text-shadow: none;
+  }
+
+  .over-hero .site-nav > ul > li > a,
+  .over-hero .site-nav > ul > li > a.active,
+  .over-hero .site-nav > ul > li > a:hover {
+    color: #171a20;
+    text-shadow: none;
+  }
+
+  .site-nav li:hover > .sub-nav,
+  .site-nav li:focus-within > .sub-nav,
+  .sub-nav {
+    display: none;
+    max-height: none;
+    opacity: 1;
+    visibility: visible;
+    position: static;
+    padding: 0 0 6px 12px;
+    border: 0;
+    background: transparent;
+    transition: none;
+  }
+
+  .site-nav .submenu-open > .sub-nav {
+    display: block;
+  }
+
+  .nav-chevron {
+    display: inline-block;
+    transition: transform 0.2s;
+  }
+
+  .submenu-open > a .nav-chevron {
+    transform: rotate(180deg);
+  }
+
+  .site-nav .sub-nav a {
+    padding: 10px 4px;
+  }
+
+  .form-row {
+    margin-bottom: 22px;
+  }
+
+  .form-col,
+  .form-col-right {
+    margin-bottom: 0;
+  }
+
+  .visit-form input[type="date"] {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    height: 44px;
+    margin: 8px 0 0;
+    padding: 0 12px;
+    text-align: center;
+    line-height: 44px;
+  }
+
+  .visit-form input[type="date"]::-webkit-date-and-time-value,
+  .visit-form input[type="date"]::-webkit-datetime-edit {
+    width: 100%;
+    min-height: 42px;
+    margin: 0;
+    padding: 0;
+    line-height: 42px;
+    text-align: center;
+  }
+
+  .visit-form input[type="date"]::-webkit-calendar-picker-indicator {
+    margin: 0;
+  }
+
+  .exhibit-row {
+    margin-bottom: 32px;
+  }
+
+  .exhibit-list + .page-intro {
+    padding-top: 0;
+  }
+
+  .news-lead img {
+    height: 220px;
+  }
+
+  .news-lead-copy {
+    padding: 20px;
+  }
+
+  .news-small img {
+    width: 30%;
+    height: 100px;
+  }
+
+  .news-small div {
+    width: 66%;
+  }
+}
+
+@media (max-width: 768px) and (prefers-reduced-motion: reduce) {
+  .site-nav,
+  .nav-chevron {
+    transition: none;
   }
 }

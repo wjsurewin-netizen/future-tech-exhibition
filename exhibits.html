@@ -17,20 +17,20 @@
           <ul>
             <li><a href="index.html">首页</a></li>
             <li>
-              <a href="exhibits.html" class="active">展品 ▾</a>
+              <a href="exhibits.html" class="active">展品 <span class="nav-chevron" aria-hidden="true">▾</span></a>
               <ul class="sub-nav">
+                <li><a href="exhibits.html">全部展品</a></li>
                 <li><a href="zone-ai.html">人工智能</a></li>
                 <li><a href="zone-space.html">航空航天</a></li>
               </ul>
             </li>
             <li>
-              <a href="visit.html">服务 ▾</a>
+              <a href="visit.html">服务 <span class="nav-chevron" aria-hidden="true">▾</span></a>
               <ul class="sub-nav">
                 <li><a href="visit.html">预约参观</a></li>
                 <li><a href="guide.html">参观指南</a></li>
                 <li><a href="news.html">展览动态</a></li>
-                <li><a href="quiz.html">趣味科技倾向测试</a></li>
-                <li><a href="feedback.html">观众留言</a></li>
+                    <li><a href="feedback.html">观众留言</a></li>
               </ul>
             </li>
             <li><a href="about.html">关于</a></li>
@@ -81,7 +81,7 @@
       </section>
 
       <section class="exhibit-list" id="exhibit-list">
-        <article class="exhibit-row" data-category="人工智能">
+        <article class="exhibit-row" id="nvidia-chip" data-category="人工智能">
           <div class="exhibit-media">
             <img
               src="images/nvidia-rtx-3090-chip.jpg"
@@ -107,12 +107,13 @@
           </div>
         </article>
 
-        <article class="exhibit-row reverse" data-category="人工智能">
+        <article class="exhibit-row reverse" id="unitree-g1" data-category="人工智能">
           <div class="exhibit-media">
             <img
               class="robot-product-photo"
               src="images/unitree-g1.jpg"
               alt="宇树 G1 人形机器人"
+              decoding="async"
             />
           </div>
           <div class="exhibit-info">
@@ -133,11 +134,12 @@
           </div>
         </article>
 
-        <article class="exhibit-row" data-category="航空航天">
+        <article class="exhibit-row" id="rocket-exhibit" data-category="航空航天">
           <div class="exhibit-media">
             <img
               src="images/rocket.jpg"
               alt="两枚 Falcon Heavy 侧助推器垂直降落"
+              decoding="async"
             />
           </div>
           <div class="exhibit-info">
@@ -160,7 +162,7 @@
                 首页视频：<a
                   href="https://commons.wikimedia.org/wiki/File:NASA%27s_SpaceX_34th_Commercial_Resupply_Services_Mission_Launch_(KSC-20260515-MH-SPX01-0001-SpaceX_CRS_34_Launch_SLC_40-M21111).webm"
                   >NASA CRS-34 发射与助推器回收实拍</a
-                >，公有领域素材，已去掉片头说明页并剪为约 23.7 秒。
+                >，公有领域素材，已剪为 9 秒，先展示点火升空，后段衔接助推器垂直着陆。
               </p>
             </div>
           </div>
@@ -171,6 +173,7 @@
             <img
               src="images/space.jpg"
               alt="近地轨道视角下的地球云层与航天器局部"
+              decoding="async"
             />
           </div>
           <div class="exhibit-info">
@@ -196,11 +199,12 @@
           </div>
         </article>
 
-        <article class="exhibit-row" data-category="人工智能">
+        <article class="exhibit-row" id="tesla-optimus" data-category="人工智能">
           <div class="exhibit-media">
             <img
-              src="images/tesla-optimus.png"
+              src="images/tesla-optimus.jpg"
               alt="Tesla Optimus 人形机器人"
+              decoding="async"
             />
           </div>
           <div class="exhibit-info">
@@ -226,6 +230,7 @@
             <img
               src="images/brain-computer-interface.jpg"
               alt="佩戴脑电帽的参与者进行脑机接口实验"
+              decoding="async"
             />
           </div>
           <div class="exhibit-info">
@@ -256,7 +261,11 @@
         </article>
         <article class="exhibit-row" data-category="人工智能">
           <div class="exhibit-media">
-            <img src="images/tesla-fsd.jpg" alt="Tesla FSD 行驶片段截图" />
+            <img
+              src="images/tesla-fsd.jpg"
+              alt="Tesla FSD 行驶片段截图"
+              decoding="async"
+            />
           </div>
           <div class="exhibit-info">
             <span class="exhibit-tag">人工智能</span>
@@ -275,6 +284,6 @@
       </p>
     </main>
 
-    <footer class="site-footer">未来科技展览 · 学生课程期末展示</footer>
+    <footer class="site-footer">Designed by WENJIE WANG</footer>
   </body>
 </html>

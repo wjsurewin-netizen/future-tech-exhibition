@@ -17,19 +17,19 @@
       <ul>
         <li><a href="index.html">首页</a></li>
         <li>
-          <a href="exhibits.html">展品 ▾</a>
+          <a href="exhibits.html">展品 <span class="nav-chevron" aria-hidden="true">▾</span></a>
           <ul class="sub-nav">
+            <li><a href="exhibits.html">全部展品</a></li>
             <li><a href="zone-ai.html">人工智能</a></li>
             <li><a href="zone-space.html">航空航天</a></li>
           </ul>
         </li>
         <li>
-          <a href="visit.html" class="active">服务 ▾</a>
+          <a href="visit.html" class="active">服务 <span class="nav-chevron" aria-hidden="true">▾</span></a>
           <ul class="sub-nav">
             <li><a href="visit.html" class="active">预约参观</a></li>
             <li><a href="guide.html">参观指南</a></li>
             <li><a href="news.html">展览动态</a></li>
-            <li><a href="quiz.html">趣味科技倾向测试</a></li>
             <li><a href="feedback.html">观众留言</a></li>
           </ul>
         </li>
@@ -42,7 +42,7 @@
 <main>
   <section class="page-intro">
     <h1>预约参观</h1>
-    <p>本页提供参观预约演示。记录仅保存在当前浏览器中，提交后可在下方查看或取消。</p>
+    <p>本页为预约演示。记录保存在当前浏览器，可在下方查看或取消。</p>
   </section>
 
   <section class="visit-wrap">
@@ -87,11 +87,19 @@
       <p id="visit-message" class="status-msg"></p>
     </form>
 
-    <h2 class="records-head">预约记录</h2>
-    <div id="visit-records"></div>
+    <h2 class="records-head">本机预约概览</h2>
+    <div class="visit-summary">
+      <div class="summary-card"><h3>人工智能</h3><p id="count-ai">0 笔</p></div>
+      <div class="summary-card"><h3>航空航天</h3><p id="count-space">0 笔</p></div>
+    </div>
+    <p id="count-all" class="count-all" hidden></p>
+    <details class="visit-details">
+      <summary>查看本机预约</summary>
+      <div id="visit-records"></div>
+    </details>
   </section>
 </main>
 
-<footer class="site-footer">未来科技展览 · 学生课程期末展示</footer>
+<footer class="site-footer">Designed by WENJIE WANG</footer>
 </body>
 </html>

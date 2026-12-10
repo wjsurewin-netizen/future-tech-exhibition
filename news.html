@@ -17,19 +17,19 @@
       <ul>
         <li><a href="index.html">首页</a></li>
         <li>
-          <a href="exhibits.html">展品 ▾</a>
+          <a href="exhibits.html">展品 <span class="nav-chevron" aria-hidden="true">▾</span></a>
           <ul class="sub-nav">
+            <li><a href="exhibits.html">全部展品</a></li>
             <li><a href="zone-ai.html">人工智能</a></li>
             <li><a href="zone-space.html">航空航天</a></li>
           </ul>
         </li>
         <li>
-          <a href="visit.html" class="active">服务 ▾</a>
+          <a href="visit.html" class="active">服务 <span class="nav-chevron" aria-hidden="true">▾</span></a>
           <ul class="sub-nav">
             <li><a href="visit.html">预约参观</a></li>
             <li><a href="guide.html">参观指南</a></li>
             <li><a href="news.html" class="active">展览动态</a></li>
-            <li><a href="quiz.html">趣味科技倾向测试</a></li>
             <li><a href="feedback.html">观众留言</a></li>
           </ul>
         </li>
@@ -45,18 +45,30 @@
     <p>查看本次展览的内容更新。</p>
   </section>
 
-  <section class="note-wrap">
-    <div class="note-body">
-      <p>人工智能展区新增智能辅助驾驶专题，可以观看 Tesla FSD 片段，再对照华为乾崑 ADS 的配图认识道路感知。</p>
-      <p>首页的 9 秒视频记录了 Falcon 9 升空和助推器着陆。航空航天展区还可以看到 Falcon Heavy 双助推器降落的照片和神舟二十四号任务简介。</p>
-    </div>
+  <section class="news-wrap">
+    <article class="news-lead">
+      <img src="images/tesla-fsd.jpg" alt="车窗外的道路与 Tesla 中控屏上的道路画面">
+      <div class="news-lead-copy">
+        <h2>一辆车怎样看懂道路？</h2>
+        <p>观察车窗外的车道与前车，再对照 Tesla 中控屏的画面，看看辅助驾驶怎样呈现道路信息。</p>
+        <a href="zone-ai.html#driving">看智能辅助驾驶专题 →</a>
+      </div>
+    </article>
+    <article class="news-small">
+      <a href="index.html#rocket-video"><img src="images/spacex-crs34-hero.jpg" alt="Falcon 9 火箭升空画面"></a>
+      <div>
+        <h2>从升空到回收</h2>
+        <p>首页约 9 秒的 Falcon 9 视频展示升空与助推器着陆。展品页另有 Falcon Heavy 双助推器降落照片。</p>
+        <a href="index.html#rocket-video">观看首页火箭视频 →</a>
+      </div>
+    </article>
     <div class="note-actions">
-      <a class="btn btn-dark" href="visit.html">去预约时段</a>
+      <a class="btn btn-dark" href="visit.html">预约参观</a>
       <a class="btn btn-light" href="exhibits.html">查看展品</a>
     </div>
   </section>
 </main>
 
-<footer class="site-footer">未来科技展览 · 学生课程期末展示</footer>
+<footer class="site-footer">Designed by WENJIE WANG</footer>
 </body>
 </html>
