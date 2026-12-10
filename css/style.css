@@ -137,12 +137,14 @@ textarea {
   transition: opacity 0.25s, max-height 0.25s, visibility 0.25s;
 }
 
-.site-nav li:hover > .sub-nav,
-.site-nav li:focus-within > .sub-nav,
-.site-nav li.submenu-open > .sub-nav {
-  opacity: 1;
-  visibility: visible;
-  max-height: 280px;
+@media (min-width: 769px) {
+  .site-nav li:hover > .sub-nav,
+  .site-nav li:focus-within > .sub-nav,
+  .site-nav li.submenu-open > .sub-nav {
+    opacity: 1;
+    visibility: visible;
+    max-height: 280px;
+  }
 }
 
 .sub-nav li {
@@ -1514,9 +1516,11 @@ textarea {
     text-shadow: none;
   }
 
-  .site-nav li:hover > .sub-nav,
-  .site-nav li:focus-within > .sub-nav,
-  .site-nav li.submenu-open > .sub-nav,
+  .site-nav .nav-parent {
+    width: 100%;
+    text-align: left;
+  }
+
   .sub-nav {
     display: none;
     max-height: none;
@@ -1529,7 +1533,7 @@ textarea {
     transition: none;
   }
 
-  .site-nav .submenu-open > .sub-nav {
+  .nav-parent[aria-expanded="true"] + .sub-nav {
     display: block;
   }
 
@@ -1538,7 +1542,7 @@ textarea {
     transition: transform 0.2s;
   }
 
-  .submenu-open > a .nav-chevron {
+  .nav-parent[aria-expanded="true"] .nav-chevron {
     transform: rotate(180deg);
   }
 
