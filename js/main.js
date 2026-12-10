@@ -1,168 +1,258 @@
-// 未来科技展览交互脚本
+// 未来科技展览交互脚本（教材基础写法：var / function / for 循环）
 
 // 通用：获取今天日期 YYYY-MM-DD
-const today = () => {
-  const now = new Date();
-  const month = String(now.getMonth() + 1).padStart(2, "0");
-  const day = String(now.getDate()).padStart(2, "0");
-  return `${now.getFullYear()}-${month}-${day}`;
-};
+function pad2(n) {
+  if (n < 10) return "0" + n;
+  return String(n);
+}
+
+function today() {
+  var now = new Date();
+  return now.getFullYear() + "-" + pad2(now.getMonth() + 1) + "-" + pad2(now.getDate());
+}
+
+// 通用：增删 className（保留原有按钮样式类）
+function addClass(el, cls) {
+  var current = el.className ? el.className.split(" ") : [];
+  for (var i = 0; i < current.length; i++) {
+    if (current[i] === cls) return;
+  }
+  current.push(cls);
+  el.className = current.join(" ");
+}
+
+function removeClass(el, cls) {
+  var current = el.className ? el.className.split(" ") : [];
+  var kept = [];
+  for (var i = 0; i < current.length; i++) {
+    if (current[i] !== "" && current[i] !== cls) {
+      kept.push(current[i]);
+    }
+  }
+  el.className = kept.join(" ");
+}
 
 // 通用：创建并设置文本元素
-const makeElement = (tag, text, className) => {
-  const el = document.createElement(tag);
+function makeElement(tag, text, className) {
+  var el = document.createElement(tag);
   el.textContent = text;
   if (className) el.className = className;
   return el;
-};
+}
 
-// 通用：读取 URL 查询参数，没有就返回空字符串
-const getQueryParam = (key) => {
-  return new URLSearchParams(window.location.search).get(key) ?? "";
-};
+// 通用：检查数组是否包含目标值
+function hasValue(list, target) {
+  for (var i = 0; i < list.length; i++) {
+    if (list[i] === target) return true;
+  }
+  return false;
+}
+
+// 通用：读取 URL 查询参数（不使用 URLSearchParams）
+function getQueryParam(key) {
+  var search = window.location.search;
+  if (!search || search.length < 2) return "";
+  var pairs = search.substring(1).split("&");
+  for (var i = 0; i < pairs.length; i++) {
+    var kv = pairs[i].split("=");
+    if (kv[0] === key && kv.length > 1) {
+      return decodeURIComponent(kv[1]);
+    }
+  }
+  return "";
+}
 
 // 1. 展品页逻辑：分类筛选 + 关键词搜索 + 详情展开 + 交替排列
-const initExhibits = () => {
-  const filterBtns = document.querySelectorAll(".filters button");
-  const rows = document.querySelectorAll(".exhibit-row");
-  const searchInput = document.getElementById("search-input");
-  const emptyTip = document.getElementById("no-results");
-  let activeCategory = "全部";
+function initExhibits() {
+  var filterBtns = document.querySelectorAll(".filters button");
+  var rows = document.querySelectorAll(".exhibit-row");
+  var searchInput = document.getElementById("search-input");
+  var emptyTip = document.getElementById("no-results");
+  var activeCategory = "全部";
 
-  const applyExhibitFilter = () => {
-    const keyword = searchInput?.value.trim().toLowerCase() ?? "";
-    let visibleCount = 0;
+  function applyExhibitFilter() {
+    var keyword = "";
+    if (searchInput && searchInput.value) {
+      keyword = searchInput.value.replace(/^\s+|\s+$/g, "").toLowerCase();
+    }
 
-    rows.forEach((row) => {
-      const matchCat = activeCategory === "全部" || row.dataset.category === activeCategory;
-      const matchText = row.textContent.toLowerCase().includes(keyword);
+    var visibleCount = 0;
+    for (var i = 0; i < rows.length; i++) {
+      var row = rows[i];
+      var cat = row.getAttribute("data-category");
+      var text = (row.textContent || "").toLowerCase();
+      var matchCat = activeCategory === "全部" || cat === activeCategory;
+      var matchText = keyword === "" || text.indexOf(keyword) !== -1;
 
       if (matchCat && matchText) {
         row.style.display = "block";
-        row.classList.toggle("reverse", visibleCount % 2 === 1);
+        if (visibleCount % 2 === 1) {
+          addClass(row, "reverse");
+        } else {
+          removeClass(row, "reverse");
+        }
         visibleCount++;
       } else {
         row.style.display = "none";
       }
-    });
+    }
 
     if (emptyTip) {
       emptyTip.style.display = visibleCount === 0 ? "block" : "none";
     }
-  };
+  }
 
-  const setActiveFilter = (targetBtn) => {
-    filterBtns.forEach((btn) => btn.classList.remove("active"));
-    targetBtn.classList.add("active");
-    activeCategory = targetBtn.dataset.filter || "全部";
+  function setActiveFilter(targetBtn) {
+    for (var i = 0; i < filterBtns.length; i++) {
+      removeClass(filterBtns[i], "active");
+    }
+    addClass(targetBtn, "active");
+    activeCategory = targetBtn.getAttribute("data-filter") || "全部";
     applyExhibitFilter();
-  };
+  }
 
-  filterBtns.forEach((btn) => {
-    btn.addEventListener("click", () => setActiveFilter(btn));
-  });
+  function bindFilterButton(btn) {
+    btn.onclick = function () {
+      setActiveFilter(btn);
+    };
+  }
 
-  searchInput?.addEventListener("input", applyExhibitFilter);
+  for (var i = 0; i < filterBtns.length; i++) {
+    bindFilterButton(filterBtns[i]);
+  }
+
+  if (searchInput) {
+    searchInput.onkeyup = applyExhibitFilter;
+    searchInput.onchange = applyExhibitFilter;
+  }
 
   // 详情展开与收起（显示与隐藏）
-  rows.forEach((row) => {
-    const btn = row.querySelector(".detail-btn");
-    const detailBox = row.querySelector(".exhibit-detail");
-    if (!btn || !detailBox) return;
+  function bindDetailButton(btn, detailBox) {
+    btn.onclick = function () {
+      if (detailBox.style.display === "block") {
+        detailBox.style.display = "none";
+        btn.textContent = "查看详情";
+      } else {
+        detailBox.style.display = "block";
+        btn.textContent = "收起详情";
+      }
+    };
+  }
 
-    btn.addEventListener("click", () => {
-      const isOpen = detailBox.style.display === "block";
-      detailBox.style.display = isOpen ? "none" : "block";
-      btn.textContent = isOpen ? "查看详情" : "收起详情";
-    });
-  });
+  for (var j = 0; j < rows.length; j++) {
+    var btn = rows[j].querySelector(".detail-btn");
+    var detailBox = rows[j].querySelector(".exhibit-detail");
+    if (btn && detailBox) {
+      bindDetailButton(btn, detailBox);
+    }
+  }
 
-  // 支持分类参数和首页展品书签直达。
-  const queryCat = getQueryParam("cat");
+  // 支持从首页 ?cat=xxx 直接定位到对应展区
+  var queryCat = getQueryParam("cat");
   if (queryCat) {
-    const matchedBtn = [...filterBtns].find((btn) => btn.dataset.filter === queryCat);
-    if (matchedBtn) setActiveFilter(matchedBtn);
+    for (var k = 0; k < filterBtns.length; k++) {
+      if (filterBtns[k].getAttribute("data-filter") === queryCat) {
+        setActiveFilter(filterBtns[k]);
+        break;
+      }
+    }
   }
-  const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
-  if (target && target.classList.contains("exhibit-row")) {
+  var hash = window.location.hash.substring(1);
+  var target = hash ? document.getElementById(decodeURIComponent(hash)) : null;
+  if (target && hasValue(["nvidia-chip", "rocket-exhibit", "unitree-g1"], hash)) {
     searchInput.value = "";
-    const category = target.dataset.category;
-    const categoryBtn = [...filterBtns].find((btn) => btn.dataset.filter === category);
-    if (categoryBtn) setActiveFilter(categoryBtn);
-    requestAnimationFrame(() => target.scrollIntoView());
+    for (var m = 0; m < filterBtns.length; m++) {
+      if (filterBtns[m].getAttribute("data-filter") === target.getAttribute("data-category")) {
+        setActiveFilter(filterBtns[m]);
+        break;
+      }
+    }
+    target.scrollIntoView();
   }
-};
+}
 
 // 2. 预约参观页逻辑（localStorage 仅在本页读写，含 2 条预置记录）
-const initVisit = () => {
-  const storageKey = "future.exhibit.visits.v2";
-  const form = document.getElementById("visit-form");
-  const {
-    visitor: visitorInput,
-    zone: zoneSelect,
-    day: dayInput,
-    slot: slotSelect
-  } = form.elements;
-  const message = document.getElementById("visit-message");
-  const listBox = document.getElementById("visit-records");
-  const countAi = document.getElementById("count-ai");
-  const countSpace = document.getElementById("count-space");
-  const countAll = document.getElementById("count-all");
+function initVisit() {
+  var storageKey = "future.exhibit.visits.v2";
+  var form = document.getElementById("visit-form");
+  var visitorInput = form.elements["visitor"];
+  var zoneSelect = form.elements["zone"];
+  var dayInput = form.elements["day"];
+  var slotSelect = form.elements["slot"];
+  var message = document.getElementById("visit-message");
+  var listBox = document.getElementById("visit-records");
+  var countAi = document.getElementById("count-ai");
+  var countSpace = document.getElementById("count-space");
+  var countAll = document.getElementById("count-all");
+  var barSummary = document.getElementById("visit-live-summary");
+  var barSubmit = document.getElementById("visit-bar-submit");
 
-  const allowedZones = ["全馆通览", "人工智能", "航空航天"];
-  const allowedSlots = ["上午 09:30-11:30", "下午 14:00-16:30"];
-  const exampleIds = ["V_DEMO_1", "V_DEMO_2"];
-  const statusLabel = {
+  var allowedZones = ["全馆通览", "人工智能", "航空航天"];
+  var allowedSlots = ["上午 09:30-11:30", "下午 14:00-16:30"];
+  var statusLabel = {
     booked: "已预约",
     cancelled: "已取消"
   };
 
   dayInput.min = today();
   dayInput.value = today();
-  const sourceZone = getQueryParam("zone");
-  if (allowedZones.includes(sourceZone)) zoneSelect.value = sourceZone;
+  var sourceZone = getQueryParam("zone");
+  if (hasValue(allowedZones, sourceZone)) zoneSelect.value = sourceZone;
 
-  const isExampleRecord = (id) => exampleIds.includes(id);
+  function updateVisitBar() {
+    if (!barSummary) return;
+    var name = visitorInput.value.replace(/^\s+|\s+$/g, "") || "待填姓名";
+    barSummary.textContent = name + " · " + zoneSelect.value + " · " + dayInput.value + " · " + (slotSelect.value || "尚未选择时段");
+  }
+  visitorInput.oninput = updateVisitBar;
+  zoneSelect.onchange = updateVisitBar;
+  dayInput.onchange = updateVisitBar;
+  slotSelect.onchange = updateVisitBar;
+  if (barSubmit) barSubmit.onclick = function () { form.querySelector('button[type="submit"]').click(); };
 
   // 使用 Date 时间戳拼接编号，保证 file:// 下可直接运行
-  const makeRecordId = () => `V${Date.now()}_${Math.floor(Math.random() * 1000)}`;
+  function makeRecordId() {
+    return "V" + new Date().getTime() + "_" + Math.floor(Math.random() * 1000);
+  }
 
-  const saveRecords = (records) => {
+  function saveRecords(records) {
     localStorage.setItem(storageKey, JSON.stringify(records));
-  };
+  }
 
-  const loadRecords = () => {
-    let saved = null;
+  function loadRecords() {
+    var saved = null;
     try {
       saved = localStorage.getItem(storageKey);
-    } catch {
+    } catch (e) {
       return [];
     }
-
     if (saved === null) {
-      const defaults = [
+      var defaults = [
         { id: "V_DEMO_1", visitor: "林同学", zone: "人工智能", day: today(), slot: "下午 14:00-16:30", status: "booked" },
         { id: "V_DEMO_2", visitor: "陈同学", zone: "航空航天", day: today(), slot: "上午 09:30-11:30", status: "booked" }
       ];
       try {
         saveRecords(defaults);
-      } catch {
-        // 存不进去也不影响显示预置记录
-      }
+      } catch (e) {}
       return defaults;
     }
-
     try {
       return JSON.parse(saved);
-    } catch {
+    } catch (e) {
       return [];
     }
-  };
+  }
 
-  const cancelRecord = (id) => {
+  function cancelRecord(id) {
     if (!confirm("确定取消这条参观预约吗？")) return;
-    const records = loadRecords();
-    const target = records.find((record) => record.id === id);
+    var records = loadRecords();
+    var target = null;
+    for (var i = 0; i < records.length; i++) {
+      if (records[i].id === id) {
+        target = records[i];
+        break;
+      }
+    }
     if (!target || target.status !== "booked") {
       message.textContent = "这条预约状态已更新。";
       renderRecords();
@@ -171,359 +261,497 @@ const initVisit = () => {
     target.status = "cancelled";
     try {
       saveRecords(records);
-    } catch {
+    } catch (e) {
       message.textContent = "无法保存更改，请检查浏览器设置。";
       return;
     }
     message.textContent = "已取消参观预约。";
     renderRecords();
-  };
+  }
 
-  const renderRecords = () => {
-    listBox.replaceChildren();
-    const records = loadRecords();
-    const valid = records.filter((item) => item.status === "booked" && !isExampleRecord(item.id));
-    countAi.textContent = `${valid.filter((item) => item.zone === "人工智能").length} 笔`;
-    countSpace.textContent = `${valid.filter((item) => item.zone === "航空航天").length} 笔`;
-    const wholeCount = valid.filter((item) => item.zone === "全馆通览").length;
-    countAll.textContent = `全馆通览 · ${wholeCount} 笔`;
-    countAll.hidden = wholeCount === 0;
+  function bindCancelButton(btn, recordId) {
+    btn.onclick = function () {
+      cancelRecord(recordId);
+    };
+  }
+
+  function isExampleRecord(id) {
+    return id === "V_DEMO_1" || id === "V_DEMO_2";
+  }
+
+  function renderRecords() {
+    listBox.innerHTML = "";
+    var records = loadRecords();
+    var ai = 0;
+    var space = 0;
+    var all = 0;
+    for (var n = 0; n < records.length; n++) {
+      if (records[n].status !== "booked" || isExampleRecord(records[n].id)) continue;
+      if (records[n].zone === "人工智能") ai++;
+      if (records[n].zone === "航空航天") space++;
+      if (records[n].zone === "全馆通览") all++;
+    }
+    countAi.textContent = ai + " 笔";
+    countSpace.textContent = space + " 笔";
+    countAll.textContent = "全馆通览 · " + all + " 笔";
+    countAll.hidden = all === 0;
     if (records.length === 0) {
-      listBox.append(makeElement("p", "还没有参观预约记录，可以在上方提交一条。", "record-empty"));
+      listBox.appendChild(makeElement("p", "还没有参观预约记录，可以在上方提交一条。", "record-empty"));
       return;
     }
 
-    records.forEach((item) => {
-      const row = makeElement("article", "", "record-item");
+    for (var i = 0; i < records.length; i++) {
+      var item = records[i];
+      var row = makeElement("article", "", "record-item");
 
-      const info = makeElement("div", "", "record-info");
-      const title = isExampleRecord(item.id) ? `${item.zone}（示例记录）` : item.zone;
-      info.append(
-        makeElement("h3", title),
-        makeElement("p", `${item.visitor} · ${item.day} · ${item.slot}`)
-      );
+      var info = makeElement("div", "", "record-info");
+      var title = item.zone;
+      if (isExampleRecord(item.id)) title += "（示例记录）";
+      info.appendChild(makeElement("h3", title));
+      info.appendChild(makeElement("p", item.visitor + " · " + item.day + " · " + item.slot));
+      row.appendChild(info);
 
-      const side = makeElement("div", "", "record-side");
-      side.append(makeElement("span", statusLabel[item.status] ?? item.status, "record-status"));
+      var side = makeElement("div", "", "record-side");
+      side.appendChild(makeElement("span", statusLabel[item.status] || item.status, "record-status"));
       if (item.status === "booked") {
-        const btn = makeElement("button", "取消预约", "btn btn-light btn-sm");
+        var btn = makeElement("button", "取消预约", "btn btn-light btn-sm");
         btn.type = "button";
-        btn.addEventListener("click", () => cancelRecord(item.id));
-        side.append(btn);
+        bindCancelButton(btn, item.id);
+        side.appendChild(btn);
       }
+      row.appendChild(side);
+      listBox.appendChild(row);
+    }
+  }
 
-      row.append(info, side);
-      listBox.append(row);
-    });
-  };
-
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-
-    const name = visitorInput.value.trim();
-    const zone = zoneSelect.value;
-    const day = dayInput.value;
-    const slot = slotSelect.value;
+  form.onsubmit = function () {
+    var name = visitorInput.value.replace(/^\s+|\s+$/g, "");
+    var zone = zoneSelect.value;
+    var day = dayInput.value;
+    var slot = slotSelect.value;
 
     if (name === "") {
       message.textContent = "请填写参观人姓名。";
-      return;
+      return false;
     }
-    if (!allowedZones.includes(zone)) {
+    if (!hasValue(allowedZones, zone)) {
       message.textContent = "请选择要参观的展区。";
-      return;
+      return false;
     }
-    if (day < today() || !allowedSlots.includes(slot)) {
+    if (day < today() || !hasValue(allowedSlots, slot)) {
       message.textContent = "请选择有效的参观日期和时段。";
-      return;
+      return false;
     }
 
-    const records = loadRecords();
-    // 预置的示例记录不参与重复判断
-    const isDuplicate = records.some((item) =>
-      item.visitor === name &&
-      item.zone === zone &&
-      item.day === day &&
-      item.slot === slot &&
-      item.status === "booked" &&
-      !isExampleRecord(item.id)
-    );
-    if (isDuplicate) {
-      message.textContent = "你已经预约过这个展区的同一时段了。";
-      return;
+    var records = loadRecords();
+    for (var i = 0; i < records.length; i++) {
+      var item = records[i];
+      if (item.visitor === name && item.zone === zone && item.day === day && item.slot === slot && item.status === "booked") {
+        if (isExampleRecord(item.id)) continue;
+        message.textContent = "你已经预约过这个展区的同一时段了。";
+        return false;
+      }
     }
 
     records.unshift({
       id: makeRecordId(),
       visitor: name,
-      zone,
-      day,
-      slot,
+      zone: zone,
+      day: day,
+      slot: slot,
       status: "booked"
     });
     try {
       saveRecords(records);
-    } catch {
+    } catch (e) {
       message.textContent = "无法写入本地记录，请检查浏览器权限。";
-      return;
+      return false;
     }
 
-    const [, month, date] = day.split("-");
-    const selectedZone = zone === "全馆通览" ? zone : `${zone}展区`;
-    message.textContent = `预约成功 · ${selectedZone} · ${Number(month)} 月 ${Number(date)} 日${slot.split(" ")[0]}`;
+    message.textContent = "已在本机保存预约：" + day + " " + slot + "（" + zone + "）。";
     visitorInput.value = "";
     slotSelect.value = "";
+    updateVisitBar();
     renderRecords();
-  });
-
-  renderRecords();
-};
-
-// 3. 趣味科技倾向测试页逻辑
-const initQuiz = () => {
-  const form = document.getElementById("quiz-form");
-  const resetBtn = document.getElementById("quiz-reset");
-  const resultBox = document.getElementById("quiz-result");
-  const questionCount = 5;
-
-  // 每种倾向对应的推荐结果，顺序决定同分时谁优先
-  const results = [
-    {
-      type: "ai",
-      title: "推荐先逛：人工智能（芯片与脑机接口）",
-      desc: "你更关心计算硬件与脑电信号，人工智能展区的芯片和脑机接口图片值得看看。",
-      href: "exhibits.html?cat=人工智能#nvidia-chip",
-      button: "看 NVIDIA 图形芯片"
-    },
-    {
-      type: "space",
-      title: "推荐先逛：航空航天",
-      desc: "你对 SpaceX 可回收火箭和神舟二十四号任务更感兴趣，可以先看航空航天展品。",
-      href: "exhibits.html?cat=航空航天#rocket-exhibit",
-      button: "看火箭回收"
-    },
-    {
-      type: "robot",
-      title: "推荐先逛：人工智能（机器人方向）",
-      desc: "你喜欢看机械结构与步态控制，点进人工智能展区就能看到宇树 G1 和 Tesla Optimus。",
-      href: "exhibits.html?cat=人工智能#unitree-g1",
-      button: "看宇树 G1"
-    },
-    {
-      type: "all",
-      title: "推荐先逛：全馆综合路线",
-      desc: "你习惯把技术放在完整生活场景里对比，从头到尾按展品清单走一遍最舒服。",
-      href: "exhibits.html",
-      button: "查看全部展品"
-    }
-  ];
-
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-
-    const scores = results.map(() => 0);
-    for (let i = 0; i < questionCount; i++) {
-      const selected = document.querySelector(`input[name="q${i}"]:checked`)?.value ?? "";
-      if (selected === "") {
-        resultBox.replaceChildren(
-          makeElement("h3", "还没选完题目"),
-          makeElement("p", `请先完成第 ${i + 1} 题再查看测试结果。`)
-        );
-        resultBox.style.display = "block";
-        return;
-      }
-
-      const typeIndex = results.findIndex((item) => item.type === selected);
-      if (typeIndex !== -1) scores[typeIndex]++;
-    }
-
-    // indexOf 返回第一个最高分的位置，同分时取靠前的
-    const best = results[scores.indexOf(Math.max(...scores))];
-    const link = makeElement("a", best.button, "btn btn-dark btn-sm");
-    link.href = best.href;
-
-    resultBox.replaceChildren(
-      makeElement("h3", best.title),
-      makeElement("p", best.desc),
-      link
-    );
-    resultBox.style.display = "block";
-    resultBox.scrollIntoView();
-  });
-
-  resetBtn.addEventListener("click", () => {
-    resultBox.replaceChildren();
-    resultBox.style.display = "none";
-  });
-};
-
-// 0. 首页顶部三屏轮播：第 1 屏视频，停留后自动切到第 2、3 屏图片并循环
-const initHomeCarousel = () => {
-  const header = document.querySelector(".site-header");
-  const slides = document.querySelectorAll(".hero-slide");
-  const dots = document.querySelectorAll(".carousel-dot");
-  const prevBtn = document.getElementById("hero-prev");
-  const nextBtn = document.getElementById("hero-next");
-  const video = document.getElementById("hero-video");
-  if (slides.length === 0) return;
-
-  let current = 0;
-  let timer = null;
-
-  const scheduleNext = () => {
-    clearTimeout(timer);
-    // 视频屏用 9 秒展示升空和回落，后两张图片各停留 5 秒。
-    const delay = current === 0 ? 9000 : 5000;
-    timer = setTimeout(() => showSlide(current + 1), delay);
+    return false;
   };
 
-  const showSlide = (index) => {
-    // 首尾相接循环
-    current = (index + slides.length) % slides.length;
+  renderRecords();
+  updateVisitBar();
+}
 
-    header.classList.toggle("light-hero", slides[current].dataset.nav === "dark");
-    slides.forEach((slide, i) => slide.classList.toggle("active", i === current));
-    dots.forEach((dot, i) => dot.classList.toggle("active", i === current));
+// 3. 趣味科技倾向测试页逻辑
+function initQuiz() {
+  var form = document.getElementById("quiz-form");
+  var resetBtn = document.getElementById("quiz-reset");
+  var resultBox = document.getElementById("quiz-result");
+  var barSummary = document.getElementById("quiz-live-summary");
+  var barSubmit = document.getElementById("quiz-bar-submit");
+  function updateQuizBar() {
+    if (!barSummary) return;
+    var answered = 0;
+    var missing = [];
+    for (var i = 0; i < 5; i++) {
+      var options = document.getElementsByName("q" + i);
+      var found = false;
+      for (var j = 0; j < options.length; j++) {
+        if (options[j].checked) found = true;
+      }
+      if (found) answered++;
+      else missing.push(i + 1);
+    }
+    if (answered === 5) barSummary.textContent = "已完成 5 / 5 题，可点击右侧查看推荐路线";
+    else barSummary.textContent = "已完成 " + answered + " / 5 题，还差第 " + missing.join("、") + " 题";
+  }
+  form.onchange = updateQuizBar;
+  if (barSubmit) barSubmit.onclick = function () { form.querySelector('button[type="submit"]').click(); };
+
+  var types = ["ai", "space", "robot", "all"];
+  var titles = [
+    "推荐先逛：人工智能（芯片与脑机接口）",
+    "推荐先逛：航空航天",
+    "推荐先逛：人工智能（机器人方向）",
+    "推荐先逛：全馆综合路线"
+  ];
+  var descs = [
+    "你更关心计算硬件与脑电信号，人工智能展区的芯片和脑机接口图片值得看看。",
+    "你对 SpaceX 可回收火箭和神舟二十四号任务更感兴趣，可以先看航空航天展品。",
+    "你喜欢看机械结构与步态控制，点进人工智能展区就能看到宇树 G1 和 Tesla Optimus。",
+    "你习惯把技术放在完整生活场景里对比，从头到尾按展品清单走一遍最舒服。"
+  ];
+  var linkTexts = [
+    "看 NVIDIA 图形芯片",
+    "看火箭回收",
+    "看宇树 G1",
+    "查看全部展品"
+  ];
+  var linkHrefs = [
+    "exhibits.html?cat=人工智能#nvidia-chip",
+    "exhibits.html?cat=航空航天#rocket-exhibit",
+    "exhibits.html?cat=人工智能#unitree-g1",
+    "exhibits.html"
+  ];
+
+  form.onsubmit = function () {
+    var scores = [0, 0, 0, 0];
+    for (var i = 0; i < 5; i++) {
+      var options = document.getElementsByName("q" + i);
+      var selected = "";
+      for (var j = 0; j < options.length; j++) {
+        if (options[j].checked) {
+          selected = options[j].value;
+          break;
+        }
+      }
+      if (selected === "") {
+        resultBox.innerHTML = "";
+        resultBox.appendChild(makeElement("h3", "还没选完题目"));
+        resultBox.appendChild(makeElement("p", "请先完成第 " + (i + 1) + " 题再查看测试结果。"));
+        resultBox.style.display = "block";
+        return false;
+      }
+      for (var k = 0; k < types.length; k++) {
+        if (selected === types[k]) {
+          scores[k]++;
+        }
+      }
+    }
+
+    var best = 0;
+    for (var n = 1; n < scores.length; n++) {
+      if (scores[n] > scores[best]) {
+        best = n;
+      }
+    }
+
+    resultBox.innerHTML = "";
+    resultBox.appendChild(makeElement("h3", titles[best]));
+    resultBox.appendChild(makeElement("p", descs[best]));
+
+    var link = makeElement("a", linkTexts[best], "btn btn-dark btn-sm");
+    link.href = linkHrefs[best];
+    resultBox.appendChild(link);
+    resultBox.style.display = "block";
+    resultBox.scrollIntoView();
+    return false;
+  };
+
+  resetBtn.onclick = function () {
+    resultBox.innerHTML = "";
+    resultBox.style.display = "none";
+    setTimeout(updateQuizBar, 0);
+  };
+  updateQuizBar();
+}
+
+// 0. 首页顶部三屏轮播：第 1 屏视频，停留后自动切到第 2、3 屏图片并循环
+function initHomeCarousel() {
+  var header = document.querySelector(".site-header");
+  var slides = document.querySelectorAll(".hero-slide");
+  var dots = document.querySelectorAll(".carousel-dot");
+  var prevBtn = document.getElementById("hero-prev");
+  var nextBtn = document.getElementById("hero-next");
+  var video = document.getElementById("hero-video");
+  if (!slides || slides.length === 0) return;
+
+  var current = 0;
+  var timer = null;
+
+  function scheduleNext() {
+    if (timer) {
+      clearTimeout(timer);
+      timer = null;
+    }
+    // 视频屏用 9 秒展示升空和回落，后两张图片各停留 5 秒。
+    var delay = current === 0 ? 9000 : 5000;
+    timer = setTimeout(function () {
+      showSlide(current + 1);
+    }, delay);
+  }
+
+  function showSlide(index) {
+    var next = index;
+    if (next >= slides.length) next = 0;
+    if (next < 0) next = slides.length - 1;
+    current = next;
+
+    if (slides[current].getAttribute("data-nav") === "dark") {
+      addClass(header, "light-hero");
+    } else {
+      removeClass(header, "light-hero");
+    }
+
+    for (var i = 0; i < slides.length; i++) {
+      if (i === current) {
+        addClass(slides[i], "active");
+      } else {
+        removeClass(slides[i], "active");
+      }
+    }
+
+    for (var j = 0; j < dots.length; j++) {
+      if (j === current) {
+        addClass(dots[j], "active");
+      } else {
+        removeClass(dots[j], "active");
+      }
+    }
 
     if (video) {
       if (current === 0) {
-        video.currentTime = 0;
-        // play() 返回 Promise，被浏览器拦截自动播放时会 reject，这里吞掉
-        video.play().catch(() => {});
+        try {
+          video.currentTime = 0;
+          video.play();
+        } catch (e) {}
       } else {
-        video.pause();
+        try {
+          video.pause();
+        } catch (e) {}
       }
     }
 
     scheduleNext();
-  };
+  }
 
-  dots.forEach((dot, i) => {
-    dot.addEventListener("click", () => showSlide(i));
-  });
+  function bindDot(btn, index) {
+    btn.onclick = function () {
+      showSlide(index);
+    };
+  }
 
-  prevBtn?.addEventListener("click", () => showSlide(current - 1));
-  nextBtn?.addEventListener("click", () => showSlide(current + 1));
+  for (var k = 0; k < dots.length; k++) {
+    bindDot(dots[k], k);
+  }
+
+  if (prevBtn) {
+    prevBtn.onclick = function () {
+      showSlide(current - 1);
+    };
+  }
+
+  if (nextBtn) {
+    nextBtn.onclick = function () {
+      showSlide(current + 1);
+    };
+  }
 
   scheduleNext();
-};
+}
 
 // 首页滚动时，更新固定导航的底色，并显示进入视野的卡片。
-const initHomeScroll = () => {
-  const header = document.querySelector(".site-header");
-  const carousel = document.querySelector(".hero-carousel");
-  const cards = document.querySelectorAll(".home-card");
+function initHomeScroll() {
+  var header = document.querySelector(".site-header");
+  var carousel = document.querySelector(".hero-carousel");
+  var cards = document.querySelectorAll(".home-card");
 
-  const updateOnScroll = () => {
-    header.classList.toggle("over-hero", carousel.getBoundingClientRect().bottom > header.offsetHeight);
+  function updateOnScroll() {
+    if (carousel.getBoundingClientRect().bottom > header.offsetHeight) {
+      addClass(header, "over-hero");
+    } else {
+      removeClass(header, "over-hero");
+    }
 
-    cards.forEach((card) => {
-      if (card.getBoundingClientRect().top < window.innerHeight * 0.8) {
-        card.classList.remove("card-pending");
+    for (var i = 0; i < cards.length; i++) {
+      if (cards[i].getBoundingClientRect().top < window.innerHeight * 0.8) {
+        removeClass(cards[i], "card-pending");
       }
-    });
-  };
-
-  // 还没滚到的卡片先标记为待显示
-  cards.forEach((card) => {
-    if (card.getBoundingClientRect().top >= window.innerHeight * 0.8) {
-      card.classList.add("card-pending");
     }
-  });
+  }
 
-  window.addEventListener("scroll", updateOnScroll, { passive: true });
-  window.addEventListener("resize", updateOnScroll);
+  for (var i = 0; i < cards.length; i++) {
+    if (cards[i].getBoundingClientRect().top >= window.innerHeight * 0.8) {
+      addClass(cards[i], "card-pending");
+    }
+  }
+
+  window.onscroll = updateOnScroll;
+  window.onresize = updateOnScroll;
   updateOnScroll();
-};
+}
 
-// 4. 移动端导航：先显示一级栏目，点栏目再展开其子项。
-const initMobileNav = () => {
-  const toggleBtn = document.getElementById("menu-toggle");
-  const nav = document.getElementById("site-nav");
-  if (!toggleBtn || !nav) return;
-
-  toggleBtn.addEventListener("click", () => {
-    const open = toggleBtn.getAttribute("aria-expanded") !== "true";
-    nav.classList.toggle("open", open);
-    toggleBtn.textContent = open ? "收起" : "菜单";
-    toggleBtn.setAttribute("aria-expanded", String(open));
-    if (!open) {
-      nav.querySelectorAll(".submenu-open").forEach((item) => item.classList.remove("submenu-open"));
-      nav.querySelectorAll(".nav-parent").forEach((link) => link.setAttribute("aria-expanded", "false"));
+// 4. 移动端导航：点击菜单，再点击栏目展开子项。
+function initMobileNav() {
+  var toggle = document.getElementById("menu-toggle");
+  var nav = document.getElementById("site-nav");
+  if (!toggle || !nav) return;
+  var links = nav.querySelectorAll(".nav-parent");
+  function closeSubmenus() {
+    for (var i = 0; i < links.length; i++) {
+      removeClass(links[i].parentNode, "submenu-open");
+      links[i].setAttribute("aria-expanded", "false");
     }
-  });
+  }
+  toggle.onclick = function () {
+    var open = toggle.getAttribute("aria-expanded") !== "true";
+    if (open) addClass(nav, "open");
+    else { removeClass(nav, "open"); closeSubmenus(); }
+    toggle.textContent = open ? "收起" : "菜单";
+    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+  };
+  function bindParent(link) {
+    link.onclick = function () {
+      var opening = link.getAttribute("aria-expanded") !== "true";
+      closeSubmenus();
+      if (opening) addClass(link.parentNode, "submenu-open");
+      link.setAttribute("aria-expanded", opening ? "true" : "false");
+    };
+  }
+  for (var i = 0; i < links.length; i++) bindParent(links[i]);
+}
 
-  nav.querySelectorAll(":scope > ul > li > .nav-parent").forEach((link) => {
-    if (!link.nextElementSibling?.classList.contains("sub-nav")) return;
-    link.addEventListener("click", () => {
-      const parent = link.parentElement;
-      const opening = !parent.classList.contains("submenu-open");
-      nav.querySelectorAll(".submenu-open").forEach((item) => item.classList.remove("submenu-open"));
-      nav.querySelectorAll(".nav-parent").forEach((item) => item.setAttribute("aria-expanded", "false"));
-      parent.classList.toggle("submenu-open", opening);
-      link.setAttribute("aria-expanded", String(opening));
-    });
-  });
-};
-
-// 5. 匿名留言仅在当前页面展示，刷新后恢复示例。
-const initFeedback = () => {
-  const form = document.getElementById("feedback-form");
-  const contentInput = form.elements.content;
-  const message = document.getElementById("feedback-message");
-  const listBox = document.getElementById("feedback-list");
-  const records = [
+// 5. 匿名留言只在当前页面显示。
+function initFeedback() {
+  var form = document.getElementById("feedback-form");
+  var contentInput = form.elements["content"];
+  var message = document.getElementById("feedback-message");
+  var list = document.getElementById("feedback-list");
+  var records = [
     { content: "火箭升空的画面很短，但再看双助推器落地的照片，能发现着陆腿已经展开。", example: true },
     { content: "宇树 G1 的腿部关节让我停下来看了很久，和 Optimus 放在一起挺有意思。", example: true }
   ];
-
-  const renderFeedback = () => {
-    listBox.replaceChildren();
-    records.forEach(({ content, example }) => {
-      const box = makeElement("article", "", "feedback-item");
-      box.append(
-        makeElement("p", content),
-        makeElement("small", example ? "匿名观众 · 示例留言" : "匿名观众")
-      );
-      listBox.append(box);
-    });
-  };
-
-  form.addEventListener("submit", (event) => {
-    event.preventDefault();
-    const content = contentInput.value.trim();
-    if (!content) {
-      message.textContent = "请填写留言内容。";
-      return;
+  function renderFeedback() {
+    list.innerHTML = "";
+    for (var i = 0; i < records.length; i++) {
+      var box = makeElement("article", "", "feedback-item");
+      box.appendChild(makeElement("p", records[i].content));
+      box.appendChild(makeElement("small", records[i].example ? "匿名观众 · 示例留言" : "匿名观众"));
+      list.appendChild(box);
     }
-    records.unshift({ content, example: false });
-    message.textContent = "匿名留言已显示在下方。";
+  }
+  form.onsubmit = function () {
+    var content = contentInput.value.replace(/^\s+|\s+$/g, "");
+    if (!content) { message.textContent = "请填写留言内容。"; return false; }
+    records.unshift({ content: content, example: false });
     contentInput.value = "";
+    message.textContent = "匿名留言已显示在下方。";
     renderFeedback();
-  });
+    return false;
+  };
   renderFeedback();
-};
+}
+
+// 6. 机器人型号对比。
+function initRobotCompare() {
+  var buttons = document.querySelectorAll(".option-card[data-robot]");
+  var img = document.getElementById("robot-img");
+  var title = document.getElementById("robot-title");
+  if (!img || !title) return;
+  var values = {
+    g1: ["宇树 G1 人形机器人", "images/unitree-g1.jpg", "宇树 G1 人形机器人", "127–132 cm", "35 kg", "23–43 个", "图片展示 G1 的人形外观和双足结构，身形紧凑且支持折叠收纳，可重点观察腿部关节与协调平衡。"],
+    optimus: ["Tesla Optimus（Gen 2）", "images/tesla-optimus.jpg", "Tesla Optimus 人形机器人", "173 cm", "57 kg", "28 个", "从人形结构与手部触觉操作认识 Tesla Bot，了解它面向日常任务的设计方向。"]
+  };
+  function bindButton(button) {
+    button.onclick = function () {
+      var key = button.getAttribute("data-robot");
+      var item = values[key];
+      if (!item) return;
+      for (var i = 0; i < buttons.length; i++) removeClass(buttons[i], "active");
+      addClass(button, "active");
+      img.src = item[1];
+      img.alt = item[2];
+      if (key === "g1") addClass(img, "robot-product-photo");
+      else removeClass(img, "robot-product-photo");
+      title.textContent = item[0];
+      document.getElementById("robot-stat-1-val").textContent = item[3];
+      document.getElementById("robot-stat-2-val").textContent = item[4];
+      document.getElementById("robot-stat-3-val").textContent = item[5];
+      document.getElementById("robot-stat-3-label").textContent = key === "g1" ? "关节自由度" : "躯干关节自由度";
+      document.getElementById("robot-desc").textContent = item[6];
+    };
+  }
+  for (var i = 0; i < buttons.length; i++) bindButton(buttons[i]);
+}
+
+// 7. 点击图片标签查看部位说明。
+function initHotspots() {
+  var pins = document.querySelectorAll(".hotspot-pin");
+  var notes = {
+    chip: {
+      core: ["核心芯片（GA102-300-A1）", "照片中央金属盖下方是显卡的图形处理核心，表面印有 NVIDIA 字样与 GA102-300-A1 型号标识。"],
+      substrate: ["绿色多层封装基板", "核心周围青绿色的方形基板连接芯片与电路板。"],
+      caps: ["外围贴片电容阵列", "绕着核心一圈密排的微型贴片电容负责稳压滤波。"]
+    },
+    rocket: {
+      booster: ["双助推器同步着陆", "左侧助推器已接近地面，右侧助推器还在下降，可以对比两枚火箭的高度。"],
+      legs: ["4 根可展开着陆腿", "每枚助推器底部装有 4 根着陆腿，在落地前展开。"],
+      plume: ["着陆反推减速喷焰", "助推器靠发动机重新点火反推减速，平稳降落在着陆坪上。"]
+    }
+  };
+  function bindPin(pin) {
+    pin.onclick = function () {
+      var group = pin.getAttribute("data-group");
+      var spot = pin.getAttribute("data-spot");
+      if (!notes[group] || !notes[group][spot]) return;
+      for (var i = 0; i < pins.length; i++) {
+        if (pins[i].getAttribute("data-group") === group) removeClass(pins[i], "active");
+      }
+      addClass(pin, "active");
+      document.getElementById(group + "-spot-title").textContent = notes[group][spot][0];
+      document.getElementById(group + "-spot-desc").textContent = notes[group][spot][1];
+    };
+  }
+  for (var i = 0; i < pins.length; i++) bindPin(pins[i]);
+}
 
 // 页面加载入口
-document.addEventListener("DOMContentLoaded", () => {
+window.onload = function () {
   initMobileNav();
-
-  switch (document.body.dataset.page) {
-    case "index":
-      initHomeCarousel();
-      initHomeScroll();
-      break;
-    case "exhibits":
-      initExhibits();
-      break;
-    case "visit":
-      initVisit();
-      break;
-    case "quiz":
-      initQuiz();
-      break;
-    case "feedback":
-      initFeedback();
-      break;
+  var pageName = document.body.getAttribute("data-page");
+  if (pageName === "index") {
+    initHomeCarousel();
+    initHomeScroll();
+  } else if (pageName === "exhibits") {
+    initExhibits();
+  } else if (pageName === "zone-ai") {
+    initRobotCompare();
+    initHotspots();
+  } else if (pageName === "zone-space") {
+    initHotspots();
+  } else if (pageName === "visit") {
+    initVisit();
+  } else if (pageName === "quiz") {
+    initQuiz();
+  } else if (pageName === "feedback") {
+    initFeedback();
   }
-});
+};

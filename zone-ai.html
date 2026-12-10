@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>人工智能 · 未来科技展览</title>
   <link rel="icon" type="image/svg+xml" href="images/brand-mark.svg">
-  <link rel="stylesheet" href="css/style.css?v=20261210-menu2">
-  <script src="js/main.js?v=20261210-nav" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=20261210-course">
+  <script src="js/main.js?v=20261210-course" defer></script>
 </head>
 <body data-page="zone-ai">
 <header class="site-header">
@@ -71,37 +71,71 @@
     </article>
   </section>
 
-  <section class="exhibit-list">
-    <article class="exhibit-row">
+  <section class="exhibit-list" aria-labelledby="robot-title">
+    <article class="exhibit-row" id="robot-compare">
       <div class="exhibit-media">
-        <img class="robot-product-photo" src="images/unitree-g1.jpg" alt="宇树 G1 人形机器人" decoding="async">
+        <img id="robot-img" class="robot-product-photo" src="images/unitree-g1.jpg" alt="宇树 G1 人形机器人" decoding="async">
       </div>
       <div class="exhibit-info">
-        <span class="exhibit-tag">人工智能 · 机器人</span>
-        <h2>宇树 G1 人形机器人</h2>
-        <p class="exhibit-desc">图片展示 G1 的人形外观和双足结构，可观察关节与身体各部分的连接方式。</p>
+        <span class="exhibit-tag">人工智能 · 机器人对比</span>
+        <h2 id="robot-title">宇树 G1 人形机器人</h2>
+        <div class="spec-row">
+          <div class="spec-item">
+            <strong id="robot-stat-1-val">127–132 cm</strong>
+            <span id="robot-stat-1-label">参考身高</span>
+          </div>
+          <div class="spec-item">
+            <strong id="robot-stat-2-val">35 kg</strong>
+            <span id="robot-stat-2-label">整机重量</span>
+          </div>
+          <div class="spec-item">
+            <strong id="robot-stat-3-val">23–43 个</strong>
+            <span id="robot-stat-3-label">关节自由度</span>
+          </div>
+        </div>
+        <div class="option-cards" role="group" aria-label="切换机器人型号对比">
+          <button type="button" class="option-card active" data-robot="g1">
+            <span class="option-name">宇树 G1 人形机器人</span>
+            <span class="option-meta">紧凑可折叠</span>
+          </button>
+          <button type="button" class="option-card" data-robot="optimus">
+            <span class="option-name">Tesla Optimus（Gen 2）</span>
+            <span class="option-meta">日常辅助设想</span>
+          </button>
+        </div>
+        <p id="robot-desc" class="exhibit-desc">图片展示 G1 的人形外观和双足结构，可点击上方卡片切换对比两款机器人的身材与参数。</p>
       </div>
     </article>
 
-    <article class="exhibit-row reverse">
-      <div class="exhibit-media">
-        <img src="images/tesla-optimus.jpg" alt="Tesla Optimus 人形机器人" decoding="async">
-      </div>
-      <div class="exhibit-info">
-        <span class="exhibit-tag">人工智能 · 机器人</span>
-        <h2>Tesla Optimus</h2>
-        <p class="exhibit-desc">从人形结构和灵巧手认识 Tesla Bot，了解它面向日常任务的设计方向。</p>
-      </div>
-    </article>
-
-    <article class="exhibit-row">
-      <div class="exhibit-media">
+    <article class="exhibit-row reverse" id="ai-chip-hotspot">
+      <div class="exhibit-media hotspot-stage">
         <img src="images/nvidia-rtx-3090-chip.jpg" alt="NVIDIA GeForce RTX 3090 GPU 芯片" decoding="async">
+        <button type="button" class="hotspot-pin active" data-group="chip" data-spot="core" style="left: 41%; top: 39%;">核心芯片 <span aria-hidden="true">+</span></button>
+        <button type="button" class="hotspot-pin" data-group="chip" data-spot="substrate" style="left: 8%; top: 53%;">绿色基板 <span aria-hidden="true">+</span></button>
+        <button type="button" class="hotspot-pin" data-group="chip" data-spot="caps" style="left: 55%; top: 69%;">贴片电容 <span aria-hidden="true">+</span></button>
       </div>
       <div class="exhibit-info">
-        <span class="exhibit-tag">人工智能</span>
+        <span class="exhibit-tag">人工智能 · 算力硬件</span>
         <h2>NVIDIA 图形芯片</h2>
-        <p class="exhibit-desc">近距离观察 GeForce RTX 3090 的 GPU 芯片实物图片，认识图形处理硬件的外观。</p>
+        <div class="spec-row">
+          <div class="spec-item">
+            <strong>GA102</strong>
+            <span>核心代号</span>
+          </div>
+          <div class="spec-item">
+            <strong>10496</strong>
+            <span>CUDA 核心数</span>
+          </div>
+          <div class="spec-item">
+            <strong>24 GB</strong>
+            <span>GDDR6X 显存</span>
+          </div>
+        </div>
+        <p class="exhibit-desc">近距离观察 GeForce RTX 3090 的 GPU 芯片封装细节，点击图片上的“+”标签查看对应部位说明。</p>
+        <div class="hotspot-panel" id="chip-hotspot-panel">
+          <h3 id="chip-spot-title">核心芯片（GA102-300-A1）</h3>
+          <p id="chip-spot-desc">照片中央金属盖下方是显卡的图形处理核心，表面印有 NVIDIA 字样与 GA102-300-A1 型号标识。</p>
+        </div>
       </div>
     </article>
   </section>

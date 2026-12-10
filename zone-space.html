@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>航空航天 · 未来科技展览</title>
   <link rel="icon" type="image/svg+xml" href="images/brand-mark.svg">
-  <link rel="stylesheet" href="css/style.css?v=20261210-menu2">
-  <script src="js/main.js?v=20261210-nav" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=20261210-course">
+  <script src="js/main.js?v=20261210-course" defer></script>
 </head>
 <body data-page="zone-space">
 <header class="site-header">
@@ -47,16 +47,37 @@
 
   <section class="exhibit-list">
     <article class="exhibit-row">
-      <div class="exhibit-media">
+      <div class="exhibit-media hotspot-stage">
         <img src="images/rocket.jpg" alt="两枚 Falcon Heavy 侧助推器垂直降落">
+        <button type="button" class="hotspot-pin active" data-group="rocket" data-spot="booster" style="left: 38%; top: 24%;">双助推器 <span aria-hidden="true">+</span></button>
+        <button type="button" class="hotspot-pin" data-group="rocket" data-spot="legs" style="left: 14%; top: 54%;">着陆腿 <span aria-hidden="true">+</span></button>
+        <button type="button" class="hotspot-pin" data-group="rocket" data-spot="plume" style="left: 39%; top: 78%;">反推喷焰 <span aria-hidden="true">+</span></button>
       </div>
       <div class="exhibit-info">
-        <span class="exhibit-tag">航空航天</span>
+        <span class="exhibit-tag">航空航天 · 火箭回收</span>
         <h2>
           <img class="spacex-wordmark" src="images/spacex-wordmark.svg" alt="SpaceX">
           <span class="rocket-title">可回收火箭</span>
         </h2>
-        <p class="exhibit-desc">图片记录两枚 Falcon Heavy 侧助推器垂直降落，着陆腿展开、尾部喷焰可见。</p>
+        <div class="spec-row">
+          <div class="spec-item">
+            <strong>2 枚</strong>
+            <span>同步降落助推器</span>
+          </div>
+          <div class="spec-item">
+            <strong>9 台</strong>
+            <span>单枚 Merlin 发动机</span>
+          </div>
+          <div class="spec-item">
+            <strong>4 根</strong>
+            <span>可展开着陆腿</span>
+          </div>
+        </div>
+        <p class="exhibit-desc">图片记录两枚 Falcon Heavy 侧助推器垂直降落，点击图片上的“+”标签查看着陆细节。</p>
+        <div class="hotspot-panel" id="rocket-hotspot-panel">
+          <h3 id="rocket-spot-title">双助推器同步着陆</h3>
+          <p id="rocket-spot-desc">左侧助推器已接近地面，右侧助推器还在下降，可以直观对比两枚火箭返回地面时的姿态与高度差。</p>
+        </div>
       </div>
     </article>
 

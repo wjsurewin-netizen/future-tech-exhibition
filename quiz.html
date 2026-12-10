@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>先逛哪个展区？ · 未来科技展览</title>
   <link rel="icon" type="image/svg+xml" href="images/brand-mark.svg">
-  <link rel="stylesheet" href="css/style.css?v=20261210-menu2">
-  <script src="js/main.js?v=20261210-nav" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=20261210-course">
+  <script src="js/main.js?v=20261210-course" defer></script>
 </head>
-<body data-page="quiz">
+<body class="has-sticky-bar" data-page="quiz">
 <header class="site-header">
   <div class="header-inner">
     <a class="site-logo" href="index.html"><img src="images/brand-mark.svg" alt="" width="32" height="32">未来科技展览</a>
@@ -96,6 +96,18 @@
     <div id="quiz-result" class="quiz-result"></div>
   </section>
 </main>
+
+<div class="sticky-bar" aria-live="polite">
+  <div class="sticky-inner">
+    <div class="sticky-summary">
+      <strong>趣味测试进度</strong>
+      <p id="quiz-live-summary">已完成 0 / 5 题，请完成全部题目</p>
+    </div>
+    <div class="sticky-action">
+      <button type="button" class="btn btn-dark btn-sm" id="quiz-bar-submit">查看测试结果</button>
+    </div>
+  </div>
+</div>
 
 <footer class="site-footer">Designed by WENJIE WANG</footer>
 </body>
