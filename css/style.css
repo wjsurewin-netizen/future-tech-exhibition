@@ -830,6 +830,16 @@ textarea {
   color: #171a20;
 }
 
+#visit-form select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 40px;
+  background-image: url("../images/select-arrow.svg");
+  background-repeat: no-repeat;
+  background-position: right 16px center;
+  background-size: 12px 8px;
+}
+
 .visit-form input:focus,
 .visit-form select:focus {
   outline: none;
