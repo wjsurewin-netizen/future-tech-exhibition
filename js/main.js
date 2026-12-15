@@ -601,34 +601,112 @@ function initHomeEffects() {
   initHomeCarousel(motion, updatePage);
 }
 
-// 4. 移动端导航：点击菜单，再点击栏目展开子项。
-function initMobileNav() {
+// 4. 电脑端展示图片和快捷链接，手机端保留折叠菜单。
+function initNavigation() {
+  const header = document.querySelector(".site-header");
   const toggle = document.getElementById("menu-toggle");
   const nav = document.getElementById("site-nav");
-  if (!toggle || !nav) return;
-  const links = nav.querySelectorAll(".nav-parent");
-  function closeSubmenus() {
-    for (let i = 0; i < links.length; i++) {
-      links[i].parentNode.classList.remove("submenu-open");
-      links[i].setAttribute("aria-expanded", "false");
+  const buttons = nav.querySelectorAll(".nav-parent");
+  const desktop = window.matchMedia("(min-width: 769px)");
+  const mouse = window.matchMedia("(hover: hover)");
+  let hoverTimer;
+  const previews = {
+    "exhibits-panel": [
+      ["NVIDIA 图形芯片", "nvidia-rtx-3090-chip.jpg", "exhibits.html?cat=人工智能#nvidia-chip"],
+      ["Tesla Optimus", "tesla-optimus.jpg", "exhibits.html?cat=人工智能#tesla-optimus"],
+      ["火箭回收", "rocket.jpg", "exhibits.html?cat=航空航天#rocket-exhibit"]
+    ],
+    "services-panel": [
+      ["智能辅助驾驶专题", "tesla-fsd.jpg", "zone-ai.html#driving"],
+      ["人形机器人对比", "unitree-g1.jpg", "zone-ai.html#robot-compare"],
+      ["观看火箭升空", "spacex-crs34-hero.jpg", "index.html#rocket-video"]
+    ]
+  };
+
+  // 首次展开时才加载对应的三张图片。
+  function addPreviews(panel) {
+    const inner = panel.querySelector(".nav-panel-inner");
+    if (inner.querySelector(".nav-previews")) return;
+    const items = previews[panel.id];
+    const row = makeElement("div", "", "nav-previews");
+    for (let i = 0; i < items.length; i++) {
+      const link = document.createElement("a");
+      link.href = items[i][2];
+      const frame = document.createElement("span");
+      const image = document.createElement("img");
+      image.src = "images/" + items[i][1];
+      image.alt = "";
+      frame.appendChild(image);
+      link.appendChild(frame);
+      link.appendChild(document.createTextNode(items[i][0]));
+      row.appendChild(link);
+    }
+    inner.insertBefore(row, inner.firstChild);
+  }
+
+  function showPanel(button) {
+    clearTimeout(hoverTimer);
+    for (let i = 0; i < buttons.length; i++) {
+      buttons[i].setAttribute("aria-expanded", buttons[i] === button);
+    }
+    header.classList.toggle("panel-open", desktop.matches && button !== null);
+    if (desktop.matches && button) addPreviews(button.nextElementSibling);
+  }
+
+  function setMenu(open) {
+    showPanel(null);
+    nav.classList.toggle("open", open);
+    toggle.textContent = open ? "收起" : "菜单";
+    toggle.setAttribute("aria-expanded", open);
+  }
+
+  toggle.onclick = function () {
+    setMenu(toggle.getAttribute("aria-expanded") !== "true");
+  };
+
+  // 斜向移动到图片时会短暂经过其他栏目，停留后才切换。
+  const entries = header.querySelectorAll(".site-logo, .site-nav > ul > li > a, .nav-parent");
+  for (let i = 0; i < entries.length; i++) {
+    const entry = entries[i];
+    const isButton = entry.classList.contains("nav-parent");
+    entry.onmouseenter = function () {
+      if (!desktop.matches || !mouse.matches) return;
+      clearTimeout(hoverTimer);
+      hoverTimer = setTimeout(function () {
+        showPanel(isButton ? entry : null);
+      }, 120);
+    };
+    entry.onmouseleave = function () { clearTimeout(hoverTimer); };
+    if (isButton) {
+      entry.onclick = function () {
+        const open = entry.getAttribute("aria-expanded") === "true";
+        const canCollapse = !desktop.matches || !mouse.matches || !entry.matches(":hover");
+        showPanel(open && canCollapse ? null : entry);
+      };
     }
   }
-  toggle.onclick = function () {
-    let open = toggle.getAttribute("aria-expanded") !== "true";
-    nav.classList.toggle("open", open);
-    if (!open) closeSubmenus();
-    toggle.textContent = open ? "收起" : "菜单";
-    toggle.setAttribute("aria-expanded", open ? "true" : "false");
+
+  header.onmouseleave = function () {
+    if (desktop.matches) showPanel(null);
   };
-  function bindParent(link) {
-    link.onclick = function () {
-      let opening = link.getAttribute("aria-expanded") !== "true";
-      closeSubmenus();
-      if (opening) link.parentNode.classList.add("submenu-open");
-      link.setAttribute("aria-expanded", opening ? "true" : "false");
-    };
-  }
-  for (let i = 0; i < links.length; i++) bindParent(links[i]);
+  header.onfocusout = function (event) {
+    if (event.relatedTarget && !header.contains(event.relatedTarget)) setMenu(false);
+  };
+  document.onclick = function (event) {
+    if (!header.contains(event.target) || event.target.closest(".nav-panel a")) setMenu(false);
+  };
+  document.onkeydown = function (event) {
+    if (event.key !== "Escape") return;
+    const active = nav.querySelector('.nav-parent[aria-expanded="true"]');
+    if (active) {
+      showPanel(null);
+      active.focus();
+    } else if (nav.classList.contains("open")) {
+      setMenu(false);
+      toggle.focus();
+    }
+  };
+  desktop.onchange = function () { setMenu(false); };
 }
 
 // 5. 匿名留言只在当前页面显示。
@@ -727,7 +805,7 @@ function initHotspots() {
 
 // 页面加载入口
 function initPage() {
-  initMobileNav();
+  initNavigation();
   let pageName = document.body.getAttribute("data-page");
   if (pageName === "index") {
     initHomeEffects();

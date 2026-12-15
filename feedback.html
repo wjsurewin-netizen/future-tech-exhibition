@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>观众留言 · 未来科技展览</title>
   <link rel="icon" type="image/svg+xml" href="images/brand-mark.svg">
-  <link rel="stylesheet" href="css/style.css?v=20261215-home2">
-  <script src="js/main.js?v=20261215-home2" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=20261215-panel">
+  <script src="js/main.js?v=20261215-panel" defer></script>
 </head>
 <body data-page="feedback">
 <header class="site-header">
@@ -17,21 +17,29 @@
       <ul>
         <li><a href="index.html">首页</a></li>
         <li>
-          <button type="button" class="nav-parent" aria-expanded="false">展品 <span class="nav-chevron" aria-hidden="true">▾</span></button>
-          <ul class="sub-nav">
-            <li><a href="exhibits.html">全部展品</a></li>
-            <li><a href="zone-ai.html">人工智能</a></li>
-            <li><a href="zone-space.html">航空航天</a></li>
-          </ul>
+          <button type="button" class="nav-parent" aria-expanded="false" aria-controls="exhibits-panel">展品</button>
+          <div class="nav-panel" id="exhibits-panel">
+            <div class="nav-panel-inner">
+              <ul class="sub-nav">
+                <li><a href="exhibits.html">全部展品</a></li>
+                <li><a href="zone-ai.html">人工智能</a></li>
+                <li><a href="zone-space.html">航空航天</a></li>
+              </ul>
+            </div>
+          </div>
         </li>
         <li>
-          <button type="button" class="nav-parent active" aria-expanded="false">服务 <span class="nav-chevron" aria-hidden="true">▾</span></button>
-          <ul class="sub-nav">
-            <li><a href="visit.html">预约参观</a></li>
-            <li><a href="guide.html">参观指南</a></li>
-            <li><a href="news.html">展览动态</a></li>
-            <li><a href="feedback.html" class="active">观众留言</a></li>
-          </ul>
+          <button type="button" class="nav-parent active" aria-expanded="false" aria-controls="services-panel">服务</button>
+          <div class="nav-panel" id="services-panel">
+            <div class="nav-panel-inner">
+              <ul class="sub-nav">
+                <li><a href="visit.html">预约参观</a></li>
+                <li><a href="guide.html">参观指南</a></li>
+                <li><a href="news.html">展览动态</a></li>
+                <li><a href="feedback.html" class="active">观众留言</a></li>
+              </ul>
+            </div>
+          </div>
         </li>
         <li><a href="about.html">关于</a></li>
       </ul>
