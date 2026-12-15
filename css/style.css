@@ -1,4 +1,4 @@
-/* 未来科技展览（极简展板风 · 教材基础 CSS） */
+/* 未来科技展览 */
 * {
   box-sizing: border-box;
 }
@@ -246,28 +246,19 @@ textarea {
   position: relative;
 }
 
-/* 轮播和下方展区共用同一种整屏展板。 */
+/* 轮播背景与标题分层，鼠标只移动背景。 */
 .board {
   position: relative;
   height: 100vh;
   background-color: #253044;
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-}
-
-.board-driving {
-  background-image: url("../images/tesla-fsd.jpg");
 }
 
 .board-robot {
-  background-image: url("../images/unitree-g1.jpg");
   background-color: #ffffff;
-  background-size: auto 80%;
-  background-position: center bottom;
 }
 
 .hero-slide {
+  overflow: hidden;
   display: none;
 }
 
@@ -295,6 +286,14 @@ textarea {
   object-fit: cover;
 }
 
+.carousel-arrow,
+.carousel-dots {
+  border: 1px solid #ffffffb3;
+  background-color: #ffffffc7;
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
 .carousel-arrow {
   position: absolute;
   top: 50%;
@@ -302,17 +301,16 @@ textarea {
   height: 40px;
   margin-top: -20px;
   padding: 0;
-  border: 1px solid #e5e5e5;
   border-radius: 50%;
-  background-color: #f5f5f5;
   box-shadow: 0 4px 14px #d0d1d2, inset 0 1px 2px #ffffff;
   color: #171a20;
   cursor: pointer;
   z-index: 10;
-  transition: background-color 0.2s, box-shadow 0.2s;
+  transition: transform 0.25s, background-color 0.25s, box-shadow 0.25s;
 }
 
 .carousel-arrow:hover {
+  transform: translateY(-3px) scale(1.06);
   background-color: #ffffff;
   box-shadow: 0 6px 18px #bcbec0, inset 0 1px 2px #ffffff;
 }
@@ -356,11 +354,10 @@ textarea {
   width: 102px;
   height: 34px;
   padding: 0 10px;
-  border: 1px solid #e5e5e5;
   border-radius: 24px;
-  background-color: #f5f5f5;
   box-shadow: 0 4px 16px #d0d1d2, inset 0 1px 2px #ffffff;
   transform: translateX(-50%);
+  transition: transform 0.25s;
   z-index: 10;
 }
 
@@ -499,29 +496,20 @@ textarea {
   margin-right: 4%;
   overflow: hidden;
   border-radius: 12px;
-  background-size: cover;
-  background-position: center;
-  transition: opacity 0.7s, transform 0.7s;
-}
-
-.home-card.card-pending {
-  opacity: 0;
-  transform: translateY(36px);
+  box-shadow: 0 12px 34px #171a2014;
+  transition: opacity 0.7s, transform 0.45s, box-shadow 0.45s;
 }
 
 .home-card-last {
   margin-right: 0;
-  transition-delay: 0.12s;
 }
 
 .home-card-ai {
-  background-image: url("../images/nvidia-rtx-3090-chip.jpg");
   background-color: #d8e7ed;
   color: #171a20;
 }
 
 .home-card-space {
-  background-image: url("../images/rocket.jpg");
   background-color: #bfd2e5;
   color: #171a20;
 }
@@ -593,9 +581,9 @@ textarea {
   width: 56%;
   height: 76vh;
   border-radius: 12px;
-  background-image: url("../images/tesla-optimus.jpg");
-  background-size: cover;
-  background-position: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 20px 50px #171a201a;
 }
 
 /* 内页顶部留白导语 */
@@ -783,7 +771,7 @@ textarea {
   color: #5c5e62;
 }
 
-/* 预约参观页：极简表单与我的预约记录 */
+/* 预约表单和本机记录 */
 .visit-wrap {
   width: 92%;
   max-width: 680px;
@@ -984,19 +972,6 @@ textarea {
   margin: 0 auto 84px;
 }
 
-.note-photo {
-  margin-bottom: 28px;
-  overflow: hidden;
-  border-radius: 4px;
-}
-
-.note-photo img {
-  display: block;
-  width: 100%;
-  height: 360px;
-  object-fit: cover;
-}
-
 .note-body p {
   margin: 0 0 16px;
   font-size: 16px;
@@ -1036,24 +1011,11 @@ textarea {
   border-bottom: 1px solid #e5e5e5;
 }
 
-.feedback-item h3 {
-  margin: 0 0 6px;
-  font-size: 16px;
-  color: #171a20;
-}
-
-.feedback-item h3 span {
-  margin-left: 10px;
-  font-size: 13px;
-  font-weight: normal;
-  color: #5c5e62;
-}
-
 .feedback-item p {
   margin: 0;
   font-size: 15px;
   line-height: 1.7;
-  color: #5c5e62;
+  overflow-wrap: anywhere;
 }
 
 /* 极简页脚 */
@@ -1065,7 +1027,7 @@ textarea {
   border-top: 1px solid #f0f0f0;
 }
 
-/* 移动端适配（单断点） */
+/* 移动端布局 */
 @media (max-width: 768px) {
   body {
     padding-top: 58px;
@@ -1085,28 +1047,14 @@ textarea {
     display: block;
     float: right;
     margin-top: 2px;
-    padding: 6px 14px;
+    padding: 6px 16px;
     border: 1px solid #d0d1d2;
-    border-radius: 4px;
+    border-radius: 999px;
     background-color: #ffffff;
     color: #171a20;
     font-size: 14px;
     font-weight: bold;
     cursor: pointer;
-  }
-
-  .site-nav {
-    display: none;
-    float: none;
-    clear: both;
-    width: 100%;
-    padding-top: 10px;
-  }
-
-  .site-nav.open {
-    display: block;
-    max-height: 75vh;
-    overflow-y: auto;
   }
 
   .over-hero .menu-toggle {
@@ -1116,10 +1064,80 @@ textarea {
     border-color: currentColor;
   }
 
-  .over-hero .site-nav.open {
-    background-color: #ffffff;
+  .site-nav {
+    float: none;
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    width: 100%;
+    padding: 8px 16px;
+    border: 1px solid #e5e5e5;
+    border-radius: 16px;
+    background-color: #fffffffa;
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 12px 28px #171a201c;
     color: #171a20;
     text-shadow: none;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    pointer-events: none;
+    max-height: calc(100vh - 92px);
+    max-height: calc(100dvh - 92px);
+    overflow-y: auto;
+    transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
+  }
+
+  .site-nav.open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .site-nav li:first-child {
+    border-top: 0;
+  }
+
+  .over-hero .site-nav > ul > li > a,
+  .over-hero .site-nav > ul > li > a.active,
+  .over-hero .site-nav > ul > li > a:hover,
+  .over-hero .site-nav > ul > li > .nav-parent,
+  .over-hero .site-nav > ul > li > .nav-parent.active,
+  .over-hero .site-nav > ul > li > .nav-parent:hover {
+    color: #171a20;
+    text-shadow: none;
+  }
+
+  .site-nav .nav-parent {
+    width: 100%;
+    text-align: left;
+  }
+
+  .sub-nav {
+    display: none;
+    max-height: none;
+    opacity: 1;
+    visibility: visible;
+    position: static;
+    padding: 0 0 6px 12px;
+    border: 0;
+    background: transparent;
+    transition: none;
+  }
+
+  .nav-parent[aria-expanded="true"] + .sub-nav {
+    display: block;
+  }
+
+  .nav-chevron {
+    display: inline-block;
+    transition: transform 0.2s;
+  }
+
+  .nav-parent[aria-expanded="true"] .nav-chevron {
+    transform: rotate(180deg);
   }
 
   .site-nav li {
@@ -1130,6 +1148,8 @@ textarea {
 
   .site-nav a,
   .site-nav .nav-parent {
+    color: #171a20;
+    text-shadow: none;
     padding: 10px 4px;
     font-size: 15px;
     border-bottom: none;
@@ -1140,35 +1160,18 @@ textarea {
     border-bottom: none;
   }
 
-  .sub-nav {
-    position: static;
-    opacity: 1;
-    visibility: visible;
-    max-height: none;
-    overflow: visible;
-    border: none;
-    padding: 0 0 8px 18px;
-  }
-
   .sub-nav li {
     border-top: none;
   }
 
-  .sub-nav a {
-    padding: 7px 8px;
+  .site-nav .sub-nav a {
+    padding: 10px 4px;
     font-size: 14px;
   }
 
-  .note-photo img {
-    height: 220px;
-  }
-
   .board {
+    min-height: 380px;
     height: 70vh;
-  }
-
-  .board-robot {
-    background-size: auto 72%;
   }
 
   .board-head {
@@ -1214,6 +1217,7 @@ textarea {
   }
 
   .home-card {
+    min-height: 315px;
     float: none;
     width: 100%;
     height: 58vh;
@@ -1308,15 +1312,15 @@ textarea {
     height: 220px;
   }
 
-  .exhibit-row {
-    margin-bottom: 52px;
-  }
-
   .form-col,
   .form-col-right {
     float: none;
     width: 100%;
-    margin-bottom: 16px;
+    margin-bottom: 0;
+  }
+
+  .form-col-right {
+    margin-top: 22px;
   }
 
   .record-info,
@@ -1401,10 +1405,6 @@ textarea {
   font-size: 13px;
 }
 
-.feedback-item p {
-  color: #171a20;
-}
-
 .news-wrap {
   width: 92%;
   max-width: 900px;
@@ -1464,7 +1464,7 @@ textarea {
   font-size: 21px;
 }
 
-/* 借鉴 Model Y 订购页：三项指标横排、边框高亮选框、图片热点标注与底部固定摘要栏 */
+/* 三项指标横排、边框高亮选框、图片热点标注与底部固定摘要栏 */
 .spec-row {
   overflow: hidden;
   margin: 14px 0 18px;
@@ -1635,106 +1635,8 @@ body.has-sticky-bar {
 }
 
 @media (max-width: 768px) {
-  .menu-toggle {
-    border-radius: 999px;
-    padding: 6px 16px;
-  }
-
-  .site-nav {
-    display: block;
-    position: absolute;
-    top: calc(100% + 8px);
-    left: 0;
-    width: 100%;
-    padding: 8px 16px;
-    border: 1px solid #e5e5e5;
-    border-radius: 16px;
-    background-color: #ffffff;
-    box-shadow: 0 12px 28px #d0d1d2;
-    color: #171a20;
-    text-shadow: none;
-    opacity: 0;
-    visibility: hidden;
-    transform: translateY(-8px);
-    pointer-events: none;
-    max-height: calc(100vh - 92px);
-    overflow-y: auto;
-    transition: opacity 0.2s, transform 0.2s, visibility 0.2s;
-  }
-
-  .site-nav.open,
-  .over-hero .site-nav.open {
-    display: block;
-    max-height: calc(100vh - 92px);
-    overflow-y: auto;
-    background-color: #ffffff;
-    opacity: 1;
-    visibility: visible;
-    transform: translateY(0);
-    pointer-events: auto;
-  }
-
-  .site-nav li:first-child {
-    border-top: 0;
-  }
-
-  .site-nav a,
-  .site-nav .nav-parent {
-    color: #171a20;
-    text-shadow: none;
-  }
-
-  .over-hero .site-nav > ul > li > a,
-  .over-hero .site-nav > ul > li > a.active,
-  .over-hero .site-nav > ul > li > a:hover,
-  .over-hero .site-nav > ul > li > .nav-parent,
-  .over-hero .site-nav > ul > li > .nav-parent.active,
-  .over-hero .site-nav > ul > li > .nav-parent:hover {
-    color: #171a20;
-    text-shadow: none;
-  }
-
-  .site-nav .nav-parent {
-    width: 100%;
-    text-align: left;
-  }
-
-  .sub-nav {
-    display: none;
-    max-height: none;
-    opacity: 1;
-    visibility: visible;
-    position: static;
-    padding: 0 0 6px 12px;
-    border: 0;
-    background: transparent;
-    transition: none;
-  }
-
-  .nav-parent[aria-expanded="true"] + .sub-nav {
-    display: block;
-  }
-
-  .nav-chevron {
-    display: inline-block;
-    transition: transform 0.2s;
-  }
-
-  .nav-parent[aria-expanded="true"] .nav-chevron {
-    transform: rotate(180deg);
-  }
-
-  .site-nav .sub-nav a {
-    padding: 10px 4px;
-  }
-
   .form-row {
     margin-bottom: 22px;
-  }
-
-  .form-col,
-  .form-col-right {
-    margin-bottom: 0;
   }
 
   .visit-form input[type="date"] {
@@ -1842,5 +1744,660 @@ body.has-sticky-bar {
   .site-nav,
   .nav-chevron {
     transition: none;
+  }
+}
+
+/* 页面顶部细线显示阅读进度，由 JS 更新 scaleX。 */
+.home-scroll-progress {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: 130;
+  height: 3px;
+  pointer-events: none;
+}
+
+.home-scroll-progress span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #171a20, #68758a);
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.home .site-header {
+  transition: background-color 0.35s, border-color 0.35s, box-shadow 0.35s;
+}
+
+.home .site-header:not(.over-hero) {
+  background-color: #ffffffe6;
+  border-bottom-color: #171a2012;
+  box-shadow: 0 8px 28px #171a200f;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+/* 背景外层负责鼠标位移，内层负责缩放。 */
+.hero-media {
+  position: absolute;
+  inset: -8px;
+  transition: transform 0.25s ease-out;
+}
+
+.board-driving .hero-media::before,
+.board-robot .hero-media::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: center / cover no-repeat url("../images/tesla-fsd.jpg");
+}
+
+.board-robot .hero-media::before {
+  background-image: url("../images/unitree-g1.jpg");
+  background-position: center bottom;
+  background-size: auto 80%;
+}
+
+.hero-slide.active .board-head {
+  animation: homeHeroTextIn 0.8s 0.08s ease-out both;
+}
+
+.hero-slide.active .board-actions {
+  animation: homeHeroTextIn 0.8s 0.24s ease-out both;
+}
+
+.hero-slide.active .hero-media::before {
+  animation: homeHeroDrift 9s ease-out both;
+}
+
+@keyframes homeHeroTextIn {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes homeHeroDrift {
+  from { transform: scale(1.035); }
+  to { transform: scale(1.095); }
+}
+
+.hero-scroll-cue {
+  position: absolute;
+  right: 28px;
+  bottom: 28px;
+  z-index: 12;
+  text-align: center;
+  color: #ffffff;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-shadow: 0 1px 4px #171a20;
+}
+
+.hero-scroll-cue span {
+  writing-mode: vertical-rl;
+}
+
+.hero-scroll-cue i {
+  position: relative;
+  display: block;
+  width: 1px;
+  height: 46px;
+  margin: 10px auto 0;
+  overflow: hidden;
+  background: #ffffff66;
+}
+
+.hero-scroll-cue i::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 18px;
+  background: #ffffff;
+  animation: homeScrollCue 1.8s ease-in-out infinite;
+}
+
+@keyframes homeScrollCue {
+  from { transform: translateY(-20px); }
+  to { transform: translateY(50px); }
+}
+
+/* 首页按钮增加胶囊轮廓和轻微上浮，保留黑白极简配色。 */
+.home .btn {
+  position: relative;
+  overflow: hidden;
+  border-radius: 999px;
+  transition: transform 0.25s, box-shadow 0.25s, background-color 0.25s, color 0.25s, opacity 0.25s;
+}
+
+.home .btn::before {
+  content: "";
+  position: absolute;
+  top: -50%;
+  bottom: -50%;
+  left: -35%;
+  width: 24%;
+  background: #ffffff47;
+  transform: translateX(-180%) rotate(20deg);
+  transition: transform 0.55s;
+  pointer-events: none;
+}
+
+.home .btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 24px #171a2024;
+}
+
+.home .btn:hover::before {
+  transform: translateX(680%) rotate(20deg);
+}
+
+/* 未执行脚本时，正文与展区卡片直接显示。 */
+[data-reveal]:not(.home-card) {
+  transition: opacity 0.75s, transform 0.75s;
+}
+
+.reveal-pending {
+  opacity: 0;
+  transform: translateY(34px);
+}
+
+/* 展区图片单独缩放。 */
+.home .home-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  transition: transform 0.65s cubic-bezier(.2,.7,.2,1);
+}
+
+.home .home-card-ai::before {
+  background-image: url("../images/nvidia-rtx-3090-chip.jpg");
+}
+
+.home .home-card-space::before {
+  background-image: url("../images/rocket.jpg");
+}
+
+.home .home-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(180deg, #ffffffd1, #ffffff08 46%, #ffffff52);
+  pointer-events: none;
+}
+
+.home .home-card-text,
+.home .home-card-actions {
+  z-index: 1;
+}
+
+.home .home-card:not(.reveal-pending):hover {
+  transform: translateY(-12px) scale(1.018);
+  box-shadow: 0 26px 60px #171a202b;
+}
+
+.home .home-card:not(.reveal-pending):hover::before {
+  transform: scale(1.09);
+}
+
+/* 滚动堆叠展板：每张卡 sticky，JS 根据下一张距离缩小前一张。 */
+.home-motion-stack {
+  padding: 110px 0 120px;
+  background: linear-gradient(180deg, #f2f3f7, #f8f9fb);
+}
+
+.home-motion-inner {
+  width: 92%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.home-section-kicker {
+  display: block;
+  margin-bottom: 12px;
+  color: #68758a;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 0.2em;
+}
+
+.home-stack-heading {
+  margin-bottom: 54px;
+}
+
+.home-stack-card + .home-stack-card {
+  margin-top: 42px;
+}
+
+.home-stack-card {
+  position: sticky;
+  top: 96px;
+  min-height: 480px;
+  padding: 46px;
+  overflow: hidden;
+  border: 1px solid #ffffffe6;
+  border-radius: 28px;
+  background: #ffffff;
+  box-shadow: 0 24px 70px #1e26371c;
+  transform-origin: center top;
+  will-change: transform;
+}
+
+.home-stack-card:nth-child(2) { top: 112px; }
+.home-stack-card:nth-child(3) { top: 128px; }
+
+.home-stack-copy {
+  float: left;
+  width: 42%;
+  padding-top: 42px;
+}
+
+.home-stack-number {
+  display: block;
+  margin-bottom: 40px;
+  color: #68758a;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 0.14em;
+}
+
+.home-stack-copy h3 {
+  margin: 0 0 16px;
+  font-size: 36px;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+}
+
+.home-stack-copy p {
+  margin: 0 0 28px;
+  color: #5c5e62;
+  font-size: 15px;
+}
+
+.home-text-link {
+  display: inline-block;
+  padding-bottom: 5px;
+  border-bottom: 1px solid #171a20;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.home-text-link span:last-child {
+  display: inline-block;
+  margin-left: 12px;
+  transition: transform 0.25s;
+}
+
+.home-text-link:hover span:last-child {
+  transform: translateX(6px);
+}
+
+.home-stack-media {
+  float: right;
+  width: 53%;
+  position: relative;
+  height: 360px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: #e5e8ed;
+}
+
+.home-stack-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.65s cubic-bezier(.2,.7,.2,1);
+}
+
+.home-stack-card:hover .home-stack-media img {
+  transform: scale(1.055);
+}
+
+.home-media-badge {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  padding: 8px 14px;
+  border: 1px solid #ffffff80;
+  border-radius: 999px;
+  color: #ffffff;
+  background: #171a207a;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 0.08em;
+}
+
+/* Optimus 专题保留分列布局，图片增加轻微的悬停推进。 */
+.home .home-feature-photo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("../images/tesla-optimus.jpg");
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  transition: transform 0.8s cubic-bezier(.2,.7,.2,1);
+}
+
+.home .home-feature-photo:hover::before {
+  transform: scale(1.045);
+}
+
+/* 双行留言墙：JS 复制一组后，平移 50% 即可首尾衔接。 */
+.home-voices {
+  padding: 104px 0 112px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.home-voices .home-section-heading {
+  width: 92%;
+  max-width: 720px;
+  margin-bottom: 46px;
+}
+
+.home-marquee {
+  max-width: 1440px;
+  margin: 22px auto 0;
+  overflow-x: auto;
+  mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent);
+}
+
+.home-marquee-track {
+  width: max-content;
+  font-size: 0;
+}
+
+.loop-ready .home-marquee {
+  overflow: hidden;
+}
+
+.loop-ready .home-marquee-track {
+  animation: homeMarqueeLeft 38s linear infinite;
+}
+
+.home-marquee-reverse .home-marquee-track {
+  animation-direction: reverse;
+  animation-duration: 44s;
+}
+
+#pause-voices {
+  display: none;
+  margin-left: 16px;
+  padding: 6px 12px;
+  border: 1px solid #d0d1d2;
+  border-radius: 18px;
+  background-color: #ffffff;
+  color: #171a20;
+  cursor: pointer;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .loop-ready #pause-voices {
+    display: inline-block;
+  }
+}
+
+@media (hover: hover) {
+  .home-voice-rows:hover .home-marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+.home-voices.paused .home-marquee-track {
+  animation-play-state: paused;
+}
+
+.home-marquee-group {
+  display: inline-block;
+  vertical-align: top;
+}
+
+.home-quote-card {
+  float: left;
+  width: 340px;
+  margin-right: 20px;
+  padding: 26px;
+  border: 1px solid #e8eaf0;
+  border-radius: 20px;
+  background: #f7f8fb;
+}
+
+.home-quote-mark {
+  display: block;
+  height: 36px;
+  color: #68758a;
+  font-family: Georgia, serif;
+  font-size: 46px;
+  line-height: 1;
+}
+
+.home-quote-card p {
+  min-height: 78px;
+  margin: 8px 0 22px;
+  color: #4d515a;
+  font-size: 14px;
+}
+
+.home-avatar {
+  float: left;
+  margin-right: 12px;
+  width: 40px;
+  height: 40px;
+  line-height: 40px;
+  text-align: center;
+  border-radius: 50%;
+  color: #ffffff;
+  background: linear-gradient(135deg, #171a20, #68758a);
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.home-quote-person small {
+  display: block;
+  color: #68758a;
+  font-size: 12px;
+}
+
+.home-quote-person strong {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+@keyframes homeMarqueeLeft {
+  to { transform: translateX(-50%); }
+}
+
+.home-back-top {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 95;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  border: 1px solid #171a2026;
+  border-radius: 50%;
+  color: #171a20;
+  background: #ffffffe6;
+  box-shadow: 0 12px 30px #171a2024;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(16px);
+  transition: opacity 0.3s, transform 0.3s, visibility 0.3s, background-color 0.3s, color 0.3s;
+}
+
+.home-back-top.show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.home-back-top:hover {
+  color: #ffffff;
+  background: #171a20;
+  transform: translateY(-3px);
+}
+
+@media (max-width: 900px) {
+  .home-stack-card {
+    padding: 32px;
+  }
+
+  .home-stack-copy h3 {
+    font-size: 30px;
+  }
+
+  .home-stack-media {
+    height: 320px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-scroll-cue {
+    display: none;
+  }
+
+  .board-robot .hero-media::before {
+    background-size: auto 72%;
+  }
+
+  .home-motion-stack {
+    padding: 76px 0 84px;
+  }
+
+  .home-stack-heading {
+    margin-bottom: 34px;
+  }
+
+  .home-stack-card + .home-stack-card {
+    margin-top: 26px;
+  }
+
+  .home-stack-card {
+    top: 76px;
+    min-height: 0;
+    padding: 26px;
+    border-radius: 22px;
+  }
+
+  .home-stack-card:nth-child(2) { top: 90px; }
+  .home-stack-card:nth-child(3) { top: 104px; }
+
+  .home-stack-number {
+    margin-bottom: 24px;
+  }
+
+  .home-stack-copy h3 {
+    font-size: 28px;
+  }
+
+  .home-stack-copy p {
+    margin-bottom: 20px;
+    font-size: 14px;
+  }
+
+  .home-stack-copy,
+  .home-stack-media {
+    float: none;
+    width: 100%;
+    padding-top: 0;
+  }
+
+  .home-stack-media {
+    margin-top: 26px;
+    height: 240px;
+  }
+
+  .home-voices {
+    padding: 76px 0 82px;
+  }
+
+  .home-voices .home-section-heading {
+    margin-bottom: 32px;
+  }
+
+  .home-quote-card {
+    width: 282px;
+    padding: 22px;
+  }
+
+  .home-quote-card p {
+    min-height: 100px;
+  }
+
+  .home-back-top {
+    right: 16px;
+    bottom: 16px;
+    width: 44px;
+    height: 44px;
+  }
+}
+
+/* 屏幕比展板矮时，让展板随正文滚动，避免下一张挡住链接。 */
+@media (max-height: 690px), (prefers-reduced-motion: reduce) {
+  .home-stack-card {
+    position: static;
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .carousel-dots:hover {
+    transform: translate(-50%, -3px);
+  }
+}
+
+@media (hover: none) {
+  .home .home-card:not(.reveal-pending):hover,
+  .home .btn:hover,
+  .home .carousel-arrow:hover {
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .home *,
+  .home *::before,
+  .home *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .home .hero-slide .board-actions {
+    bottom: 98px;
+  }
+
+  .home .carousel-dots {
+    bottom: 56px;
+  }
+
+  .home .hero-media {
+    inset: 0;
+    transform: none !important;
+  }
+
+  .home .home-marquee {
+    overflow-x: auto;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+
+  .home-marquee-group[aria-hidden] {
+    display: none;
   }
 }

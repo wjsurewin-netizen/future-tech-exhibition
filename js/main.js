@@ -1,5 +1,3 @@
-// 未来科技展览交互脚本（课堂写法：let / const / function / for 循环）
-
 // 通用：获取今天日期 YYYY-MM-DD
 function pad2(n) {
   if (n < 10) return "0" + n;
@@ -9,27 +7,6 @@ function pad2(n) {
 function today() {
   const now = new Date();
   return now.getFullYear() + "-" + pad2(now.getMonth() + 1) + "-" + pad2(now.getDate());
-}
-
-// 通用：增删 className（保留原有按钮样式类）
-function addClass(el, cls) {
-  let current = el.className ? el.className.split(" ") : [];
-  for (let i = 0; i < current.length; i++) {
-    if (current[i] === cls) return;
-  }
-  current.push(cls);
-  el.className = current.join(" ");
-}
-
-function removeClass(el, cls) {
-  let current = el.className ? el.className.split(" ") : [];
-  let kept = [];
-  for (let i = 0; i < current.length; i++) {
-    if (current[i] !== "" && current[i] !== cls) {
-      kept.push(current[i]);
-    }
-  }
-  el.className = kept.join(" ");
 }
 
 // 通用：创建并设置文本元素
@@ -48,9 +25,9 @@ function hasValue(list, target) {
   return false;
 }
 
-// 通用：读取 URL 查询参数（不使用 URLSearchParams）
+// 通用：读取 URL 查询参数
 function getQueryParam(key) {
-  let search = window.location.search;
+  const search = window.location.search;
   if (!search || search.length < 2) return "";
   let pairs = search.substring(1).split("&");
   for (let i = 0; i < pairs.length; i++) {
@@ -73,7 +50,7 @@ function initExhibits() {
   function applyExhibitFilter() {
     let keyword = "";
     if (searchInput && searchInput.value) {
-      keyword = searchInput.value.replace(/^\s+|\s+$/g, "").toLowerCase();
+      keyword = searchInput.value.trim().toLowerCase();
     }
 
     let visibleCount = 0;
@@ -87,9 +64,9 @@ function initExhibits() {
       if (matchCat && matchText) {
         row.style.display = "block";
         if (visibleCount % 2 === 1) {
-          addClass(row, "reverse");
+          row.classList.add("reverse");
         } else {
-          removeClass(row, "reverse");
+          row.classList.remove("reverse");
         }
         visibleCount++;
       } else {
@@ -104,9 +81,9 @@ function initExhibits() {
 
   function setActiveFilter(targetBtn) {
     for (let i = 0; i < filterBtns.length; i++) {
-      removeClass(filterBtns[i], "active");
+      filterBtns[i].classList.remove("active");
     }
-    addClass(targetBtn, "active");
+    targetBtn.classList.add("active");
     activeCategory = targetBtn.getAttribute("data-filter") || "全部";
     applyExhibitFilter();
   }
@@ -122,8 +99,7 @@ function initExhibits() {
   }
 
   if (searchInput) {
-    searchInput.onkeyup = applyExhibitFilter;
-    searchInput.onchange = applyExhibitFilter;
+    searchInput.oninput = applyExhibitFilter;
   }
 
   // 详情展开与收起（显示与隐藏）
@@ -147,8 +123,14 @@ function initExhibits() {
     }
   }
 
-  // 支持从首页 ?cat=xxx 直接定位到对应展区
+  // 展品书签优先于分类参数，避免目标被筛选隐藏。
   let queryCat = getQueryParam("cat");
+  const target = document.getElementById(window.location.hash.substring(1));
+  const isExhibit = target && target.classList.contains("exhibit-row");
+  if (isExhibit) {
+    queryCat = target.getAttribute("data-category");
+    searchInput.value = "";
+  }
   if (queryCat) {
     for (let k = 0; k < filterBtns.length; k++) {
       if (filterBtns[k].getAttribute("data-filter") === queryCat) {
@@ -157,23 +139,12 @@ function initExhibits() {
       }
     }
   }
-  let hash = window.location.hash.substring(1);
-  let target = hash ? document.getElementById(decodeURIComponent(hash)) : null;
-  if (target && hasValue(["nvidia-chip", "rocket-exhibit", "unitree-g1"], hash)) {
-    searchInput.value = "";
-    for (let m = 0; m < filterBtns.length; m++) {
-      if (filterBtns[m].getAttribute("data-filter") === target.getAttribute("data-category")) {
-        setActiveFilter(filterBtns[m]);
-        break;
-      }
-    }
-    target.scrollIntoView();
-  }
+  if (isExhibit) target.scrollIntoView();
 }
 
 // 2. 预约参观页逻辑（localStorage 仅在本页读写，含 2 条预置记录）
 function initVisit() {
-  let storageKey = "future.exhibit.visits.v2";
+  const storageKey = "future.exhibit.visits.v2";
   const form = document.getElementById("visit-form");
   const visitorInput = form.elements["visitor"];
   const zoneSelect = form.elements["zone"];
@@ -185,7 +156,6 @@ function initVisit() {
   const countSpace = document.getElementById("count-space");
   const countAll = document.getElementById("count-all");
   const barSummary = document.getElementById("visit-live-summary");
-  const barSubmit = document.getElementById("visit-bar-submit");
 
   const allowedZones = ["全馆通览", "人工智能", "航空航天"];
   const allowedSlots = ["上午 09:30-11:30", "下午 14:00-16:30"];
@@ -201,16 +171,15 @@ function initVisit() {
 
   function updateVisitBar() {
     if (!barSummary) return;
-    let name = visitorInput.value.replace(/^\s+|\s+$/g, "") || "待填姓名";
+    const name = visitorInput.value.trim() || "待填姓名";
     barSummary.textContent = name + " · " + zoneSelect.value + " · " + dayInput.value + " · " + (slotSelect.value || "尚未选择时段");
   }
   visitorInput.oninput = updateVisitBar;
   zoneSelect.onchange = updateVisitBar;
   dayInput.onchange = updateVisitBar;
   slotSelect.onchange = updateVisitBar;
-  if (barSubmit) barSubmit.onclick = function () { form.querySelector('button[type="submit"]').click(); };
 
-  // 使用 Date 时间戳拼接编号，保证 file:// 下可直接运行
+  // 用时间和随机数生成预约编号。
   function makeRecordId() {
     return "V" + new Date().getTime() + "_" + Math.floor(Math.random() * 1000);
   }
@@ -325,7 +294,7 @@ function initVisit() {
   }
 
   form.onsubmit = function () {
-    let name = visitorInput.value.replace(/^\s+|\s+$/g, "");
+    let name = visitorInput.value.trim();
     let zone = zoneSelect.value;
     let day = dayInput.value;
     let slot = slotSelect.value;
@@ -386,7 +355,6 @@ function initQuiz() {
   const resetBtn = document.getElementById("quiz-reset");
   const resultBox = document.getElementById("quiz-result");
   const barSummary = document.getElementById("quiz-live-summary");
-  const barSubmit = document.getElementById("quiz-bar-submit");
   function updateQuizBar() {
     if (!barSummary) return;
     let answered = 0;
@@ -404,7 +372,6 @@ function initQuiz() {
     else barSummary.textContent = "已完成 " + answered + " / 5 题，还差第 " + missing.join("、") + " 题";
   }
   form.onchange = updateQuizBar;
-  if (barSubmit) barSubmit.onclick = function () { form.querySelector('button[type="submit"]').click(); };
 
   let types = ["ai", "space", "robot", "all"];
   let titles = [
@@ -484,129 +451,154 @@ function initQuiz() {
   updateQuizBar();
 }
 
-// 0. 首页顶部三屏轮播：第 1 屏视频，停留后自动切到第 2、3 屏图片并循环
-function initHomeCarousel() {
+// 首页轮播。减少动态效果时只允许手动切换。
+function initHomeCarousel(motion, updatePage) {
   const header = document.querySelector(".site-header");
   const slides = document.querySelectorAll(".hero-slide");
   const dots = document.querySelectorAll(".carousel-dot");
-  const prevBtn = document.getElementById("hero-prev");
-  const nextBtn = document.getElementById("hero-next");
   const video = document.getElementById("hero-video");
-  if (!slides || slides.length === 0) return;
-
   let current = 0;
-  let timer = null;
-
-  function scheduleNext() {
-    if (timer) {
-      clearTimeout(timer);
-      timer = null;
-    }
-    // 视频屏用 9 秒展示升空和回落，后两张图片各停留 5 秒。
-    let delay = current === 0 ? 9000 : 5000;
-    timer = setTimeout(function () {
-      showSlide(current + 1);
-    }, delay);
-  }
+  let timer;
 
   function showSlide(index) {
-    let next = index;
-    if (next >= slides.length) next = 0;
-    if (next < 0) next = slides.length - 1;
-    current = next;
-
-    if (slides[current].getAttribute("data-nav") === "dark") {
-      addClass(header, "light-hero");
-    } else {
-      removeClass(header, "light-hero");
-    }
-
+    clearTimeout(timer);
+    current = (index + slides.length) % slides.length;
+    header.classList.toggle("light-hero", slides[current].getAttribute("data-nav") === "dark");
     for (let i = 0; i < slides.length; i++) {
-      if (i === current) {
-        addClass(slides[i], "active");
-      } else {
-        removeClass(slides[i], "active");
-      }
+      slides[i].classList.toggle("active", i === current);
+      dots[i].classList.toggle("active", i === current);
+      dots[i].setAttribute("aria-pressed", i === current);
     }
 
-    for (let j = 0; j < dots.length; j++) {
-      if (j === current) {
-        addClass(dots[j], "active");
-      } else {
-        removeClass(dots[j], "active");
-      }
+    video.controls = motion.matches;
+    if (current === 0 && !motion.matches && !document.hidden) {
+      video.currentTime = 0;
+      video.play().catch(function (error) {
+        // 浏览器限制自动播放时仍可手动观看。
+        if (error.name === "NotAllowedError") video.controls = true;
+      });
+    } else {
+      video.pause();
     }
-
-    if (video) {
-      if (current === 0) {
-        try {
-          video.currentTime = 0;
-          video.play();
-        } catch (e) {}
-      } else {
-        try {
-          video.pause();
-        } catch (e) {}
-      }
+    if (!motion.matches && !document.hidden) {
+      timer = setTimeout(function () {
+        showSlide(current + 1);
+      }, current === 0 ? 9000 : 5000);
     }
-
-    scheduleNext();
   }
 
-  function bindDot(btn, index) {
-    btn.onclick = function () {
-      showSlide(index);
-    };
+  for (let i = 0; i < dots.length; i++) {
+    dots[i].onclick = function () { showSlide(i); };
   }
-
-  for (let k = 0; k < dots.length; k++) {
-    bindDot(dots[k], k);
-  }
-
-  if (prevBtn) {
-    prevBtn.onclick = function () {
-      showSlide(current - 1);
-    };
-  }
-
-  if (nextBtn) {
-    nextBtn.onclick = function () {
-      showSlide(current + 1);
-    };
-  }
-
-  scheduleNext();
+  document.getElementById("hero-prev").onclick = function () { showSlide(current - 1); };
+  document.getElementById("hero-next").onclick = function () { showSlide(current + 1); };
+  document.onvisibilitychange = function () {
+    if (document.hidden) {
+      clearTimeout(timer);
+      video.pause();
+    } else if (!motion.matches) {
+      showSlide(current);
+    }
+  };
+  showSlide(0);
+  motion.onchange = function () {
+    updatePage();
+    showSlide(current);
+  };
 }
 
-// 首页滚动时，更新固定导航的底色，并显示进入视野的卡片。
-function initHomeScroll() {
+function initHomeEffects() {
+  const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const header = document.querySelector(".site-header");
   const carousel = document.querySelector(".hero-carousel");
-  const cards = document.querySelectorAll(".home-card");
+  const cards = document.querySelectorAll(".home-stack-card");
+  const progress = document.getElementById("home-scroll-progress");
+  const backTop = document.getElementById("home-back-top");
+  const items = document.querySelectorAll("[data-reveal]");
+  const pending = [];
 
-  function updateOnScroll() {
-    if (carousel.getBoundingClientRect().bottom > header.offsetHeight) {
-      addClass(header, "over-hero");
-    } else {
-      removeClass(header, "over-hero");
+  // 只把首屏以外的内容加入渐入队列。没有脚本时正文默认可见。
+  for (let i = 0; i < items.length; i++) {
+    if (!motion.matches && items[i].getBoundingClientRect().top >= window.innerHeight) {
+      items[i].classList.add("reveal-pending");
+      pending.push(items[i]);
     }
+  }
 
-    for (let i = 0; i < cards.length; i++) {
-      if (cards[i].getBoundingClientRect().top < window.innerHeight * 0.8) {
-        removeClass(cards[i], "card-pending");
+  function updatePage() {
+    const height = window.innerHeight;
+    const top = Math.max(0, document.documentElement.scrollTop);
+    const distance = document.documentElement.scrollHeight - height;
+    const overHero = carousel.getBoundingClientRect().bottom > header.offsetHeight;
+    const positions = [];
+    const heights = [];
+    const stackEnabled = getComputedStyle(cards[0]).position === "sticky";
+    if (stackEnabled) {
+      for (let i = 0; i < cards.length; i++) {
+        positions.push(cards[i].getBoundingClientRect().top);
+        heights.push(cards[i].offsetHeight);
       }
     }
-  }
+    for (let i = pending.length - 1; i >= 0; i--) {
+      if (motion.matches || pending[i].getBoundingClientRect().top < height * 0.92) {
+        pending[i].classList.remove("reveal-pending");
+        pending.splice(i, 1);
+      }
+    }
 
-  for (let i = 0; i < cards.length; i++) {
-    if (cards[i].getBoundingClientRect().top >= window.innerHeight * 0.8) {
-      addClass(cards[i], "card-pending");
+    header.classList.toggle("over-hero", overHero);
+    backTop.classList.toggle("show", top > 600);
+    const ratio = distance > 0 ? Math.min(1, top / distance) : 0;
+    progress.style.transform = "scaleX(" + ratio + ")";
+
+    // 下一张展板靠近时逐渐缩小当前展板，最多缩小 5.5%。
+    for (let i = 0; i < cards.length - 1; i++) {
+      if (!stackEnabled) {
+        cards[i].style.transform = "";
+        continue;
+      }
+      const gap = positions[i + 1] - positions[i];
+      const amount = Math.max(0, Math.min(1, 1 - gap / heights[i]));
+      cards[i].style.transform = "scale(" + (1 - amount * 0.055) + ")";
     }
   }
 
-  window.onscroll = updateOnScroll;
-  window.onresize = updateOnScroll;
-  updateOnScroll();
+  // 外层跟随鼠标，内层图片独立缩放。
+  if (window.matchMedia("(hover: hover)").matches) {
+    carousel.onmousemove = function (event) {
+      if (motion.matches) return;
+      const rect = carousel.getBoundingClientRect();
+      const x = ((event.clientX - rect.left) / rect.width - 0.5) * 12;
+      const y = ((event.clientY - rect.top) / rect.height - 0.5) * 9;
+      carousel.querySelector(".active .hero-media").style.transform = "translate(" + x + "px," + y + "px)";
+    };
+    carousel.onmouseleave = function () {
+      const media = carousel.querySelectorAll(".hero-media");
+      for (let i = 0; i < media.length; i++) media[i].style.transform = "";
+    };
+  }
+
+  // 每排复制一组，平移一半宽度后恰好回到起点。
+  const tracks = document.querySelectorAll(".home-marquee-track");
+  for (let i = 0; i < tracks.length; i++) {
+    const copy = tracks[i].firstElementChild.cloneNode(true);
+    copy.setAttribute("aria-hidden", "true");
+    tracks[i].appendChild(copy);
+  }
+  const voices = document.querySelector(".home-voices");
+  voices.classList.add("loop-ready");
+  const pause = document.getElementById("pause-voices");
+  pause.onclick = function () {
+    const paused = voices.classList.toggle("paused");
+    pause.textContent = paused ? "继续滚动" : "暂停滚动";
+  };
+  backTop.onclick = function () {
+    window.scrollTo({ top: 0, behavior: motion.matches ? "auto" : "smooth" });
+  };
+  window.onscroll = updatePage;
+  window.onresize = updatePage;
+  updatePage();
+  initHomeCarousel(motion, updatePage);
 }
 
 // 4. 移动端导航：点击菜单，再点击栏目展开子项。
@@ -617,14 +609,14 @@ function initMobileNav() {
   const links = nav.querySelectorAll(".nav-parent");
   function closeSubmenus() {
     for (let i = 0; i < links.length; i++) {
-      removeClass(links[i].parentNode, "submenu-open");
+      links[i].parentNode.classList.remove("submenu-open");
       links[i].setAttribute("aria-expanded", "false");
     }
   }
   toggle.onclick = function () {
     let open = toggle.getAttribute("aria-expanded") !== "true";
-    if (open) addClass(nav, "open");
-    else { removeClass(nav, "open"); closeSubmenus(); }
+    nav.classList.toggle("open", open);
+    if (!open) closeSubmenus();
     toggle.textContent = open ? "收起" : "菜单";
     toggle.setAttribute("aria-expanded", open ? "true" : "false");
   };
@@ -632,7 +624,7 @@ function initMobileNav() {
     link.onclick = function () {
       let opening = link.getAttribute("aria-expanded") !== "true";
       closeSubmenus();
-      if (opening) addClass(link.parentNode, "submenu-open");
+      if (opening) link.parentNode.classList.add("submenu-open");
       link.setAttribute("aria-expanded", opening ? "true" : "false");
     };
   }
@@ -659,7 +651,7 @@ function initFeedback() {
     }
   }
   form.onsubmit = function () {
-    let content = contentInput.value.replace(/^\s+|\s+$/g, "");
+    let content = contentInput.value.trim();
     if (!content) { message.textContent = "请填写留言内容。"; return false; }
     records.unshift({ content: content, example: false });
     contentInput.value = "";
@@ -685,12 +677,12 @@ function initRobotCompare() {
       let key = button.getAttribute("data-robot");
       let item = values[key];
       if (!item) return;
-      for (let i = 0; i < buttons.length; i++) removeClass(buttons[i], "active");
-      addClass(button, "active");
+      for (let i = 0; i < buttons.length; i++) buttons[i].classList.remove("active");
+      button.classList.add("active");
       img.src = item[1];
       img.alt = item[2];
-      if (key === "g1") addClass(img, "robot-product-photo");
-      else removeClass(img, "robot-product-photo");
+      if (key === "g1") img.classList.add("robot-product-photo");
+      else img.classList.remove("robot-product-photo");
       title.textContent = item[0];
       document.getElementById("robot-stat-1-val").textContent = item[3];
       document.getElementById("robot-stat-2-val").textContent = item[4];
@@ -723,9 +715,9 @@ function initHotspots() {
       let spot = pin.getAttribute("data-spot");
       if (!notes[group] || !notes[group][spot]) return;
       for (let i = 0; i < pins.length; i++) {
-        if (pins[i].getAttribute("data-group") === group) removeClass(pins[i], "active");
+        if (pins[i].getAttribute("data-group") === group) pins[i].classList.remove("active");
       }
-      addClass(pin, "active");
+      pin.classList.add("active");
       document.getElementById(group + "-spot-title").textContent = notes[group][spot][0];
       document.getElementById(group + "-spot-desc").textContent = notes[group][spot][1];
     };
@@ -734,12 +726,11 @@ function initHotspots() {
 }
 
 // 页面加载入口
-window.onload = function () {
+function initPage() {
   initMobileNav();
   let pageName = document.body.getAttribute("data-page");
   if (pageName === "index") {
-    initHomeCarousel();
-    initHomeScroll();
+    initHomeEffects();
   } else if (pageName === "exhibits") {
     initExhibits();
   } else if (pageName === "zone-ai") {
@@ -754,4 +745,7 @@ window.onload = function () {
   } else if (pageName === "feedback") {
     initFeedback();
   }
-};
+}
+
+// 所有页面都通过 defer 加载脚本，导航无需等待图片和视频下载完成。
+initPage();
