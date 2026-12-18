@@ -2525,11 +2525,6 @@ body[data-page="feedback"] {
 }
 
 /* 展品详情与预约记录 */
-.exhibit-media .diagram {
-  height: auto;
-  border-radius: 8px;
-}
-
 .image-note {
   margin: 10px 0 0;
   color: #5c5e62;
@@ -2571,7 +2566,7 @@ body[data-page="feedback"] {
 }
 
 .home .home-card-frontier::before {
-  background: #e8f0f8 url("../images/digital-city.svg") center 63% / 106% auto no-repeat;
+  background-image: url("../images/digital-city.jpg");
 }
 
 /* 首页时间线，沿用 data-reveal 的滚动渐入。 */
