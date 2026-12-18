@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>展览动态 · 未来科技展览</title>
-  <link rel="icon" type="image/svg+xml" href="images/brand-mark.svg">
-  <link rel="stylesheet" href="css/style.css?v=20261215-glide">
-  <script src="js/main.js?v=20261215-panel" defer></script>
+  <title>展览动态 · OpenWorld</title>
+  <link rel="icon" type="image/svg+xml" href="images/brand-mark.svg?v=ow">
+  <link rel="stylesheet" href="css/style.css?v=20261218-ow">
+  <script src="js/main.js?v=20261218-ow" defer></script>
 </head>
 <body data-page="news">
 <header class="site-header">
   <div class="header-inner">
-    <a class="site-logo" href="index.html"><img src="images/brand-mark.svg" alt="" width="32" height="32">未来科技展览</a>
+    <a class="site-logo" href="index.html"><img src="images/brand-mark.svg?v=ow" alt="" width="32" height="32">OpenWorld</a>
     <button type="button" class="menu-toggle" id="menu-toggle" aria-controls="site-nav" aria-expanded="false">菜单</button>
     <nav class="site-nav" id="site-nav" aria-label="主导航">
       <ul>
@@ -24,6 +24,7 @@
                 <li><a href="exhibits.html">全部展品</a></li>
                 <li><a href="zone-ai.html">人工智能</a></li>
                 <li><a href="zone-space.html">航空航天</a></li>
+                <li><a href="exhibits.html?cat=前沿科技">前沿科技</a></li>
               </ul>
             </div>
           </div>
@@ -36,6 +37,7 @@
                 <li><a href="visit.html">预约参观</a></li>
                 <li><a href="guide.html">参观指南</a></li>
                 <li><a href="news.html" class="active">展览动态</a></li>
+                <li><a href="quiz.html">科技倾向测试</a></li>
                 <li><a href="feedback.html">观众留言</a></li>
               </ul>
             </div>
@@ -50,33 +52,52 @@
 <main>
   <section class="page-intro">
     <h1>展览动态</h1>
-    <p>查看本次展览的内容更新。</p>
+    <p>关注 OpenWorld 展品与参观服务的最新消息。</p>
   </section>
-
   <section class="news-wrap">
     <article class="news-lead">
-      <img src="images/tesla-fsd.jpg" alt="车窗外的道路与 Tesla 中控屏上的道路画面">
+      <img src="images/space.jpg" alt="NASA 轨道观测示意图">
       <div class="news-lead-copy">
-        <h2>一辆车怎样看懂道路？</h2>
-        <p>观察车窗外的车道与前车，再对照 Tesla 中控屏的画面，看看辅助驾驶怎样呈现道路信息。</p>
-        <a href="zone-ai.html#driving">看智能辅助驾驶专题 →</a>
+        <time datetime="2026-12-18">2026 年 12 月 18 日</time>
+        <h2>五件展品上新，展品总数增至十二件</h2>
+        <p>新增固态电池、量子计算、低空经济无人机、数字孪生城市和柔性电子五件展品。“中国空间站与轨道观测”也更新了说明，配图采用 NASA 拍摄的轨道观测示意图。</p>
+        <a href="exhibits.html#space-station">看中国空间站与轨道观测 →</a>
       </div>
     </article>
     <article class="news-small">
-      <a href="index.html#rocket-video"><img src="images/spacex-crs34-hero.jpg" alt="Falcon 9 火箭升空画面"></a>
+      <img src="images/digital-city.svg" alt="数字孪生城市示意图">
       <div>
-        <h2>从升空到回收</h2>
-        <p>首页约 9 秒的 Falcon 9 视频展示升空与助推器着陆。展品页另有 Falcon Heavy 双助推器降落照片。</p>
-        <a href="index.html#rocket-video">观看首页火箭视频 →</a>
+        <time datetime="2026-12-18">2026 年 12 月 18 日</time>
+        <h2>前沿科技展区开放</h2>
+        <p>一座虚拟城市怎样跟上现实中的车流变化？从数字孪生城市示意图出发，探索第三个展区的四件展品。</p>
+        <a href="exhibits.html?cat=前沿科技">进入前沿科技展区 →</a>
+      </div>
+    </article>
+    <article class="news-small">
+      <img src="images/rocket.jpg" alt="双助推器着陆">
+      <div>
+        <time datetime="2026-12-18">2026 年 12 月 18 日</time>
+        <h2>三个展区均已开放模拟预约</h2>
+        <p>可单选一个展区，也可选择全馆通览。预约概览按四种选项分别计数，在同一浏览器中即可查看或取消记录。</p>
+        <a href="visit.html">选择参观时段 →</a>
+      </div>
+    </article>
+    <article class="news-small">
+      <img src="images/tesla-fsd.jpg" alt="智能辅助驾驶演示画面">
+      <div>
+        <time datetime="2026-12-18">2026 年 12 月 18 日</time>
+        <h2>科技倾向测试入口上线服务菜单</h2>
+        <p>从任意页面展开“服务”即可进入测试。回答五道兴趣题，看看你更想从芯片、火箭、机器人还是全馆路线开始。</p>
+        <a href="quiz.html">开始科技倾向测试 →</a>
       </div>
     </article>
     <div class="note-actions">
-      <a class="btn btn-dark" href="visit.html">预约参观</a>
-      <a class="btn btn-light" href="exhibits.html">查看展品</a>
+      <a class="btn btn-dark" href="index.html#rocket-video">观看火箭升空</a>
+      <a class="btn btn-light" href="zone-ai.html#driving">智能辅助驾驶专题</a>
     </div>
   </section>
 </main>
 
-<footer class="site-footer">Copyright ©OpenWorld Company 2026 All rights reserved.</footer>
+<footer class="site-footer">Copyright © OpenWorld Company 2026 All rights reserved.</footer>
 </body>
 </html>

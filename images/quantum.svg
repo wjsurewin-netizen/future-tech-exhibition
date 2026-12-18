@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" role="img" aria-labelledby="title">
+  <title id="title">单量子比特球面示意图</title>
+  <defs>
+    <pattern id="dots" width="30" height="30" patternUnits="userSpaceOnUse">
+      <circle cx="15" cy="15" r="1.25" fill="#416287" opacity=".24"/>
+    </pattern>
+    <linearGradient id="metal" x1="0" y1="0" x2=".75" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#b1c6de"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2=".35">
+      <stop stop-color="#173481"/><stop offset="1" stop-color="#547ff2"/>
+    </linearGradient>
+    <radialGradient id="glass" cx=".3" cy=".2" r=".85">
+      <stop stop-color="#fff"/><stop offset=".62" stop-color="#bfdaff"/><stop offset="1" stop-color="#7192ce"/>
+    </radialGradient>
+  </defs>
+  <path fill="#e9effd" d="M0 0H900V560H0Z"/>
+  <path fill="url(#dots)" d="M0 0H900V560H0Z"/>
+  <ellipse cx="450" cy="487" rx="172" ry="17" fill="#263b5c" opacity=".09"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="450" cy="282" r="182" fill="url(#glass)" opacity=".85" stroke="#6e99cf" stroke-width="2"/>
+    <g fill="none" stroke="#5185cf" stroke-width="2.5">
+      <ellipse cx="450" cy="282" rx="182" ry="55" stroke-dasharray="6 8"/>
+      <ellipse cx="450" cy="282" rx="76" ry="182" transform="rotate(32 450 282)"/>
+      <path d="M268 282a182 55 0 0 0 364 0" stroke="#123fa0" stroke-width="4"/>
+      <path d="M450 56V503M210 282H690M288 403 611 161" stroke="#324f93" stroke-dasharray="3 7"/>
+      <path d="M450 190Q494 188 517 217" stroke="#ee7240" stroke-width="4"/>
+      <path d="M450 282 587 144" stroke="#1a3476" stroke-width="9"/>
+    </g>
+    <path d="M604 127 585 169 561 145Z" fill="#1a3476"/>
+    <circle cx="450" cy="282" r="12" fill="#142c63" stroke="#fff" stroke-width="4"/>
+    <circle cx="450" cy="100" r="9" fill="#fc7331" stroke="#fff" stroke-width="3"/>
+    <circle cx="450" cy="464" r="9" fill="#fc7331" stroke="#fff" stroke-width="3"/>
+    <g font-size="26" fill="#203573" font-family="Arial"><text x="465" y="82">0</text><text x="465" y="502">1</text></g>
+  </g>
+</svg>

@@ -3,21 +3,21 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>首页 · 未来科技展览</title>
-    <link rel="icon" type="image/svg+xml" href="images/brand-mark.svg" />
-    <link rel="stylesheet" href="css/style.css?v=20261215-glide" />
-    <script src="js/main.js?v=20261215-panel" defer></script>
+    <title>首页 · OpenWorld</title>
+    <link rel="icon" type="image/svg+xml" href="images/brand-mark.svg?v=ow" />
+    <link rel="stylesheet" href="css/style.css?v=20261218-ow" />
+    <script src="js/main.js?v=20261218-ow" defer></script>
   </head>
   <body class="home" data-page="index">
     <header class="site-header over-hero">
       <div class="header-inner">
         <a class="site-logo" href="index.html"
           ><img
-            src="images/brand-mark.svg"
+            src="images/brand-mark.svg?v=ow"
             alt=""
             width="32"
             height="32"
-          />未来科技展览</a
+          />OpenWorld</a
         >
         <button
           type="button"
@@ -39,6 +39,7 @@
                     <li><a href="exhibits.html">全部展品</a></li>
                     <li><a href="zone-ai.html">人工智能</a></li>
                     <li><a href="zone-space.html">航空航天</a></li>
+                    <li><a href="exhibits.html?cat=前沿科技">前沿科技</a></li>
                   </ul>
                 </div>
               </div>
@@ -51,6 +52,7 @@
                     <li><a href="visit.html">预约参观</a></li>
                     <li><a href="guide.html">参观指南</a></li>
                     <li><a href="news.html">展览动态</a></li>
+                    <li><a href="quiz.html">科技倾向测试</a></li>
                     <li><a href="feedback.html">观众留言</a></li>
                   </ul>
                 </div>
@@ -93,7 +95,7 @@
               <span class="rocket-title">可回收火箭</span>
             </h1>
             <p class="board-sub">
-              实拍 Falcon 9 火箭点火升空，随后助推器垂直返回着陆。
+              看 Falcon 9 升空与助推器着陆。
             </p>
           </div>
           <div class="board-actions">
@@ -174,13 +176,13 @@
       <section class="home-discover" aria-label="探索展区">
         <div class="home-section-heading" data-reveal>
           <h2>探索展区</h2>
-          <p>从芯片到火箭，挑一个方向开始参观。</p>
+          <p>三个展区，十二件展品。挑一个方向开始参观。</p>
         </div>
         <div class="home-card-row">
           <article class="home-card home-card-ai" data-reveal>
             <div class="home-card-text">
               <h3>人工智能</h3>
-              <p>从一枚芯片到一台人形机器人，看机器怎样感知和行动。</p>
+              <p>从芯片到机器人，看机器如何感知和行动。</p>
             </div>
             <div class="home-card-actions">
               <a class="btn btn-light" href="zone-ai.html">进入展区</a>
@@ -189,16 +191,26 @@
               >
             </div>
           </article>
-          <article class="home-card home-card-space home-card-last" data-reveal>
+          <article class="home-card home-card-space" data-reveal>
             <div class="home-card-text">
               <h3>航空航天</h3>
-              <p>从火箭回收到轨道上的地球，看一次太空之旅的两个瞬间。</p>
+              <p>观察火箭怎样着陆，再从轨道上回望地球。</p>
             </div>
             <div class="home-card-actions">
               <a class="btn btn-light" href="zone-space.html">进入展区</a>
               <a class="btn btn-dark" href="exhibits.html?cat=航空航天"
                 >查看展品</a
               >
+            </div>
+          </article>
+          <article class="home-card home-card-frontier home-card-last" data-reveal>
+            <div class="home-card-text">
+              <h3>前沿科技</h3>
+              <p>从一层电解质到整座城市，看看新技术能改变什么。</p>
+            </div>
+            <div class="home-card-actions">
+              <a class="btn btn-light" href="exhibits.html?cat=前沿科技">进入展区</a>
+              <a class="btn btn-dark" href="visit.html?zone=前沿科技">预约参观</a>
             </div>
           </article>
         </div>
@@ -272,6 +284,52 @@
             aria-label="Tesla Optimus 人形机器人"
           ></div>
         </div>
+      </section>
+
+      <section class="home-history" aria-labelledby="history-title">
+        <div class="home-section-heading" data-reveal>
+          <span class="home-section-kicker">TECHNOLOGY TIMELINE</span>
+          <h2 id="history-title">科技发展时间线</h2>
+          <p>沿着六个年份，走进今天的展品。</p>
+        </div>
+        <ol class="history-line">
+          <li data-reveal>
+            <time datetime="1957">1957</time>
+            <h3>航天</h3>
+            <p>第一颗人造地球卫星进入轨道，地面接收站捕捉到它发出的无线电信号。</p>
+            <a href="exhibits.html#space-station">从轨道看地球 →</a>
+          </li>
+          <li data-reveal>
+            <time datetime="1958">1958</time>
+            <h3>芯片</h3>
+            <p>杰克·基尔比演示了能工作的集成电路，把多个元件放在一小片半导体上。</p>
+            <a href="exhibits.html#nvidia-chip">观察芯片 →</a>
+          </li>
+          <li data-reveal>
+            <time datetime="1959">1959</time>
+            <h3>人工智能</h3>
+            <p>阿瑟·塞缪尔发表跳棋程序的研究，展示计算机怎样从对局经验中提高棋力。</p>
+            <a href="zone-ai.html#driving">看道路识别 →</a>
+          </li>
+          <li data-reveal>
+            <time datetime="1961">1961</time>
+            <h3>机器人</h3>
+            <p>Unimate 工业机器人走进汽车工厂，按指令搬运刚出模的高温金属件。</p>
+            <a href="zone-ai.html#robot-compare">对比机器人 →</a>
+          </li>
+          <li data-reveal>
+            <time datetime="1991">1991</time>
+            <h3>新能源</h3>
+            <p>锂离子电池在日本投入商业销售，便携电子设备有了更轻便的供电选择。</p>
+            <a href="exhibits.html#solid-battery">看电池结构 →</a>
+          </li>
+          <li data-reveal>
+            <time datetime="2006">2006</time>
+            <h3>脑机接口</h3>
+            <p>研究人员报告，一名四肢瘫痪的参与者通过植入式电极记录的神经信号控制了屏幕光标。</p>
+            <a href="exhibits.html#brain-interface">看脑电实验 →</a>
+          </li>
+        </ol>
       </section>
 
       <!-- 双行无缝留言墙：JS 复制卡片组，CSS 控制两排反向循环。 -->
@@ -348,7 +406,7 @@
     </button>
 
     <footer class="site-footer">
-      Copyright ©OpenWorld Company 2026 All rights reserved.
+      Copyright © OpenWorld Company 2026 All rights reserved.
     </footer>
   </body>
 </html>

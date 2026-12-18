@@ -3,15 +3,15 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>展品 · 未来科技展览</title>
-    <link rel="icon" type="image/svg+xml" href="images/brand-mark.svg" />
-    <link rel="stylesheet" href="css/style.css?v=20261215-glide" />
-    <script src="js/main.js?v=20261215-panel" defer></script>
+    <title>展品 · OpenWorld</title>
+    <link rel="icon" type="image/svg+xml" href="images/brand-mark.svg?v=ow" />
+    <link rel="stylesheet" href="css/style.css?v=20261218-ow" />
+    <script src="js/main.js?v=20261218-ow" defer></script>
   </head>
   <body data-page="exhibits">
     <header class="site-header">
       <div class="header-inner">
-        <a class="site-logo" href="index.html"><img src="images/brand-mark.svg" alt="" width="32" height="32">未来科技展览</a>
+        <a class="site-logo" href="index.html"><img src="images/brand-mark.svg?v=ow" alt="" width="32" height="32">OpenWorld</a>
         <button type="button" class="menu-toggle" id="menu-toggle" aria-controls="site-nav" aria-expanded="false">菜单</button>
         <nav class="site-nav" id="site-nav" aria-label="主导航">
           <ul>
@@ -24,6 +24,7 @@
                     <li><a href="exhibits.html">全部展品</a></li>
                     <li><a href="zone-ai.html">人工智能</a></li>
                     <li><a href="zone-space.html">航空航天</a></li>
+                    <li><a href="exhibits.html?cat=前沿科技">前沿科技</a></li>
                   </ul>
                 </div>
               </div>
@@ -36,6 +37,7 @@
                     <li><a href="visit.html">预约参观</a></li>
                     <li><a href="guide.html">参观指南</a></li>
                     <li><a href="news.html">展览动态</a></li>
+                    <li><a href="quiz.html">科技倾向测试</a></li>
                     <li><a href="feedback.html">观众留言</a></li>
                   </ul>
                 </div>
@@ -49,249 +51,290 @@
 
     <main>
       <section class="page-intro">
-        <h1>展品介绍</h1>
-        <p>
-          在人工智能和航空航天两个展区中，按分类浏览或输入关键词查找展品。
-        </p>
+        <h1>全部展品</h1>
+        <p>三个展区，十二件展品。选择分类或搜索关键词，展开详情查看原理、参数和应用。</p>
       </section>
-
-      <section class="exhibit-controls">
-        <div class="filters" aria-label="展品分类">
-          <button
-            type="button"
-            class="btn btn-light btn-sm active"
-            data-filter="全部"
-          >
-            全部
-          </button>
-          <button
-            type="button"
-            class="btn btn-light btn-sm"
-            data-filter="人工智能"
-          >
-            人工智能
-          </button>
-          <button
-            type="button"
-            class="btn btn-light btn-sm"
-            data-filter="航空航天"
-          >
-            航空航天
-          </button>
+      <section class="exhibit-controls" aria-label="查找展品">
+        <div class="filters">
+          <button type="button" class="btn btn-light btn-sm active" data-filter="全部">全部</button>
+          <button type="button" class="btn btn-light btn-sm" data-filter="人工智能">人工智能</button>
+          <button type="button" class="btn btn-light btn-sm" data-filter="航空航天">航空航天</button>
+          <button type="button" class="btn btn-light btn-sm" data-filter="前沿科技">前沿科技</button>
         </div>
         <div class="search-row">
-          <input
-            id="search-input"
-            type="text"
-            placeholder="输入关键词，如：机器人、神舟、SpaceX、芯片"
-          />
+          <input id="search-input" type="text" aria-label="搜索展品" placeholder="搜索芯片、空间站、无人机、量子计算等">
         </div>
       </section>
-
-      <section class="exhibit-list" id="exhibit-list">
+      <section class="exhibit-list" id="exhibit-list" aria-label="展品列表">
         <article class="exhibit-row" id="nvidia-chip" data-category="人工智能">
           <div class="exhibit-media">
-            <img
-              src="images/nvidia-rtx-3090-chip.jpg"
-              alt="NVIDIA GeForce RTX 3090 GPU 芯片实拍"
-            />
+            <img src="images/nvidia-rtx-3090-chip.jpg" alt="GeForce RTX 3090 图形处理器实拍" decoding="async">
           </div>
           <div class="exhibit-info">
-            <span class="exhibit-tag">人工智能</span>
+            <span class="exhibit-tag">人工智能 · 01 / 12</span>
             <h2>NVIDIA 图形芯片</h2>
-            <p class="exhibit-desc">
-              通过 GeForce RTX 3090 的 GPU
-              芯片实拍图，观察图形处理器的封装和周围电路。
-            </p>
-            <button type="button" class="btn btn-light btn-sm detail-btn">
-              查看详情
-            </button>
-            <div class="exhibit-detail">
-              <p>
-                这张图片展示的是 GeForce RTX 3090 所用的 GA102
-                图形处理器。可以从芯片表面标识与电路板细节认识显卡的核心部件。
-              </p>
+            <p class="exhibit-desc">一张图有数百万个像素。图形处理器把适合并行的工作分给许多计算单元，让画面更快呈现。</p>
+            <button type="button" class="btn btn-light btn-sm detail-btn" aria-expanded="false" aria-controls="nvidia-chip-detail">查看详情</button>
+            <div class="exhibit-detail" id="nvidia-chip-detail">
+              <h3>三条亮点</h3>
+              <ul>
+                <li>照片中央的芯片负责计算，周围的基板连接电路板。</li>
+                <li>渲染时可以同时处理许多顶点和像素，减少逐个计算的等待。</li>
+                <li>显存保存纹理和中间结果，复杂场景会占用更多空间。</li>
+              </ul>
+              <p><strong>关键参数</strong>　GeForce RTX 3090 配备 10,496 个 CUDA 核心和 24 GB GDDR6X 显存。</p>
+              <p><strong>应用场景</strong>　建筑师可以预览光影变化，视频编辑者也可以用它加速特效处理。</p>
+              <p class="detail-link"><a href="zone-ai.html#ai-chip-hotspot">查看芯片部位图 →</a></p>
             </div>
           </div>
         </article>
-
         <article class="exhibit-row reverse" id="unitree-g1" data-category="人工智能">
           <div class="exhibit-media">
-            <img
-              class="robot-product-photo"
-              src="images/unitree-g1.jpg"
-              alt="宇树 G1 人形机器人"
-              decoding="async"
-            />
+            <img class="robot-product-photo" src="images/unitree-g1.jpg" alt="宇树 G1 双足人形机器人" decoding="async">
           </div>
           <div class="exhibit-info">
-            <span class="exhibit-tag">人工智能 · 机器人</span>
+            <span class="exhibit-tag">人工智能 · 02 / 12</span>
             <h2>宇树 G1 人形机器人</h2>
-            <p class="exhibit-desc">
-              了解 G1 的人形结构和动作控制，观察它如何协调身体保持平衡。
-            </p>
-            <button type="button" class="btn btn-light btn-sm detail-btn">
-              查看详情
-            </button>
-            <div class="exhibit-detail">
-              <p>
-                宇树科技将 G1
-                设计为具备灵活关节运动能力的人形机器人。图片展示了机器人的外观和双足结构。
-              </p>
+            <p class="exhibit-desc">双足机器人抬起一只脚时，身体的重心要随之调整。观察 G1 的髋、膝和踝，看看它们怎样配合。</p>
+            <button type="button" class="btn btn-light btn-sm detail-btn" aria-expanded="false" aria-controls="unitree-g1-detail">查看详情</button>
+            <div class="exhibit-detail" id="unitree-g1-detail">
+              <h3>三条亮点</h3>
+              <ul>
+                <li>多关节结构让大腿、小腿和脚掌能按不同角度转动。</li>
+                <li>机身姿态和关节反馈帮助控制器修正下一步动作。</li>
+                <li>屈膝和折叠结构让机器人收纳时占用的空间更小。</li>
+              </ul>
+              <p><strong>关键参数</strong>　标准版整机约 35 kg，系列不同配置有 23 至 43 个关节电机。</p>
+              <p><strong>应用场景</strong>　在实验室里验证双足步态、模仿学习及动作控制算法。</p>
+              <p class="detail-link"><a href="zone-ai.html#robot-compare">对比两款人形机器人 →</a></p>
             </div>
           </div>
         </article>
-
         <article class="exhibit-row" id="rocket-exhibit" data-category="航空航天">
           <div class="exhibit-media">
-            <img
-              src="images/rocket.jpg"
-              alt="两枚 Falcon Heavy 侧助推器垂直降落"
-              decoding="async"
-            />
+            <img src="images/rocket.jpg" alt="两枚 Falcon Heavy 侧助推器垂直着陆" decoding="async">
           </div>
           <div class="exhibit-info">
-            <span class="exhibit-tag">航空航天</span>
-            <h2>
-              <img class="spacex-wordmark" src="images/spacex-wordmark.svg" alt="SpaceX">
-              <span class="rocket-title">可回收火箭</span>
-            </h2>
-            <p class="exhibit-desc">
-              这张 SpaceX 可回收火箭照片拍下了两枚 Falcon Heavy 侧助推器垂直降落的瞬间，可以看到展开的着陆腿和尾部的喷焰。
-            </p>
-            <button type="button" class="btn btn-light btn-sm detail-btn">
-              查看详情
-            </button>
-            <div class="exhibit-detail">
-              <p>
-                左侧助推器接近地面，右侧助推器仍在空中。可以对比两枚助推器的高度、喷焰和着陆腿。
-              </p>
-              <p>
-                首页视频：<a
-                  href="https://commons.wikimedia.org/wiki/File:NASA%27s_SpaceX_34th_Commercial_Resupply_Services_Mission_Launch_(KSC-20260515-MH-SPX01-0001-SpaceX_CRS_34_Launch_SLC_40-M21111).webm"
-                  >NASA CRS-34 发射与助推器回收实拍</a
-                >，公有领域素材，已剪为 9 秒，先展示点火升空，后段衔接助推器垂直着陆。
-              </p>
+            <span class="exhibit-tag">航空航天 · 03 / 12</span>
+            <h2>SpaceX 可回收火箭</h2>
+            <p class="exhibit-desc">照片定格了 Falcon Heavy 两枚侧助推器着陆的瞬间。对照尾部喷焰和着陆腿，看看它们怎样减速、站稳。</p>
+            <button type="button" class="btn btn-light btn-sm detail-btn" aria-expanded="false" aria-controls="rocket-exhibit-detail">查看详情</button>
+            <div class="exhibit-detail" id="rocket-exhibit-detail">
+              <h3>三条亮点</h3>
+              <ul>
+                <li>助推器分离后调整姿态，使发动机一端朝向地面。</li>
+                <li>在大气层内，栅格舵帮助修正飞行方向。</li>
+                <li>着陆前发动机再次点火减速，展开的着陆腿承担支撑任务。</li>
+              </ul>
+              <p><strong>关键参数</strong>　Falcon Heavy 的三个芯级各有 9 台 Merlin 发动机，照片中是两枚侧助推器。</p>
+              <p><strong>应用场景</strong>　回收的助推器经检查和维护后可以再次用于发射任务。</p>
+              <p class="detail-link"><a href="index.html#rocket-video">看 Falcon 9 升空与回收 →</a>　<a href="https://commons.wikimedia.org/wiki/File:NASA%27s_SpaceX_34th_Commercial_Resupply_Services_Mission_Launch_(KSC-20260515-MH-SPX01-0001-SpaceX_CRS_34_Launch_SLC_40-M21111).webm">首页视频来源（NASA，公有领域）</a></p>
             </div>
           </div>
         </article>
-
-        <article class="exhibit-row reverse" data-category="航空航天">
+        <article class="exhibit-row reverse" id="space-station" data-category="航空航天">
           <div class="exhibit-media">
-            <img
-              src="images/space.jpg"
-              alt="近地轨道视角下的地球云层与航天器局部"
-              decoding="async"
-            />
+            <img src="images/space.jpg" alt="NASA 轨道观测示意图，地球云带与航天器局部" decoding="async">
+            <p class="image-note">轨道观测示意图 · <a href="https://unsplash.com/photos/view-of-earth-and-satellite-yZygONrUBe8">NASA 照片</a>，仅展示对地视角，图中未展示中国空间站。</p>
           </div>
           <div class="exhibit-info">
-            <span class="exhibit-tag">航空航天</span>
-            <h2>神舟二十四号与轨道观测</h2>
-            <p class="exhibit-desc">
-              借一张 NASA 轨道照片，观察海面上空的云带和弧形地平线。
-            </p>
-            <button type="button" class="btn btn-light btn-sm detail-btn">
-              查看详情
-            </button>
-            <div class="exhibit-detail">
-              <p>
-                据<a
-                  href="https://www.cmse.gov.cn/xwzx/202611/t20261125_57891.html"
-                  >中国载人航天官方网站</a
-                >，神舟二十四号于 2026 年 11 月 25
-                日发射并进入预定轨道。用于说明轨道视角的<a
-                  href="https://unsplash.com/photos/view-of-earth-and-satellite-yZygONrUBe8"
-                  >NASA 照片</a>发表于 2015 年。
-              </p>
+            <span class="exhibit-tag">航空航天 · 04 / 12</span>
+            <h2>中国空间站与轨道观测</h2>
+            <p class="exhibit-desc">中国空间站在近地轨道运行。透过舷窗，航天员可以观察绵延的云带、河流与陆海交界处。</p>
+            <button type="button" class="btn btn-light btn-sm detail-btn" aria-expanded="false" aria-controls="space-station-detail">查看详情</button>
+            <div class="exhibit-detail" id="space-station-detail">
+              <h3>三条亮点</h3>
+              <ul>
+                <li>天和核心舱位于基本构型的中央，两侧连接问天和梦天实验舱。</li>
+                <li>空间站不断绕地飞行，舷窗外的区域也随之变化。</li>
+                <li>比较同一地点不同时间的图像时，需要考虑光照、云量和拍摄角度。</li>
+              </ul>
+              <p><strong>关键参数</strong>　基本构型为三舱，典型轨道高度约 400 千米，绕地一周约 90 分钟。</p>
+              <p><strong>应用场景</strong>　连续的对地影像有助于观察云系演变，也适合地理课上的地貌辨认。</p>
+              <p class="detail-link"><a href="https://www.cmse.gov.cn/fxrw/mengtian/mtjj/202211/t20221106_51285.html">了解中国空间站的基本构型 →</a></p>
             </div>
           </div>
         </article>
-
         <article class="exhibit-row" id="tesla-optimus" data-category="人工智能">
           <div class="exhibit-media">
-            <img
-              src="images/tesla-optimus.jpg"
-              alt="Tesla Optimus 人形机器人"
-              decoding="async"
-            />
+            <img src="images/tesla-optimus.jpg" alt="Tesla Optimus 人形机器人" decoding="async">
           </div>
           <div class="exhibit-info">
-            <span class="exhibit-tag">人工智能 · 机器人</span>
+            <span class="exhibit-tag">人工智能 · 05 / 12</span>
             <h2>Tesla Optimus</h2>
-            <p class="exhibit-desc">
-              认识 Tesla Bot 的人形结构与灵巧手，了解其面向日常任务的设计方向。
-            </p>
-            <button type="button" class="btn btn-light btn-sm detail-btn">
-              查看详情
-            </button>
-            <div class="exhibit-detail">
-              <p>
-                Optimus 是 Tesla
-                的人形机器人项目。这张官方图片展示了机器人与人互动的场景，可结合外观观察它的手臂和双腿结构。
-              </p>
+            <p class="exhibit-desc">拿起易碎物品，需要判断手指放在哪里、用多大力。Optimus 的手部和关节设计展示了这两个问题。</p>
+            <button type="button" class="btn btn-light btn-sm detail-btn" aria-expanded="false" aria-controls="tesla-optimus-detail">查看详情</button>
+            <div class="exhibit-detail" id="tesla-optimus-detail">
+              <h3>三条亮点</h3>
+              <ul>
+                <li>可活动的颈部让头部随观察方向转动。</li>
+                <li>多指机械手可以改变抓握姿势，贴合不同形状的物体。</li>
+                <li>手指的触觉反馈帮助控制器判断是否接触物体。</li>
+              </ul>
+              <p><strong>关键参数</strong>　以 Gen 2 演示机为例，颈部有 2 个自由度，单手有 11 个自由度。</p>
+              <p><strong>应用场景</strong>　研究如何完成零件分拣、取放物品等需要精细抓握的重复任务。</p>
+              <p class="detail-link"><a href="zone-ai.html#robot-compare">查看机器人对比 →</a></p>
             </div>
           </div>
         </article>
-
-        <article class="exhibit-row reverse" data-category="人工智能">
+        <article class="exhibit-row reverse" id="brain-interface" data-category="人工智能">
           <div class="exhibit-media">
-            <img
-              src="images/brain-computer-interface.jpg"
-              alt="佩戴脑电帽的参与者进行脑机接口实验"
-              decoding="async"
-            />
+            <img src="images/brain-computer-interface.jpg" alt="参与者佩戴脑电帽进行非侵入式脑机接口实验" decoding="async">
           </div>
           <div class="exhibit-info">
-            <span class="exhibit-tag">人工智能</span>
+            <span class="exhibit-tag">人工智能 · 06 / 12</span>
             <h2>脑机接口实验</h2>
-            <p class="exhibit-desc">
-              观察脑电信号的采集与分析，了解人如何尝试用脑电控制屏幕光标。
-            </p>
-            <button type="button" class="btn btn-light btn-sm detail-btn">
-              查看详情
-            </button>
-            <div class="exhibit-detail">
-              <p>
-                照片中，参与者佩戴脑电采集帽；右侧屏幕记录脑电活动，中间屏幕显示控制目标。脑机接口研究如何将采集到的信号转换为计算机指令。
-              </p>
-              <p>
-                图片：<a
-                  href="https://commons.wikimedia.org/wiki/File:Brain-computer_interface_experiment.jpg"
-                  >Laurens R. Krol / Wikimedia Commons</a
-                >，按
-                <a href="https://creativecommons.org/licenses/by/4.0/"
-                  >CC BY 4.0</a
-                >
-                使用。
-              </p>
+            <p class="exhibit-desc">参与者戴上脑电帽后，屏幕上出现一组波形。研究者尝试从这些起伏中分辨与特定任务有关的信号。</p>
+            <button type="button" class="btn btn-light btn-sm detail-btn" aria-expanded="false" aria-controls="brain-interface-detail">查看详情</button>
+            <div class="exhibit-detail" id="brain-interface-detail">
+              <h3>三条亮点</h3>
+              <ul>
+                <li>电极放在头皮上，记录微弱的电位变化。</li>
+                <li>眨眼和肌肉运动会干扰记录，分析前需要辨别这些信号。</li>
+                <li>系统将识别出的模式映射为光标移动或目标选择等指令。</li>
+              </ul>
+              <p><strong>关键参数</strong>　采集方式为头皮脑电（EEG）。通道数描述记录信号的路数，采样率以赫兹计。</p>
+              <p><strong>应用场景</strong>　研究辅助沟通和光标控制，也用于演示人机交互中的信号处理。</p>
+              <p class="detail-link"><a href="https://commons.wikimedia.org/wiki/File:Brain-computer_interface_experiment.jpg">图片来源 Laurens R. Krol</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></p>
             </div>
           </div>
         </article>
-        <article class="exhibit-row" data-category="人工智能">
+        <article class="exhibit-row" id="assisted-driving" data-category="人工智能">
           <div class="exhibit-media">
-            <img
-              src="images/tesla-fsd.jpg"
-              alt="Tesla FSD 行驶片段截图"
-              decoding="async"
-            />
+            <img src="images/tesla-fsd.jpg" alt="Tesla FSD 视频中的道路和车载屏幕" decoding="async">
           </div>
           <div class="exhibit-info">
-            <span class="exhibit-tag">人工智能</span>
+            <span class="exhibit-tag">人工智能 · 07 / 12</span>
             <h2>智能辅助驾驶</h2>
-            <p class="exhibit-desc">车怎样感知道路？观看 Tesla FSD 片段，再看看华为乾崑 ADS 的案例。</p>
-            <button type="button" class="btn btn-light btn-sm detail-btn">查看详情</button>
-            <div class="exhibit-detail">
-              <a class="btn btn-dark btn-sm" href="zone-ai.html#driving">查看展品</a>
+            <p class="exhibit-desc">车窗外有一辆前车。中控屏在什么位置画出它？对照 Tesla FSD 片段和华为乾崑 ADS 路口画面，观察车辆怎样呈现周围环境。</p>
+            <button type="button" class="btn btn-light btn-sm detail-btn" aria-expanded="false" aria-controls="assisted-driving-detail">查看详情</button>
+            <div class="exhibit-detail" id="assisted-driving-detail">
+              <h3>三条亮点</h3>
+              <ul>
+                <li>车道线和车辆轮廓给出了车身与周围目标的相对位置。</li>
+                <li>连续画面比单帧截图更容易看出前车与本车的距离变化。</li>
+                <li>遮挡会影响感知，驾驶员仍需持续关注路况并随时接管。</li>
+              </ul>
+              <p><strong>关键参数</strong>　视频约 30.5 秒，建议在第 12 秒暂停，对照道路和车载屏幕两个视角。</p>
+              <p><strong>应用场景</strong>　适合分析跟车与路口通行场景，了解辅助驾驶的能力边界。</p>
+              <p class="detail-link"><a href="zone-ai.html#driving">播放辅助驾驶视频 →</a></p>
+            </div>
+          </div>
+        </article>
+        <article class="exhibit-row reverse" id="solid-battery" data-category="前沿科技">
+          <div class="exhibit-media">
+            <img class="diagram" src="images/solid-battery.svg" alt="固态电池的分层结构示意图" decoding="async">
+            <p class="image-note">结构示意图 · 分层展示电极与固体电解质，厚度未按比例绘制。</p>
+          </div>
+          <div class="exhibit-info">
+            <span class="exhibit-tag">前沿科技 · 08 / 12</span>
+            <h2>固态电池与新能源</h2>
+            <p class="exhibit-desc">在全固态锂电池中，固体电解质位于两极之间。沿着分层图想一想，电池放电时锂离子和电子分别走哪条路？</p>
+            <button type="button" class="btn btn-light btn-sm detail-btn" aria-expanded="false" aria-controls="solid-battery-detail">查看详情</button>
+            <div class="exhibit-detail" id="solid-battery-detail">
+              <h3>三条亮点</h3>
+              <ul>
+                <li>锂离子在固体电解质中迁移，电子通过外部电路做功。</li>
+                <li>电极和电解质要贴得紧，界面接触不良会增加电阻。</li>
+                <li>充放电时材料可能膨胀或收缩，反复循环会考验界面的稳定性。</li>
+              </ul>
+              <p><strong>关键参数</strong>　比能量用 Wh/kg 表示，离子电导率用 S/cm 表示。比较数据时要看温度和测试条件。</p>
+              <p><strong>应用场景</strong>　电动汽车和便携设备的电池研发需要兼顾重量、续航与循环寿命。</p>
+            </div>
+          </div>
+        </article>
+        <article class="exhibit-row" id="quantum-computing" data-category="前沿科技">
+          <div class="exhibit-media">
+            <img class="diagram" src="images/quantum.svg" alt="单量子比特的球面表示示意图" decoding="async">
+            <p class="image-note">原理示意图 · 球面和箭头表示量子状态，并非粒子的飞行轨迹。</p>
+          </div>
+          <div class="exhibit-info">
+            <span class="exhibit-tag">前沿科技 · 09 / 12</span>
+            <h2>量子计算</h2>
+            <p class="exhibit-desc">量子比特的状态可以用球面上的方向来表示。沿着图中的箭头，看看一次量子操作怎样改变测量结果的概率。</p>
+            <button type="button" class="btn btn-light btn-sm detail-btn" aria-expanded="false" aria-controls="quantum-computing-detail">查看详情</button>
+            <div class="exhibit-detail" id="quantum-computing-detail">
+              <h3>三条亮点</h3>
+              <ul>
+                <li>一个量子比特可以处在两个基态的叠加态。</li>
+                <li>量子门改变状态，图中的旋转用来帮助理解这种变化。</li>
+                <li>一次测量只得到一个结果，多次重复实验才能估计结果分布。</li>
+              </ul>
+              <p><strong>关键参数</strong>　图示含 1 个量子比特，按计算基测量有 0 和 1 两种结果。硬件还要看相干时间与操作误差。</p>
+              <p><strong>应用场景</strong>　研究者用量子模拟探索小分子的能级和材料的微观性质。</p>
+            </div>
+          </div>
+        </article>
+        <article class="exhibit-row reverse" id="low-altitude-drone" data-category="航空航天">
+          <div class="exhibit-media">
+            <img class="diagram" src="images/drone.svg" alt="四旋翼无人机与机载相机示意图" decoding="async">
+            <p class="image-note">外形示意图 · 四旋翼航拍平台，未指定厂商和机型。</p>
+          </div>
+          <div class="exhibit-info">
+            <span class="exhibit-tag">航空航天 · 10 / 12</span>
+            <h2>低空经济无人机</h2>
+            <p class="exhibit-desc">四旋翼无人机可以悬停在桥梁一侧，从固定角度连续拍摄。它如何在风中保持画面稳定？</p>
+            <button type="button" class="btn btn-light btn-sm detail-btn" aria-expanded="false" aria-controls="low-altitude-drone-detail">查看详情</button>
+            <div class="exhibit-detail" id="low-altitude-drone-detail">
+              <h3>三条亮点</h3>
+              <ul>
+                <li>四个旋翼提供升力，转速差能改变机身姿态。</li>
+                <li>飞控根据惯性传感器等反馈修正姿态，减小风带来的偏移。</li>
+                <li>云台可以独立调整相机方向，减少机身晃动对取景的影响。</li>
+              </ul>
+              <p><strong>关键参数</strong>　图示配置为 4 个旋翼、1 台相机。实际续航与载荷、风速和电池容量有关。</p>
+              <p><strong>应用场景</strong>　在获准作业的区域内进行桥梁巡检、农田测绘和地形记录。</p>
+            </div>
+          </div>
+        </article>
+        <article class="exhibit-row" id="digital-city" data-category="前沿科技">
+          <div class="exhibit-media">
+            <img class="diagram" src="images/digital-city.svg" alt="城市建筑、道路与监测点的数字孪生示意图" decoding="async">
+            <p class="image-note">场景示意图 · 虚构街区与监测点，未接入真实城市数据。</p>
+          </div>
+          <div class="exhibit-info">
+            <span class="exhibit-tag">前沿科技 · 11 / 12</span>
+            <h2>数字孪生城市</h2>
+            <p class="exhibit-desc">早高峰时，一条路的车流会影响相邻路口。数字孪生把道路模型和观测数据联系起来，让规划者在模型中试验不同方案。</p>
+            <button type="button" class="btn btn-light btn-sm detail-btn" aria-expanded="false" aria-controls="digital-city-detail">查看详情</button>
+            <div class="exhibit-detail" id="digital-city-detail">
+              <h3>三条亮点</h3>
+              <ul>
+                <li>给道路、建筑和监测点分配标识，让数据对应到具体位置。</li>
+                <li>按时间更新车流和速度，模型能呈现同一路口在不同时段的变化。</li>
+                <li>改变信号灯配时，再用观测结果检查模拟与现实的差距。</li>
+              </ul>
+              <p><strong>关键参数</strong>　车流量常以辆/小时计，平均车速以千米/小时计，数据更新间隔决定了能看到多细的变化。</p>
+              <p><strong>应用场景</strong>　比较路口配时方案，推演临时封路后附近道路可能承受的车流。</p>
+            </div>
+          </div>
+        </article>
+        <article class="exhibit-row reverse" id="wearable" data-category="前沿科技">
+          <div class="exhibit-media">
+            <img class="diagram" src="images/wearable.svg" alt="弧形腕带与柔性传感电路示意图" decoding="async">
+            <p class="image-note">结构示意图 · 腕带与传感电路分开展示，未按实物比例绘制。</p>
+          </div>
+          <div class="exhibit-info">
+            <span class="exhibit-tag">前沿科技 · 12 / 12</span>
+            <h2>柔性电子与智能穿戴</h2>
+            <p class="exhibit-desc">手腕弯曲时，传感器要跟着皮肤一起动。柔性电子把导线和元件排在可弯曲的薄层上，让电路适应人体轮廓。</p>
+            <button type="button" class="btn btn-light btn-sm detail-btn" aria-expanded="false" aria-controls="wearable-detail">查看详情</button>
+            <div class="exhibit-detail" id="wearable-detail">
+              <h3>三条亮点</h3>
+              <ul>
+                <li>柔性基底可以贴合手腕等弧形表面。</li>
+                <li>弯曲的导线能分散局部形变，减少连接处受力。</li>
+                <li>应变传感器把弯曲或拉伸转成可记录的电信号。</li>
+              </ul>
+              <p><strong>关键参数</strong>　最小弯曲半径用毫米表示，耐弯折性能可用指定半径下的循环次数衡量。</p>
+              <p><strong>应用场景</strong>　运动腕带可以记录动作，织物中的传感器也能用于姿态交互。</p>
             </div>
           </div>
         </article>
       </section>
-
-      <p id="no-results" class="empty-tip">
-        没有找到符合条件的展品，换个关键词试试看。
-      </p>
+      <p id="no-results" class="empty-tip">没有找到符合条件的展品，换个关键词试试看。</p>
     </main>
 
-    <footer class="site-footer">Copyright ©OpenWorld Company 2026 All rights reserved.</footer>
+    <footer class="site-footer">Copyright © OpenWorld Company 2026 All rights reserved.</footer>
   </body>
 </html>

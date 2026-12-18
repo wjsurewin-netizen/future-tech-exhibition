@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>参观指南 · 未来科技展览</title>
-  <link rel="icon" type="image/svg+xml" href="images/brand-mark.svg">
-  <link rel="stylesheet" href="css/style.css?v=20261215-glide">
-  <script src="js/main.js?v=20261215-panel" defer></script>
+  <title>参观指南 · OpenWorld</title>
+  <link rel="icon" type="image/svg+xml" href="images/brand-mark.svg?v=ow">
+  <link rel="stylesheet" href="css/style.css?v=20261218-ow">
+  <script src="js/main.js?v=20261218-ow" defer></script>
 </head>
 <body data-page="guide">
 <header class="site-header">
   <div class="header-inner">
-    <a class="site-logo" href="index.html"><img src="images/brand-mark.svg" alt="" width="32" height="32">未来科技展览</a>
+    <a class="site-logo" href="index.html"><img src="images/brand-mark.svg?v=ow" alt="" width="32" height="32">OpenWorld</a>
     <button type="button" class="menu-toggle" id="menu-toggle" aria-controls="site-nav" aria-expanded="false">菜单</button>
     <nav class="site-nav" id="site-nav" aria-label="主导航">
       <ul>
@@ -24,6 +24,7 @@
                 <li><a href="exhibits.html">全部展品</a></li>
                 <li><a href="zone-ai.html">人工智能</a></li>
                 <li><a href="zone-space.html">航空航天</a></li>
+                <li><a href="exhibits.html?cat=前沿科技">前沿科技</a></li>
               </ul>
             </div>
           </div>
@@ -36,6 +37,7 @@
                 <li><a href="visit.html">预约参观</a></li>
                 <li><a href="guide.html" class="active">参观指南</a></li>
                 <li><a href="news.html">展览动态</a></li>
+                <li><a href="quiz.html">科技倾向测试</a></li>
                 <li><a href="feedback.html">观众留言</a></li>
               </ul>
             </div>
@@ -50,22 +52,72 @@
 <main>
   <section class="page-intro">
     <h1>参观指南</h1>
-    <p>了解展品分类、预约时段和浏览方式。</p>
+    <p>OpenWorld 线上展览随时可以浏览。想安排一次完整参观，可按下面的时段规划行程。</p>
   </section>
-
-  <section class="note-wrap">
-    <div class="note-body">
-      <p>预约演示提供上午 09:30-11:30、下午 14:00-16:30 两个时段。提交后，可在同一浏览器中查看或取消预约。</p>
-      <p>展品分为人工智能和航空航天两类，机器人归在人工智能中。可以从首页进入专题页，也可以在展品页按分类或关键词查找。</p>
+  <div class="info-wrap">
+    <section class="info-section">
+      <h2>开放时间与时段表</h2>
+      <p>线上浏览全天开放，无需预约。下表为本网站的模拟预约时段。</p>
+      <table class="slot-table">
+        <thead>
+          <tr><th scope="col">时段</th><th scope="col">时间</th><th scope="col">建议停留</th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">上午</th><td>09:30–11:30</td><td>2 小时</td></tr>
+          <tr><th scope="row">下午</th><td>14:00–16:30</td><td>2 小时 30 分钟</td></tr>
+        </tbody>
+      </table>
+      <p class="fine-print">线下开放安排、地址及票价以预约确认信息为准。</p>
+    </section>
+    <section class="info-section">
+      <h2>参观路线</h2>
+      <div class="route-row">
+        <article>
+          <span class="info-label">半日 · 约 2 小时</span>
+          <h3>从芯片到机器人</h3>
+          <p>先用 30 分钟找出<a href="zone-ai.html#ai-chip-hotspot">芯片上的三个部位</a>，再用 45 分钟对比两款机器人的关节。最后留 45 分钟看辅助驾驶视频，暂停观察屏幕与道路的对应关系。</p>
+          <a href="visit.html?zone=人工智能">选择人工智能展区 →</a>
+        </article>
+        <article>
+          <span class="info-label">全日 · 上午和下午</span>
+          <h3>从地面到太空</h3>
+          <p>上午按半日路线逛人工智能。下午先看<a href="zone-space.html">火箭回收和轨道观测</a>，再找无人机的四个旋翼。最后到前沿科技展区，比较电池的分层结构和柔性电路。</p>
+          <a href="visit.html?zone=全馆通览">选择全馆通览 →</a>
+        </article>
+      </div>
       <p class="guide-quiz">还没想好先逛哪里？ <a href="quiz.html">做 5 道题，选个展区 →</a></p>
-    </div>
+    </section>
+    <section class="info-section">
+      <h2>预约须知</h2>
+      <ol>
+        <li>填写参观人称呼，选择展区、今天或之后的日期，再选上午或下午。</li>
+        <li>全馆通览包含三个展区，每次提交只选一个时段。全天行程请分两次预约。</li>
+        <li>同名、同展区、同日、同时段只能保留一笔有效预约。更改行程请先取消再重新提交。</li>
+        <li>本网站仅演示预约流程。记录保存在当前浏览器，不会生成线下门票。</li>
+      </ol>
+    </section>
+    <section class="info-section">
+      <h2>常见问题</h2>
+      <details open>
+        <summary>怎样查看或取消预约？</summary>
+        <p>打开<a href="visit.html#visit-records">本机预约列表</a>，点击对应记录的“取消预约”即可删除。示例记录单独展示，不占用预约次数。</p>
+      </details>
+      <details>
+        <summary>换了电脑，为什么找不到预约？</summary>
+        <p>数据只留在提交时使用的浏览器里。换设备、清除网站数据或从线上版切换到本地文件，都可能看不到原记录。</p>
+      </details>
+      <details>
+        <summary>视频没有自动播放怎么办？</summary>
+        <p>在首页选第一张轮播，若显示播放控件，点播放即可。辅助驾驶视频需要进入<a href="zone-ai.html#driving">人工智能展区</a>手动播放。</p>
+      </details>
+    </section>
     <div class="note-actions">
-      <a class="btn btn-dark" href="visit.html">体验预约</a>
-      <a class="btn btn-light" href="exhibits.html">查看展品</a>
+      <a class="btn btn-dark" href="visit.html">预约参观</a>
+      <a class="btn btn-light" href="exhibits.html">全部展品</a>
     </div>
-  </section>
+  </div>
 </main>
 
-<footer class="site-footer">Copyright ©OpenWorld Company 2026 All rights reserved.</footer>
+<footer class="site-footer">Copyright © OpenWorld Company 2026 All rights reserved.</footer>
 </body>
 </html>

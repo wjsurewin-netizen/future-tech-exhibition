@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" role="img" aria-labelledby="title">
+  <title id="title">可穿戴设备柔性传感器示意图</title>
+  <defs>
+    <pattern id="dots" width="30" height="30" patternUnits="userSpaceOnUse">
+      <circle cx="15" cy="15" r="1.25" fill="#416287" opacity=".24"/>
+    </pattern>
+    <linearGradient id="metal" x1="0" y1="0" x2=".75" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#b1c6de"/>
+    </linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2=".35">
+      <stop stop-color="#173481"/><stop offset="1" stop-color="#547ff2"/>
+    </linearGradient>
+    <radialGradient id="glass" cx=".3" cy=".2" r=".85">
+      <stop stop-color="#fff"/><stop offset=".62" stop-color="#bfdaff"/><stop offset="1" stop-color="#7192ce"/>
+    </radialGradient>
+  </defs>
+  <path fill="#e8f4f6" d="M0 0H900V560H0Z"/>
+  <path fill="url(#dots)" d="M0 0H900V560H0Z"/>
+  <ellipse cx="450" cy="487" rx="172" ry="17" fill="#263b5c" opacity=".09"/>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <path d="M271 329C257 42 617 45 632 280L538 332C524 86 192 174 264 374Z" fill="url(#blue)"/>
+    <path d="M266 385C221 169 507 90 538 332L522 334C505 141 257 168 281 397Z" fill="#162e65"/>
+    <path d="M257 324C285 468 525 368 522 259L643 210C662 436 373 525 281 397Z" fill="url(#metal)"/>
+    <path d="M257 324Q285 482 464 388Q564 331 522 259L505 269C530 354 352 445 269 329Z" fill="#547cc1"/>
+    <path d="M358 310C504 320 504 155 542 126L659 176C628 275 609 378 466 380Z" fill="#1a3974"/>
+    <path d="M358 300C504 310 504 145 542 116L659 166C628 265 609 368 466 370Z" fill="url(#blue)" stroke="#b8f4ff" stroke-width="3"/>
+    <g stroke="#8eeadf" stroke-width="4" fill="none">
+      <path d="M407 304C509 299 531 204 549 144M425 320C548 313 550 205 573 153M450 333C557 330 574 216 598 166M476 347C589 332 602 227 626 176"/>
+    </g>
+    <path d="M492 247 543 194 602 228 555 288Z" fill="#0d2859" stroke="#b3c9ff" stroke-width="4"/>
+    <path d="M516 246 546 215 578 232 552 266Z" fill="#ffa96c"/>
+    <path d="M564 232 702 109H793M326 378 223 434H122" stroke="#6689aa" stroke-width="2" fill="none"/>
+    <circle cx="564" cy="232" r="7" fill="#fff"/><circle cx="326" cy="378" r="7" fill="#315491"/>
+  </g>
+</svg>

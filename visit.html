@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>预约参观 · 未来科技展览</title>
-  <link rel="icon" type="image/svg+xml" href="images/brand-mark.svg">
-  <link rel="stylesheet" href="css/style.css?v=20261215-glide">
-  <script src="js/main.js?v=20261215-panel" defer></script>
+  <title>预约参观 · OpenWorld</title>
+  <link rel="icon" type="image/svg+xml" href="images/brand-mark.svg?v=ow">
+  <link rel="stylesheet" href="css/style.css?v=20261218-ow">
+  <script src="js/main.js?v=20261218-ow" defer></script>
 </head>
 <body class="has-sticky-bar" data-page="visit">
 <header class="site-header">
   <div class="header-inner">
-    <a class="site-logo" href="index.html"><img src="images/brand-mark.svg" alt="" width="32" height="32">未来科技展览</a>
+    <a class="site-logo" href="index.html"><img src="images/brand-mark.svg?v=ow" alt="" width="32" height="32">OpenWorld</a>
     <button type="button" class="menu-toggle" id="menu-toggle" aria-controls="site-nav" aria-expanded="false">菜单</button>
     <nav class="site-nav" id="site-nav" aria-label="主导航">
       <ul>
@@ -24,6 +24,7 @@
                 <li><a href="exhibits.html">全部展品</a></li>
                 <li><a href="zone-ai.html">人工智能</a></li>
                 <li><a href="zone-space.html">航空航天</a></li>
+                <li><a href="exhibits.html?cat=前沿科技">前沿科技</a></li>
               </ul>
             </div>
           </div>
@@ -36,6 +37,7 @@
                 <li><a href="visit.html" class="active">预约参观</a></li>
                 <li><a href="guide.html">参观指南</a></li>
                 <li><a href="news.html">展览动态</a></li>
+                <li><a href="quiz.html">科技倾向测试</a></li>
                 <li><a href="feedback.html">观众留言</a></li>
               </ul>
             </div>
@@ -67,6 +69,7 @@
               <option value="全馆通览">全馆通览</option>
               <option value="人工智能">人工智能</option>
               <option value="航空航天">航空航天</option>
+              <option value="前沿科技">前沿科技</option>
             </select>
           </label>
         </div>
@@ -92,18 +95,24 @@
       <div class="form-submit">
         <button type="submit" class="btn btn-dark">提交预约</button>
       </div>
-      <p id="visit-message" class="status-msg"></p>
+      <p id="visit-message" role="status" class="status-msg"></p>
     </form>
 
     <h2 class="records-head">本机预约概览</h2>
     <div class="visit-summary">
       <div class="summary-card"><h3>人工智能</h3><p id="count-ai">0 笔</p></div>
       <div class="summary-card"><h3>航空航天</h3><p id="count-space">0 笔</p></div>
+      <div class="summary-card"><h3>前沿科技</h3><p id="count-frontier">0 笔</p></div>
+      <div class="summary-card"><h3>全馆通览</h3><p id="count-all">0 笔</p></div>
     </div>
-    <p id="count-all" class="count-all" hidden></p>
-    <details class="visit-details">
+    <p id="count-total" aria-live="polite"></p>
+    <details class="visit-details" open>
       <summary>查看本机预约</summary>
       <div id="visit-records"></div>
+    </details>
+    <details class="visit-details">
+      <summary>示例记录（不计入预约）</summary>
+      <div id="visit-examples"></div>
     </details>
   </section>
 </main>
@@ -120,6 +129,6 @@
   </div>
 </div>
 
-<footer class="site-footer">Copyright ©OpenWorld Company 2026 All rights reserved.</footer>
+<footer class="site-footer">Copyright © OpenWorld Company 2026 All rights reserved.</footer>
 </body>
 </html>
