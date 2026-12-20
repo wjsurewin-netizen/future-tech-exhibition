@@ -550,6 +550,10 @@ function initQuiz() {
     const link = makeElement("a", best === 3 ? "查看全部展品" : "进入" + titles[best] + "展区", "btn btn-dark btn-sm");
     link.href = links[best];
     resultBox.appendChild(link);
+    const bookZone = best === 3 ? "全馆通览" : titles[best];
+    const bookLink = makeElement("a", "去预约该展区", "btn btn-light btn-sm");
+    bookLink.href = "visit.html?zone=" + bookZone;
+    resultBox.appendChild(bookLink);
     resultBox.style.display = "block";
     barSummary.textContent = "推荐路线：" + titles[best];
     resultBox.scrollIntoView();
@@ -695,11 +699,6 @@ function initHomeEffects() {
   }
   const voices = document.querySelector(".home-voices");
   voices.classList.add("loop-ready");
-  const pause = document.getElementById("pause-voices");
-  pause.onclick = function () {
-    const paused = voices.classList.toggle("paused");
-    pause.textContent = paused ? "继续滚动" : "暂停滚动";
-  };
   backTop.onclick = function () {
     window.scrollTo({ top: 0, behavior: motion.matches ? "auto" : "smooth" });
   };
@@ -793,7 +792,10 @@ function initFeedback() {
   let list = document.getElementById("feedback-list");
   let records = [
     { content: "火箭升空的画面很短，但再看双助推器落地的照片，能发现着陆腿已经展开。", example: true },
-    { content: "宇树 G1 的腿部关节让我停下来看了很久，和 Optimus 放在一起挺有意思。", example: true }
+    { content: "宇树 G1 的腿部关节让我停下来看了很久，和 Optimus 放在一起挺有意思。", example: true },
+    { content: "原来量子比特单次测量只得到 0 或 1，难怪展板一直强调要重复测很多次。", example: true },
+    { content: "把辅助驾驶视频停在 12 秒，对照前窗外的车辆和中控屏，一下就看明白了。", example: true },
+    { content: "固态电池那条“画两条路线”的提示很直观，终于分清锂离子和电子各走哪里。", example: true }
   ];
   function renderFeedback() {
     list.innerHTML = "";

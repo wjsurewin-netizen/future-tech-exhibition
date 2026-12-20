@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="选择日期、时段和展区，模拟预约 OpenWorld 参观行程，在当前浏览器查看或取消预约记录。">
+  <meta name="description" content="选择日期、时段和展区，模拟预约 OpenWorld 参观行程；不确定选哪个展区时可先做科技倾向测试。">
   <title>预约参观 · OpenWorld</title>
   <link rel="icon" type="image/svg+xml" href="images/brand-mark.svg?v=ow">
-  <link rel="stylesheet" href="css/style.css?v=20261220-ow3">
-  <script src="js/main.js?v=20261220-ow3" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=20261220-ow4">
+  <script src="js/main.js?v=20261220-ow4" defer></script>
 </head>
 <body class="has-sticky-bar" data-page="visit">
 <header class="site-header">
@@ -40,7 +40,6 @@
                 <li><a href="guide.html">参观指南</a></li>
                 <li><a href="news.html">展览动态</a></li>
                 <li><a href="feedback.html">观众留言</a></li>
-                <li><a href="quiz.html">科技倾向测试</a></li>
               </ul>
             </div>
           </div>
@@ -61,6 +60,17 @@
   </section>
 
   <section class="visit-wrap">
+    <section class="visit-quiz-card" id="visit-quiz" aria-labelledby="visit-quiz-title">
+      <div class="visit-quiz-copy">
+        <span class="visit-quiz-kicker">预约前小测试 · 5 道选择题</span>
+        <h2 id="visit-quiz-title">还没想好预约哪个展区？</h2>
+        <p>做一遍科技倾向测试，结果可一键带回下方表单选中对应展区。</p>
+      </div>
+      <div class="visit-quiz-action">
+        <a class="btn btn-light btn-sm" href="quiz.html">开始科技倾向测试</a>
+      </div>
+    </section>
+
     <form id="visit-form" class="visit-form" novalidate>
       <div class="form-row">
         <div class="form-col">
@@ -120,6 +130,28 @@
       <summary>示例记录（不计入预约）</summary>
       <div id="visit-examples"></div>
     </details>
+
+    <section class="visit-tips" aria-labelledby="visit-tips-title">
+      <h2 id="visit-tips-title">三个展区看点速览</h2>
+      <div class="visit-tip-row">
+        <article class="visit-tip-card">
+          <h3>人工智能</h3>
+          <p>辅助驾驶视频、双机器人参数对比、GPU 芯片部位图。</p>
+          <a href="zone-ai.html">先逛人工智能 →</a>
+        </article>
+        <article class="visit-tip-card">
+          <h3>航空航天</h3>
+          <p>双助推器着陆热点图、空间站轨道观测、无人机悬停。</p>
+          <a href="zone-space.html">先逛航空航天 →</a>
+        </article>
+        <article class="visit-tip-card visit-tip-card-last">
+          <h3>前沿科技</h3>
+          <p>固态电池、量子计算、数字孪生城市与柔性穿戴设备。</p>
+          <a href="exhibits.html?cat=前沿科技">先看前沿科技 →</a>
+        </article>
+      </div>
+      <p class="visit-guide-link">想看完整时段和半日 / 全日行程？ <a href="guide.html">阅读参观指南 →</a></p>
+    </section>
   </section>
 </main>
 

@@ -1720,7 +1720,7 @@ textarea {
   border-radius: 8px;
 }
 
-.news-small div {
+.news-small > div {
   float: right;
   width: 68%;
 }
@@ -1952,7 +1952,7 @@ body[data-page="feedback"] {
     height: 100px;
   }
 
-  .news-small div {
+  .news-small > div {
     width: 66%;
   }
 
@@ -2417,23 +2417,6 @@ body[data-page="feedback"] {
 .home-marquee-reverse .home-marquee-track {
   animation-direction: reverse;
   animation-duration: 44s;
-}
-
-#pause-voices {
-  display: none;
-  margin-left: 16px;
-  padding: 6px 12px;
-  border: 1px solid #d0d1d2;
-  border-radius: 18px;
-  background-color: #ffffff;
-  color: #171a20;
-  cursor: pointer;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .loop-ready #pause-voices {
-    display: inline-block;
-  }
 }
 
 @media (hover: hover) {
@@ -3058,5 +3041,294 @@ body:not(.home) main,
 
   .news-wrap p {
     font-size: 14px;
+  }
+}
+
+/* 预约页内嵌科技测试入口与展区速览 */
+.visit-quiz-card {
+  overflow: hidden;
+  margin-bottom: 28px;
+  padding: 20px 24px;
+  border: 1px solid #dfe5ed;
+  border-radius: 12px;
+  background-color: #f4f6fa;
+}
+
+.visit-quiz-copy {
+  float: left;
+  width: 68%;
+}
+
+.visit-quiz-kicker {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 12px;
+  font-weight: bold;
+  color: #3056a0;
+  letter-spacing: 0.04em;
+}
+
+.visit-quiz-copy h2 {
+  margin: 0 0 4px;
+  font-size: 18px;
+  line-height: 1.4;
+  color: #171a20;
+}
+
+.visit-quiz-copy p {
+  margin: 0;
+  font-size: 14px;
+  color: #5c5e62;
+}
+
+.visit-quiz-action {
+  float: right;
+  padding-top: 18px;
+}
+
+.visit-tips {
+  margin-top: 44px;
+  padding-top: 32px;
+  border-top: 1px solid #e5e5e5;
+}
+
+.visit-tips h2 {
+  margin: 0 0 18px;
+  font-size: 20px;
+  color: #171a20;
+}
+
+.visit-tip-row {
+  overflow: hidden;
+}
+
+.visit-tip-card {
+  float: left;
+  width: 32%;
+  margin-right: 2%;
+  padding: 18px;
+  border: 1px solid #e5e5e5;
+  border-radius: 10px;
+  background-color: #fafafa;
+}
+
+.visit-tip-card-last {
+  margin-right: 0;
+}
+
+.visit-tip-card h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+  color: #171a20;
+}
+
+.visit-tip-card p {
+  margin: 0 0 12px;
+  min-height: 46px;
+  font-size: 13px;
+  line-height: 1.6;
+  color: #5c5e62;
+}
+
+.visit-tip-card a,
+.visit-guide-link a,
+.quiz-back a {
+  font-size: 13px;
+  font-weight: bold;
+  color: #214ca7;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.visit-guide-link {
+  margin: 18px 0 0;
+  font-size: 14px;
+  color: #5c5e62;
+}
+
+.quiz-back {
+  margin: 12px 0 0;
+}
+
+.quiz-result .btn {
+  margin-right: 12px;
+  margin-bottom: 10px;
+}
+
+/* 新闻标签与首页最新动态 */
+.news-meta {
+  margin-bottom: 8px;
+}
+
+.news-wrap .news-meta time,
+.home-news .news-meta time {
+  display: inline-block;
+  margin: 0 10px 0 0;
+  vertical-align: middle;
+  font-size: 13px;
+  font-weight: bold;
+  color: #3056a0;
+}
+
+.news-tag {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background-color: #eef2f7;
+  color: #394457;
+  font-size: 12px;
+  line-height: 18px;
+  vertical-align: middle;
+}
+
+.home-news {
+  padding: 96px 4% 88px;
+  background-color: #f7f8fb;
+  border-top: 1px solid #eef0f4;
+  border-bottom: 1px solid #eef0f4;
+}
+
+.home-news-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.home-news-all {
+  margin-left: 12px;
+  font-weight: bold;
+  color: #171a20;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.home-news-grid {
+  overflow: hidden;
+  margin-top: 40px;
+}
+
+.home-news-card {
+  float: left;
+  width: 31.33%;
+  margin-right: 3%;
+  overflow: hidden;
+  border: 1px solid #e5e8ef;
+  border-radius: 16px;
+  background-color: #ffffff;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.home-news-card-last {
+  margin-right: 0;
+}
+
+.home-news-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 32px #171a2014;
+}
+
+.home-news-card img {
+  display: block;
+  width: 100%;
+  height: 196px;
+  object-fit: cover;
+}
+
+.home-news-body {
+  padding: 20px 22px 24px;
+}
+
+.home-news-body h3 {
+  margin: 0 0 8px;
+  font-size: 19px;
+  line-height: 1.4;
+  color: #171a20;
+}
+
+.home-news-body p {
+  margin: 0 0 14px;
+  min-height: 48px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #5c5e62;
+}
+
+.home-news-body a {
+  font-size: 14px;
+  font-weight: bold;
+  color: #171a20;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* 关于页概览数字条 */
+.about-stat-row {
+  overflow: hidden;
+  margin-top: 16px;
+}
+
+.about-stat-card {
+  float: left;
+  width: 31.33%;
+  margin-right: 3%;
+  padding: 22px 18px;
+  border: 1px solid #dfe5ed;
+  border-radius: 12px;
+  background-color: #f4f6fa;
+  text-align: center;
+}
+
+.about-stat-card-last {
+  margin-right: 0;
+}
+
+.about-stat-card strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 28px;
+  line-height: 1.2;
+  color: #171a20;
+}
+
+.about-stat-card span {
+  font-size: 13px;
+  color: #5c5e62;
+}
+
+@media (max-width: 768px) {
+  .visit-quiz-copy,
+  .visit-quiz-action {
+    float: none;
+    width: 100%;
+    padding-top: 0;
+  }
+
+  .visit-quiz-action {
+    margin-top: 14px;
+  }
+
+  .visit-quiz-action .btn {
+    width: 100%;
+  }
+
+  .visit-tip-card,
+  .home-news-card,
+  .about-stat-card {
+    float: none;
+    width: 100%;
+    margin: 0 0 14px;
+  }
+
+  .visit-tip-card p,
+  .home-news-body p {
+    min-height: 0;
+  }
+
+  .home-news {
+    padding: 72px 5% 68px;
+  }
+
+  .home-news-all {
+    display: block;
+    margin: 6px 0 0;
   }
 }
