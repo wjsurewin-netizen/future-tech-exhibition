@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>预约参观 · OpenWorld</title>
   <link rel="icon" type="image/svg+xml" href="images/brand-mark.svg?v=ow">
-  <link rel="stylesheet" href="css/style.css?v=20261218-ow">
-  <script src="js/main.js?v=20261218-ow" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=20261220-ow1">
+  <script src="js/main.js?v=20261220-ow1" defer></script>
 </head>
 <body class="has-sticky-bar" data-page="visit">
 <header class="site-header">
@@ -83,7 +83,7 @@
         </div>
         <div class="form-col-right">
           <label>参观时段
-            <select name="slot" required>
+            <select name="slot" required aria-describedby="slot-hint">
               <option value="">请选择时段</option>
               <option value="上午 09:30-11:30">上午 09:30-11:30</option>
               <option value="下午 14:00-16:30">下午 14:00-16:30</option>
@@ -92,6 +92,7 @@
         </div>
       </div>
 
+      <p id="slot-hint" class="form-note" role="status"></p>
       <div class="form-submit">
         <button type="submit" class="btn btn-dark">提交预约</button>
       </div>

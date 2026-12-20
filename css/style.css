@@ -355,6 +355,18 @@ textarea {
 
 .board-robot {
   background-color: #ffffff;
+  background-image:
+    linear-gradient(90deg, transparent, #ffffff 29%, #ffffff 71%, transparent),
+    radial-gradient(circle, #40567524 1px, transparent 1.2px),
+    linear-gradient(#eef3f8, #ffffff);
+  background-size: 100% 100%, 24px 24px, 100% 100%;
+}
+
+/* 窄屏让浅色背景在产品图上方淡出，避免露出白底照片的边界。 */
+@media (max-width: 768px), (max-aspect-ratio: 3/2) {
+  .board-robot {
+    background-image: linear-gradient(#f1f5fa, #ffffff 145px);
+  }
 }
 
 .hero-slide {
@@ -557,9 +569,6 @@ textarea {
   text-shadow: 0 1px 2px #ffffff;
 }
 
-.board-robot .btn-light {
-  border-color: #171a20;
-}
 .board-actions {
   position: absolute;
   right: 0;
@@ -579,6 +588,10 @@ textarea {
 
 .board .btn-light {
   border-color: #ffffff;
+}
+
+.board-robot .btn-light {
+  border-color: #171a20;
 }
 
 /* 首页展区：留白把卡片与首屏大图分开。 */
@@ -745,6 +758,40 @@ textarea {
   max-width: 980px;
   margin: 0 auto 64px;
   text-align: center;
+}
+
+.frontier-intro {
+  width: 92%;
+  max-width: 1120px;
+  margin: -18px auto 46px;
+  padding: 26px 3%;
+  border-top: 1px solid #dbe2ec;
+  border-bottom: 1px solid #dbe2ec;
+  background: linear-gradient(115deg, #f2f6fb, #fafbfd);
+}
+
+.frontier-intro h2 {
+  margin: 0;
+  font-size: 23px;
+}
+
+.frontier-intro p {
+  margin: 6px 0 14px;
+  color: #494f59;
+  font-size: 15px;
+}
+
+.frontier-route {
+  font-size: 14px;
+}
+
+.frontier-route a {
+  display: inline-block;
+  margin-left: 24px;
+  padding: 5px 0;
+  color: #214974;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .filters button {
@@ -1034,6 +1081,13 @@ textarea {
 .quiz-item {
   padding: 28px 0;
   border-bottom: 1px solid #e5e5e5;
+  scroll-margin-top: 72px;
+}
+
+.quiz-item.missing h2 {
+  border-left: 3px solid #3056a0;
+  padding-left: 12px;
+  color: #214974;
 }
 
 .quiz-item h2 {
@@ -1415,6 +1469,28 @@ textarea {
     margin-bottom: 40px;
   }
 
+  .filters button {
+    width: 44%;
+    max-width: 134px;
+    margin: 0 1% 10px;
+  }
+
+  .frontier-intro {
+    padding: 18px;
+    margin: -6px auto 30px;
+  }
+
+  .frontier-route strong {
+    display: block;
+    margin-bottom: 5px;
+  }
+
+  .frontier-route a {
+    width: 48%;
+    margin-left: 0;
+    font-size: 13px;
+  }
+
   .exhibit-media,
   .exhibit-info,
   .exhibit-row.reverse .exhibit-media,
@@ -1454,6 +1530,11 @@ textarea {
 .exhibit-row[id],
 #rocket-video {
   scroll-margin-top: 80px;
+}
+
+/* 打开详情链接时，标题和收起按钮也要留在视野内。 */
+.exhibit-detail[id] {
+  scroll-margin-top: 320px;
 }
 
 .guide-quiz a,
@@ -1918,9 +1999,11 @@ body[data-page="feedback"] {
 }
 
 .board-robot .hero-media::before {
+  /* 标题下方到按钮上方为机器人的完整展示区。 */
+  top: calc(190px + 4vh);
+  bottom: 142px;
   background-image: url("../images/unitree-g1.jpg");
-  background-position: center bottom;
-  background-size: auto 80%;
+  background-size: contain;
 }
 
 .hero-slide.active .board-head {
@@ -1931,7 +2014,7 @@ body[data-page="feedback"] {
   animation: homeHeroTextIn 0.8s 0.24s ease-out both;
 }
 
-.hero-slide.active .hero-media::before {
+.board-driving.active .hero-media::before {
   animation: homeHeroDrift 9s ease-out both;
 }
 
@@ -1980,6 +2063,19 @@ body[data-page="feedback"] {
   height: 18px;
   background: #ffffff;
   animation: homeScrollCue 1.8s ease-in-out infinite;
+}
+
+.board-robot.active ~ .hero-scroll-cue {
+  color: #5c5e62;
+  text-shadow: none;
+}
+
+.board-robot.active ~ .hero-scroll-cue i {
+  background-color: #d0d1d2;
+}
+
+.board-robot.active ~ .hero-scroll-cue i::after {
+  background-color: #5c5e62;
 }
 
 @keyframes homeScrollCue {
@@ -2396,7 +2492,8 @@ body[data-page="feedback"] {
   }
 
   .board-robot .hero-media::before {
-    background-size: auto 72%;
+    top: calc(160px + 2vh);
+    bottom: 124px;
   }
 
   .home-motion-stack {
@@ -2500,11 +2597,11 @@ body[data-page="feedback"] {
     transition: none !important;
   }
 
-  .home .hero-slide .board-actions {
+  .home .board-rocket .board-actions {
     bottom: 98px;
   }
 
-  .home .carousel-dots {
+  .home .board-rocket.active ~ .carousel-dots {
     bottom: 56px;
   }
 
@@ -2574,6 +2671,11 @@ body[data-page="feedback"] {
   padding: 98px 4% 110px;
   color: #ffffff;
   background-color: #101e36;
+  background-image:
+    linear-gradient(#accfff0a 1px, transparent 1px),
+    linear-gradient(90deg, #accfff0a 1px, transparent 1px),
+    radial-gradient(ellipse at 80% 0, #21416b80, transparent 66%);
+  background-size: 48px 48px, 48px 48px, 100% 100%;
 }
 
 .home-history .home-section-heading p,
@@ -2634,6 +2736,19 @@ body[data-page="feedback"] {
 
 .history-line a:hover {
   text-decoration: underline;
+}
+
+/* 浅色区块上方的点阵向下渐隐，中间留白，方便阅读标题。 */
+body:not(.home) main,
+.home-discover,
+.home-voices {
+  background-image:
+    linear-gradient(transparent, #ffffff 380px),
+    radial-gradient(ellipse 46% 260px at center 110px, #ffffff 14%, transparent 100%),
+    radial-gradient(circle, #40567530 1px, transparent 1.2px),
+    linear-gradient(110deg, #edf3fa, #ffffff 52%, #f2f5f9);
+  background-size: 100% 100%, 100% 100%, 22px 22px, 100% 380px;
+  background-repeat: no-repeat, no-repeat, repeat, no-repeat;
 }
 
 /* 指南、关于与动态 */
@@ -2741,6 +2856,11 @@ body[data-page="feedback"] {
 .company-intro img {
   float: right;
   margin: 8px 0 12px 5%;
+}
+
+.company-intro h3 {
+  margin-top: 22px;
+  margin-bottom: 4px;
 }
 
 .zone-links {
