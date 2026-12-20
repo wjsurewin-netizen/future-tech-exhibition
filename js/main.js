@@ -143,18 +143,18 @@ function initExhibits() {
         return;
       }
     }
+    setActiveFilter(filterBtns[0]);
   }
 
-  // 展品书签定位到卡片，详情书签还会展开说明。
+  // 先按网址选择展区。只有目标被分类隐藏时，才退回全部展品。
   function showTarget(id) {
+    searchInput.value = "";
+    selectCategory(getQueryParam("cat") || activeCategory);
     const target = document.getElementById(id);
     if (!target) return;
     const row = target.closest(".exhibit-row");
     if (!row) return;
-    searchInput.value = "";
-    const category = row.getAttribute("data-category");
-    if (getQueryParam("cat") === category || activeCategory === category) selectCategory(category);
-    else setActiveFilter(filterBtns[0]);
+    if (row.style.display === "none") setActiveFilter(filterBtns[0]);
     if (target.classList.contains("exhibit-detail")) {
       const button = row.querySelector(".detail-btn");
       if (button.getAttribute("aria-expanded") === "false") button.click();
@@ -376,6 +376,13 @@ function initVisit() {
     }
   }
 
+  // 从页面底部提交时，也能看到提示并回到需要修改的输入框。
+  function showVisitError(field, text) {
+    message.textContent = text;
+    barSummary.textContent = text;
+    field.focus();
+  }
+
   form.onsubmit = function () {
     let name = visitorInput.value.trim();
     let zone = zoneSelect.value;
@@ -383,22 +390,30 @@ function initVisit() {
     let slot = slotSelect.value;
 
     if (name === "") {
-      message.textContent = "请填写参观人姓名。";
+      showVisitError(visitorInput, "请填写参观人姓名。");
+      return false;
+    }
+    if (name.length > 20) {
+      showVisitError(visitorInput, "参观人姓名请控制在 20 个字符以内。");
       return false;
     }
     if (!hasValue(allowedZones, zone)) {
-      message.textContent = "请选择要参观的展区。";
+      showVisitError(zoneSelect, "请选择要参观的展区。");
       return false;
     }
-    if (day < today() || !hasValue(allowedSlots, slot)) {
-      message.textContent = "请选择有效的参观日期和时段。";
+    if (!day || day < today()) {
+      showVisitError(dayInput, "请选择今天或以后的参观日期。");
+      return false;
+    }
+    if (!hasValue(allowedSlots, slot)) {
+      showVisitError(slotSelect, "请选择可预约的时段。");
       return false;
     }
     // 用户可能在选好时段后停留较久，提交前再次核对。
     if (hasEnded(day, slot)) {
       updateSlots();
       renderRecords();
-      message.textContent = "这个时段已结束，请重新选择。";
+      showVisitError(slotSelect, "这个时段已结束，请重新选择。");
       return false;
     }
 
@@ -407,7 +422,7 @@ function initVisit() {
       let item = records[i];
       if (item.visitor === name && item.zone === zone && item.day === day && item.slot === slot && item.status === "booked") {
         if (isExampleRecord(item.id)) continue;
-        message.textContent = "你已经预约过这个展区的同一时段了。";
+        showVisitError(slotSelect, "你已经预约过这个展区的同一时段了。");
         return false;
       }
     }
@@ -593,11 +608,6 @@ function initHomeCarousel(motion, updatePage) {
       showSlide(current);
     }
   };
-  // 在首页点视频入口时，书签本身不会切换轮播。
-  document.getElementById("services-panel").onclick = function (event) {
-    const link = event.target.closest("a");
-    if (link && link.hash === "#rocket-video") showSlide(0, true);
-  };
   showSlide(0, window.location.hash === "#rocket-video");
   motion.onchange = function () {
     updatePage();
@@ -708,24 +718,16 @@ function initNavigation() {
   const desktop = window.matchMedia("(min-width: 769px)");
   const mouse = window.matchMedia("(hover: hover)");
   let hoverTimer;
-  const previews = {
-    "exhibits-panel": [
-      ["NVIDIA 图形芯片", "nvidia-rtx-3090-chip.jpg", "exhibits.html?cat=人工智能#nvidia-chip"],
-      ["Tesla Optimus", "tesla-optimus.jpg", "exhibits.html?cat=人工智能#tesla-optimus"],
-      ["火箭回收", "rocket.jpg", "exhibits.html?cat=航空航天#rocket-exhibit"]
-    ],
-    "services-panel": [
-      ["智能辅助驾驶专题", "tesla-fsd.jpg", "zone-ai.html#driving"],
-      ["人形机器人对比", "unitree-g1.jpg", "zone-ai.html#robot-compare"],
-      ["观看火箭升空", "spacex-crs34-hero.jpg", "index.html#rocket-video"]
-    ]
-  };
 
-  // 首次展开时才加载对应的三张图片。
+  // 仅在首次展开“展品”时添加图片，“服务”直接使用页面中的文字链接。
   function addPreviews(panel) {
     const inner = panel.querySelector(".nav-panel-inner");
     if (inner.querySelector(".nav-previews")) return;
-    const items = previews[panel.id];
+    const items = [
+      ["NVIDIA 图形芯片", "nvidia-rtx-3090-chip.jpg", "exhibits.html?cat=人工智能#nvidia-chip"],
+      ["Tesla Optimus", "tesla-optimus.jpg", "exhibits.html?cat=人工智能#tesla-optimus"],
+      ["火箭回收", "rocket.jpg", "exhibits.html?cat=航空航天#rocket-exhibit"]
+    ];
     const row = makeElement("div", "", "nav-previews");
     for (let i = 0; i < items.length; i++) {
       const link = document.createElement("a");
@@ -749,7 +751,9 @@ function initNavigation() {
       buttons[i].setAttribute("aria-expanded", buttons[i] === button);
     }
     header.classList.toggle("panel-open", desktop.matches && button !== null);
-    if (button) addPreviews(button.nextElementSibling);
+    if (button && button.getAttribute("aria-controls") === "exhibits-panel") {
+      addPreviews(button.nextElementSibling);
+    }
   }
 
   function setMenu(open) {
@@ -858,6 +862,8 @@ function initRobotCompare() {
       button.classList.add("active");
       img.src = item[1];
       img.alt = item[2];
+      document.getElementById("g1-note").hidden = key !== "g1";
+      document.getElementById("optimus-note").hidden = key !== "optimus";
       if (key === "g1") img.classList.add("robot-product-photo");
       else img.classList.remove("robot-product-photo");
       title.textContent = item[0];

@@ -3,10 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="在 OpenWorld 航空航天展区观察火箭助推器着陆细节，了解空间站对地观测与四旋翼无人机悬停。">
   <title>航空航天 · OpenWorld</title>
   <link rel="icon" type="image/svg+xml" href="images/brand-mark.svg?v=ow">
-  <link rel="stylesheet" href="css/style.css?v=20261220-ow1">
-  <script src="js/main.js?v=20261220-ow1" defer></script>
+  <link rel="stylesheet" href="css/style.css?v=20261220-ow2">
+  <script src="js/main.js?v=20261220-ow2" defer></script>
 </head>
 <body data-page="zone-space">
 <header class="site-header">
@@ -29,7 +30,7 @@
             </div>
           </div>
         </li>
-        <li>
+        <li class="services-item">
           <button type="button" class="nav-parent" aria-expanded="false" aria-controls="services-panel">服务</button>
           <div class="nav-panel" id="services-panel">
             <div class="nav-panel-inner">
@@ -37,8 +38,8 @@
                 <li><a href="visit.html">预约参观</a></li>
                 <li><a href="guide.html">参观指南</a></li>
                 <li><a href="news.html">展览动态</a></li>
-                <li><a href="quiz.html">科技倾向测试</a></li>
                 <li><a href="feedback.html">观众留言</a></li>
+                <li><a href="quiz.html">科技倾向测试</a></li>
               </ul>
             </div>
           </div>
@@ -57,12 +58,15 @@
 
   <section class="exhibit-list">
     <article class="exhibit-row">
-      <div class="exhibit-media hotspot-stage">
-        <img src="images/rocket.jpg" alt="两枚 Falcon Heavy 侧助推器垂直降落">
-        <button type="button" class="hotspot-pin active" data-group="rocket" data-spot="booster" style="left: 38%; top: 24%;">双助推器 <span aria-hidden="true">+</span></button>
-        <button type="button" class="hotspot-pin" data-group="rocket" data-spot="legs" style="left: 14%; top: 54%;">着陆腿 <span aria-hidden="true">+</span></button>
-        <button type="button" class="hotspot-pin" data-group="rocket" data-spot="plume" style="left: 39%; top: 78%;">反推喷焰 <span aria-hidden="true">+</span></button>
-      </div>
+      <figure class="exhibit-media">
+        <div class="hotspot-stage">
+          <img src="images/rocket.jpg" alt="两枚 Falcon Heavy 侧助推器垂直降落">
+          <button type="button" class="hotspot-pin active" data-group="rocket" data-spot="booster" style="left: 38%; top: 24%;">双助推器 <span aria-hidden="true">+</span></button>
+          <button type="button" class="hotspot-pin" data-group="rocket" data-spot="legs" style="left: 14%; top: 54%;">着陆腿 <span aria-hidden="true">+</span></button>
+          <button type="button" class="hotspot-pin" data-group="rocket" data-spot="plume" style="left: 39%; top: 78%;">反推喷焰 <span aria-hidden="true">+</span></button>
+        </div>
+        <figcaption class="image-note">图片来源 · <a href="https://commons.wikimedia.org/wiki/File:FH_Booster_Landing.jpg">Wikimedia Commons</a> · SpaceX · CC0</figcaption>
+      </figure>
       <div class="exhibit-info">
         <span class="exhibit-tag">航空航天 · 火箭回收</span>
         <h2>
@@ -92,23 +96,23 @@
     </article>
 
     <article class="exhibit-row reverse">
-      <div class="exhibit-media">
+      <figure class="exhibit-media">
         <img src="images/space.jpg" alt="NASA 拍摄的地球云层与航天器局部" decoding="async">
-      </div>
+        <figcaption class="image-note">图片来源 · <a href="https://unsplash.com/photos/view-of-earth-and-satellite-yZygONrUBe8">Unsplash</a> · NASA。图示轨道观测视角，非中国空间站照片。</figcaption>
+      </figure>
       <div class="exhibit-info">
         <span class="exhibit-tag">航空航天</span>
         <h2>中国空间站与轨道观测</h2>
         <p class="exhibit-desc">中国空间站的基本构型由天和核心舱、问天和梦天两个实验舱组成。在近地轨道上，航天员可以透过舷窗拍摄地球，记录云带、河流和海岸线的形态。</p>
-        <p class="exhibit-desc">地球与航天器局部（NASA 摄，来源：<a class="case-source" href="https://unsplash.com/photos/view-of-earth-and-satellite-yZygONrUBe8">Unsplash</a>）。用于展示轨道观测视角，非中国空间站照片。</p>
         <a class="btn btn-light btn-sm" href="exhibits.html#space-station">了解对地观测</a>
       </div>
     </article>
 
     <article class="exhibit-row">
-      <div class="exhibit-media">
+      <figure class="exhibit-media">
         <img src="images/drone.jpg" alt="白色四旋翼无人机悬停，机身下方装有云台相机">
-        <p class="image-note">图片来源：<a href="https://unsplash.com/photos/white-dji-phantom-series-quadcopter-flying-during-daytime-9y0U_DEg0XI">Unsplash</a> · Kevin Chow</p>
-      </div>
+        <figcaption class="image-note">图片来源 · <a href="https://unsplash.com/photos/white-dji-phantom-series-quadcopter-flying-during-daytime-9y0U_DEg0XI">Unsplash</a> · Kevin Chow</figcaption>
+      </figure>
       <div class="exhibit-info">
         <span class="exhibit-tag">航空航天 · 低空飞行</span>
         <h2>低空经济无人机</h2>
