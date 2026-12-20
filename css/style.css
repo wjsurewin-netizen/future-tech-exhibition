@@ -5,7 +5,7 @@
 
 body {
   margin: 0;
-  padding-top: 65px;
+  padding-top: 88px;
   background-color: #ffffff;
   color: #171a20;
   font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
@@ -26,24 +26,33 @@ textarea {
   font-size: 14px;
 }
 
-/* 顶部固定极简导航 */
+/* 顶部胶囊悬浮式导航 */
 .site-header {
   position: fixed;
-  top: 0;
+  top: 16px;
+  right: 0;
   left: 0;
-  width: 100%;
-  background-color: #ffffff;
-  border-bottom: 1px solid #e5e5e5;
+  width: calc(100% - 32px);
+  max-width: 1200px;
+  height: 56px;
+  margin: 0 auto;
+  border: 1px solid #171a2014;
+  border-radius: 999px;
+  background-color: #ffffffd9;
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 8px 30px #171a2014;
   color: #171a20;
   z-index: 100;
+  transition: background-color 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease, color 0.35s ease;
 }
 
 .header-inner {
   position: relative;
-  width: 92%;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 14px 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0 24px;
 }
 
 .header-inner::after,
@@ -55,9 +64,10 @@ textarea {
 
 .site-logo {
   float: left;
-  font-size: 17px;
+  margin-top: 9px;
+  font-size: 16px;
   font-weight: bold;
-  letter-spacing: 0.6px;
+  letter-spacing: 0.5px;
   line-height: 36px;
   color: inherit;
   transition: color 0.35s ease;
@@ -65,13 +75,14 @@ textarea {
 
 .site-logo img {
   float: left;
-  width: 32px;
-  height: 32px;
-  margin: 2px 8px 0 0;
+  width: 30px;
+  height: 30px;
+  margin: 3px 8px 0 0;
 }
 
 .nav-cta {
   float: right;
+  margin-top: 9px;
   padding: 7px 18px;
   border: 1px solid #171a20;
   border-radius: 999px;
@@ -101,29 +112,29 @@ textarea {
 .site-nav > ul > li > a,
 .site-nav > ul > li > .nav-parent {
   display: block;
-  padding: 8px 2px;
+  padding: 7px 16px;
   font-size: 14px;
   line-height: 20px;
-  color: #5c5e62;
-  border-bottom: 2px solid transparent;
-  border-top: 0;
-  border-right: 0;
-  border-left: 0;
-  background: transparent;
+  color: #494f59;
+  border: 0;
+  border-radius: 999px;
+  background-color: transparent;
   cursor: pointer;
-  transition: color 0.25s ease, border-color 0.25s ease;
+  transition: color 0.22s ease, background-color 0.22s ease;
 }
 
 .site-nav > ul > li > a:hover,
-.site-nav > ul > li > .nav-parent:hover {
+.site-nav > ul > li > .nav-parent:hover,
+.site-nav > ul > li > .nav-parent[aria-expanded="true"] {
   color: #171a20;
+  background-color: #171a200d;
 }
 
 .site-nav > ul > li > a.active,
 .site-nav > ul > li > .nav-parent.active {
   color: #171a20;
   font-weight: bold;
-  border-bottom: 2px solid #171a20;
+  background-color: #171a2014;
 }
 
 @media (min-width: 769px) {
@@ -142,21 +153,21 @@ textarea {
   .site-nav > ul > li {
     position: relative;
     float: left;
-    margin-left: 28px;
+    margin-left: 8px;
   }
 
   .site-nav > ul > li:first-child {
     margin-left: 0;
   }
 
-  /* 展品和服务统一下拉卡片：白底、圆角、轻阴影、单列纯文字。 */
+  /* 展品和服务统一下拉卡片：白底、圆角16px、轻阴影、胶囊下方8px。 */
   .nav-panel {
     position: absolute;
     top: 100%;
     left: 50%;
     width: 176px;
     margin-left: -88px;
-    padding-top: 12px;
+    padding-top: 19px;
     color: #171a20;
     text-shadow: none;
     opacity: 0;
@@ -177,9 +188,9 @@ textarea {
   .nav-panel-inner {
     padding: 8px;
     border: 1px solid #171a2012;
-    border-radius: 10px;
+    border-radius: 16px;
     background-color: #ffffff;
-    box-shadow: 0 12px 32px #171a201a;
+    box-shadow: 0 14px 36px #171a201c;
   }
 
   .site-nav .sub-nav {
@@ -198,7 +209,7 @@ textarea {
     display: block;
     padding: 9px 14px;
     border: 0;
-    border-radius: 6px;
+    border-radius: 10px;
     font-size: 14px;
     line-height: 20px;
     font-weight: normal;
@@ -264,59 +275,61 @@ textarea {
   padding-top: 0;
 }
 
-/* 首页首屏透出轮播画面。浅色展板上用深色字。 */
+/* 首页首屏：深色图上胶囊偏深色半透明白字，浅色展板上用白色毛玻璃深字。 */
 .over-hero {
-  background-color: transparent;
-  border-bottom-color: transparent;
-  box-shadow: none;
+  border-color: #ffffff2e;
+  background-color: #1016228c;
+  box-shadow: 0 10px 30px #060b1440;
   color: #ffffff;
-  text-shadow: 0 1px 3px #171a20cc;
+  text-shadow: none;
 }
 
 .over-hero.light-hero {
+  border-color: #171a2014;
+  background-color: #ffffffd9;
+  box-shadow: 0 8px 30px #171a2014;
   color: #171a20;
-  text-shadow: 0 1px 2px #ffffff;
 }
 
 .over-hero:not(.light-hero):not(.menu-open) .nav-cta {
-  border-color: #ffffff40;
+  border-color: #ffffff38;
   box-shadow: 0 2px 10px #00000033;
 }
 
 .over-hero .site-nav > ul > li > a,
 .over-hero .site-nav > ul > li > .nav-parent {
-  color: #ffffffd9;
+  color: #ffffffd1;
 }
 
 .over-hero .site-nav > ul > li > a:hover,
 .over-hero .site-nav > ul > li > .nav-parent:hover,
-.over-hero .site-nav > ul > li > a.active,
-.over-hero .site-nav > ul > li > .nav-parent.active,
 .over-hero .site-nav > ul > li > .nav-parent[aria-expanded="true"] {
   color: #ffffff;
+  background-color: #ffffff24;
 }
 
 .over-hero .site-nav > ul > li > a.active,
 .over-hero .site-nav > ul > li > .nav-parent.active {
-  border-bottom-color: #ffffff;
+  color: #ffffff;
+  background-color: #ffffff2e;
 }
 
 .over-hero.light-hero .site-nav > ul > li > a,
 .over-hero.light-hero .site-nav > ul > li > .nav-parent {
-  color: #5c5e62;
+  color: #494f59;
 }
 
 .over-hero.light-hero .site-nav > ul > li > a:hover,
 .over-hero.light-hero .site-nav > ul > li > .nav-parent:hover,
-.over-hero.light-hero .site-nav > ul > li > a.active,
-.over-hero.light-hero .site-nav > ul > li > .nav-parent.active,
 .over-hero.light-hero .site-nav > ul > li > .nav-parent[aria-expanded="true"] {
   color: #171a20;
+  background-color: #171a200d;
 }
 
 .over-hero.light-hero .site-nav > ul > li > a.active,
 .over-hero.light-hero .site-nav > ul > li > .nav-parent.active {
-  border-bottom-color: #171a20;
+  color: #171a20;
+  background-color: #171a2014;
 }
 
 .hero-carousel {
@@ -473,7 +486,7 @@ textarea {
 
 .board-head {
   position: absolute;
-  top: 65px;
+  top: 82px;
   left: 0;
   right: 0;
   width: 92%;
@@ -1056,7 +1069,7 @@ textarea {
 .quiz-item {
   padding: 28px 0;
   border-bottom: 1px solid #e5e5e5;
-  scroll-margin-top: 72px;
+  scroll-margin-top: 92px;
 }
 
 .quiz-item.missing h2 {
@@ -1176,15 +1189,20 @@ textarea {
 /* 移动端布局 */
 @media (max-width: 768px) {
   body {
-    padding-top: 57px;
+    padding-top: 84px;
+  }
+
+  .site-header {
+    width: calc(100% - 24px);
   }
 
   .header-inner {
-    padding: 10px 0;
+    padding: 0 14px 0 18px;
   }
 
   .site-logo {
     float: left;
+    margin-top: 9px;
     line-height: 36px;
     margin-bottom: 0;
   }
@@ -1196,11 +1214,12 @@ textarea {
   .menu-toggle {
     display: block;
     float: right;
-    width: 40px;
+    margin-top: 9px;
+    width: 38px;
     height: 36px;
     padding: 0;
     border: 0;
-    border-radius: 8px;
+    border-radius: 999px;
     background: transparent;
     color: inherit;
     cursor: pointer;
@@ -1236,10 +1255,6 @@ textarea {
     top: 12px;
   }
 
-  .over-hero:not(.menu-open):not(.light-hero) .menu-icon span {
-    box-shadow: 0 1px 3px #171a2099;
-  }
-
   .menu-toggle[aria-expanded="true"] .menu-icon span:nth-child(1) {
     top: 6px;
     transform: rotate(45deg);
@@ -1255,28 +1270,33 @@ textarea {
   }
 
   .site-header.menu-open {
+    border-color: #171a2014;
     background-color: #ffffff;
-    border-bottom-color: #e5e5e5;
-    box-shadow: none;
+    box-shadow: 0 8px 30px #171a2018;
     color: #171a20;
     text-shadow: none;
   }
 
   .site-nav {
     float: none;
-    position: fixed;
-    top: 57px;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    padding: 16px 20px 36px;
+    position: absolute;
+    top: calc(100% + 9px);
+    right: -1px;
+    bottom: auto;
+    left: -1px;
+    max-height: calc(100vh - 96px);
+    max-height: calc(100dvh - 96px);
+    padding: 14px 16px 20px;
+    border: 1px solid #171a2014;
+    border-radius: 24px;
     background-color: #ffffff;
+    box-shadow: 0 18px 42px #171a2024;
     color: #171a20;
     text-shadow: none;
     overflow-y: auto;
     opacity: 0;
     visibility: hidden;
-    transform: translateY(-10px);
+    transform: translateY(-8px);
     pointer-events: none;
     z-index: 99;
   }
@@ -1310,15 +1330,21 @@ textarea {
   .over-hero .site-nav > ul > li > .nav-parent[aria-expanded="true"] {
     position: relative;
     width: 100%;
-    padding: 14px 12px;
+    padding: 13px 14px;
     font-size: 16px;
     line-height: 24px;
     font-weight: bold;
     color: #171a20;
     text-align: left;
     text-shadow: none;
-    border-bottom: 0;
-    border-radius: 8px;
+    border: 0;
+    border-radius: 12px;
+    background-color: transparent;
+  }
+
+  .site-nav > ul > li > a:hover,
+  .site-nav > ul > li > .nav-parent:hover {
+    background-color: #f3f4f6;
   }
 
   .site-nav > ul > li > a.active,
@@ -1330,14 +1356,14 @@ textarea {
   }
 
   .site-nav .nav-parent {
-    padding-right: 36px;
+    padding-right: 38px;
   }
 
   .site-nav .nav-parent::after {
     content: "";
     position: absolute;
     top: 50%;
-    right: 14px;
+    right: 16px;
     width: 8px;
     height: 8px;
     margin-top: -5px;
@@ -1358,7 +1384,7 @@ textarea {
 
   .nav-parent[aria-expanded="true"] + .nav-panel {
     display: block;
-    padding: 4px 0 12px 12px;
+    padding: 4px 0 10px 10px;
   }
 
   .sub-nav li {
@@ -1369,7 +1395,7 @@ textarea {
     display: block;
     padding: 10px 14px;
     border: 0;
-    border-radius: 8px;
+    border-radius: 10px;
     font-size: 14px;
     line-height: 20px;
     font-weight: normal;
@@ -1389,8 +1415,8 @@ textarea {
   }
 
   .nav-drawer-cta {
-    margin-top: 24px;
-    padding-top: 8px;
+    margin-top: 16px;
+    padding-top: 4px;
   }
 
   .nav-mobile-cta {
@@ -1412,7 +1438,7 @@ textarea {
   }
 
   .board-head {
-    top: 64px;
+    top: 82px;
     padding-top: 2vh;
   }
 
@@ -1597,7 +1623,7 @@ textarea {
 /* 展品书签避开固定页眉。 */
 .exhibit-row[id],
 #rocket-video {
-  scroll-margin-top: 80px;
+  scroll-margin-top: 96px;
 }
 
 /* 打开详情链接时，标题和收起按钮也要留在视野内。 */
@@ -2042,9 +2068,9 @@ body[data-page="feedback"] {
 }
 
 .home .site-header:not(.over-hero):not(.menu-open) {
-  background-color: #ffffffe6;
-  border-bottom-color: #171a2012;
-  box-shadow: 0 8px 28px #171a200f;
+  border-color: #171a2014;
+  background-color: #ffffffd9;
+  box-shadow: 0 8px 30px #171a2014;
   color: #171a20;
   text-shadow: none;
   backdrop-filter: blur(18px);
@@ -2710,7 +2736,7 @@ body[data-page="feedback"] {
 }
 
 #visit-records, .quiz-result {
-  scroll-margin-top: 90px;
+  scroll-margin-top: 96px;
 }
 
 .home .home-card-frontier::before {

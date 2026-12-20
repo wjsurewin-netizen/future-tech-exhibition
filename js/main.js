@@ -641,7 +641,7 @@ function initHomeEffects() {
     const height = window.innerHeight;
     const top = Math.max(0, document.documentElement.scrollTop);
     const distance = document.documentElement.scrollHeight - height;
-    const overHero = carousel.getBoundingClientRect().bottom > header.offsetHeight;
+    const overHero = carousel.getBoundingClientRect().bottom > header.getBoundingClientRect().bottom;
     const positions = [];
     const heights = [];
     const stackEnabled = getComputedStyle(cards[0]).position === "sticky";
