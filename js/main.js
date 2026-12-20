@@ -709,7 +709,7 @@ function initHomeEffects() {
   initHomeCarousel(motion, updatePage);
 }
 
-// 4. 电脑端展示图片和快捷链接，手机端保留折叠菜单。
+// 4. 电脑端统一下拉菜单，手机端全屏抽屉导航。
 function initNavigation() {
   const header = document.querySelector(".site-header");
   const toggle = document.getElementById("menu-toggle");
@@ -719,55 +719,28 @@ function initNavigation() {
   const mouse = window.matchMedia("(hover: hover)");
   let hoverTimer;
 
-  // 仅在首次展开“展品”时添加图片，“服务”直接使用页面中的文字链接。
-  function addPreviews(panel) {
-    const inner = panel.querySelector(".nav-panel-inner");
-    if (inner.querySelector(".nav-previews")) return;
-    const items = [
-      ["NVIDIA 图形芯片", "nvidia-rtx-3090-chip.jpg", "exhibits.html?cat=人工智能#nvidia-chip"],
-      ["Tesla Optimus", "tesla-optimus.jpg", "exhibits.html?cat=人工智能#tesla-optimus"],
-      ["火箭回收", "rocket.jpg", "exhibits.html?cat=航空航天#rocket-exhibit"]
-    ];
-    const row = makeElement("div", "", "nav-previews");
-    for (let i = 0; i < items.length; i++) {
-      const link = document.createElement("a");
-      link.href = items[i][2];
-      const frame = document.createElement("span");
-      const image = document.createElement("img");
-      image.loading = "lazy";
-      image.src = "images/" + items[i][1];
-      image.alt = "";
-      frame.appendChild(image);
-      link.appendChild(frame);
-      link.appendChild(document.createTextNode(items[i][0]));
-      row.appendChild(link);
-    }
-    inner.insertBefore(row, inner.firstChild);
-  }
-
   function showPanel(button) {
     clearTimeout(hoverTimer);
     for (let i = 0; i < buttons.length; i++) {
       buttons[i].setAttribute("aria-expanded", buttons[i] === button);
     }
     header.classList.toggle("panel-open", desktop.matches && button !== null);
-    if (button && button.getAttribute("aria-controls") === "exhibits-panel") {
-      addPreviews(button.nextElementSibling);
-    }
   }
 
   function setMenu(open) {
     showPanel(null);
     nav.classList.toggle("open", open);
-    toggle.textContent = open ? "收起" : "菜单";
+    header.classList.toggle("menu-open", open && !desktop.matches);
     toggle.setAttribute("aria-expanded", open);
+    toggle.setAttribute("aria-label", open ? "关闭导航菜单" : "打开导航菜单");
+    document.body.style.overflow = open && !desktop.matches ? "hidden" : "";
   }
 
   toggle.onclick = function () {
     setMenu(toggle.getAttribute("aria-expanded") !== "true");
   };
 
-  // 斜向移动到图片时会短暂经过其他栏目，停留后才切换。
+  // 鼠标移向下拉面板时可能经过相邻菜单项，短暂停留后再切换。
   const entries = header.querySelectorAll(".site-logo, .site-nav > ul > li > a, .nav-parent");
   for (let i = 0; i < entries.length; i++) {
     const entry = entries[i];
@@ -796,7 +769,7 @@ function initNavigation() {
     if (event.relatedTarget && !header.contains(event.relatedTarget)) setMenu(false);
   };
   document.onclick = function (event) {
-    if (!header.contains(event.target) || event.target.closest(".nav-panel a")) setMenu(false);
+    if (!header.contains(event.target) || event.target.closest(".site-nav a")) setMenu(false);
   };
   document.onkeydown = function (event) {
     if (event.key !== "Escape") return;
