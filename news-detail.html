@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="阅读 OpenWorld 展览动态全文，了解展品原理、导览亮点与参观服务详情。">
+  <title>动态详情 · OpenWorld</title>
+  <link rel="icon" type="image/svg+xml" href="images/brand-mark.svg?v=ow">
+  <link rel="stylesheet" href="css/style.css?v=20261220-ow6">
+  <script src="js/main.js?v=20261220-ow6" defer></script>
+</head>
+<body data-page="news-detail">
+<header class="site-header">
+  <div class="header-inner">
+    <a class="site-logo" href="index.html"><img src="images/brand-mark.svg?v=ow" alt="" width="32" height="32">OpenWorld</a>
+    <a class="nav-cta" href="visit.html">预约参观</a>
+    <button type="button" class="menu-toggle" id="menu-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="打开导航菜单"><span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span></button>
+    <nav class="site-nav" id="site-nav" aria-label="主导航">
+      <ul>
+        <li><a href="index.html">首页</a></li>
+        <li>
+          <button type="button" class="nav-parent" aria-expanded="false" aria-controls="exhibits-panel">展品</button>
+          <div class="nav-panel" id="exhibits-panel">
+            <div class="nav-panel-inner">
+              <ul class="sub-nav">
+                <li><a href="exhibits.html">全部展品</a></li>
+                <li><a href="zone-ai.html">人工智能</a></li>
+                <li><a href="zone-space.html">航空航天</a></li>
+                <li><a href="exhibits.html?cat=前沿科技">前沿科技</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li class="services-item">
+          <button type="button" class="nav-parent active" aria-expanded="false" aria-controls="services-panel">服务</button>
+          <div class="nav-panel" id="services-panel">
+            <div class="nav-panel-inner">
+              <ul class="sub-nav">
+                <li><a href="visit.html">预约参观</a></li>
+                <li><a href="guide.html">参观指南</a></li>
+                <li><a href="news.html" class="active">展览动态</a></li>
+                <li><a href="feedback.html">观众留言</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li><a href="about.html">关于</a></li>
+      </ul>
+      <div class="nav-drawer-cta">
+        <a class="nav-mobile-cta" href="visit.html">预约参观</a>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <article class="article-wrap">
+    <p class="article-back"><a href="news.html">← 返回展览动态</a></p>
+
+    <header class="article-head">
+      <div class="news-meta">
+        <time id="article-date" datetime="2026-12-20">2026 年 12 月 20 日</time>
+        <span id="article-tag" class="news-tag">展馆消息</span>
+        <span id="article-read" class="article-read">阅读约 2 分钟</span>
+      </div>
+      <h1 id="article-title">五件展品上新，展品总数增至十二件</h1>
+      <p id="article-summary" class="article-lead">OpenWorld 新增五件真实照片展品与前沿科技展区，帮助观众把能源、计算、城市与飞行放到同一条线索里看。</p>
+    </header>
+
+    <figure class="article-cover">
+      <img id="article-img" src="images/drone.jpg" alt="悬停中的四旋翼无人机，摄影 Kevin Chow，来源 Unsplash">
+      <figcaption id="article-caption" class="image-note">图片来源 · Unsplash · Kevin Chow</figcaption>
+    </figure>
+
+    <div id="article-body" class="article-body"></div>
+
+    <div class="article-cta">
+      <a id="article-primary-link" class="btn btn-dark" href="exhibits.html?cat=航空航天#low-altitude-drone-detail">查看无人机详情 →</a>
+      <a class="btn btn-light" href="news.html">返回动态列表</a>
+    </div>
+
+    <nav class="article-pager" aria-label="上下篇动态">
+      <a id="article-prev" class="article-pager-prev" href="news.html" hidden></a>
+      <a id="article-next" class="article-pager-next" href="news.html" hidden></a>
+    </nav>
+
+    <section class="article-more" aria-labelledby="article-more-title">
+      <h2 id="article-more-title">继续阅读</h2>
+      <div id="article-related" class="article-related-list"></div>
+    </section>
+  </article>
+</main>
+
+<footer class="site-footer">Copyright © OpenWorld Company 2026 All rights reserved.</footer>
+</body>
+</html>

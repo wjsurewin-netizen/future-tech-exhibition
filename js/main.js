@@ -883,6 +883,452 @@ function initHotspots() {
   for (let i = 0; i < pins.length; i++) bindPin(pins[i]);
 }
 
+// 8. 展览动态详情页：按网址 ?id= 渲染对应全文。
+function initNewsDetail() {
+  const articles = [
+    {
+      id: "new-exhibits",
+      date: "2026-12-20",
+      dateLabel: "2026 年 12 月 20 日",
+      tag: "展馆消息",
+      readTime: "阅读约 2 分钟",
+      title: "五件展品上新，展品总数增至十二件",
+      summary: "OpenWorld 本次新增五件实拍照片展品，并新设前沿科技展区，把能源、计算、城市、穿戴与低空飞行串成更完整的参观路线。",
+      img: "images/drone.jpg",
+      alt: "悬停中的四旋翼无人机与机载云台相机",
+      caption: "图片来源 · Unsplash · Kevin Chow",
+      ctaText: "查看无人机详情 →",
+      ctaHref: "exhibits.html?cat=航空航天#low-altitude-drone-detail",
+      sections: [
+        {
+          heading: "为什么从 7 件扩充到 12 件？",
+          paragraphs: [
+            "此前的展品主要集中在图形芯片、人形机器人、脑机接口、辅助驾驶、火箭回收与轨道观测。观众在浏览时常会问：除了“会思考”和“能上天”，工程技术还怎样影响日常的出行、电池和城市交通？",
+            "因此这次我们补上了五件与当下生活和前沿研究都密切相关的展品：固态电池与新能源、量子计算、低空经济无人机、数字孪生城市，以及柔性电子与智能穿戴。"
+          ]
+        },
+        {
+          heading: "新展品分布与推荐看点",
+          paragraphs: [
+            "低空经济无人机归入航空航天展区，方便观众把“低空悬停”与“火箭垂直着陆”放在一起对照：两者都要在空气和风的干扰下不断修正姿态。",
+            "其余四件组成全新的前沿科技展区。你可以先从电动汽车充电口认识固态电池的离子迁移，再看量子比特的叠加态与测量，最后回到熟悉的城市高架夜景和手腕上的传感器。"
+          ]
+        },
+        {
+          heading: "图源核对与展板统一",
+          paragraphs: [
+            "本次新增的全部五张照片均保存在本地 images 目录中，确保离线打开或课堂演示时也能稳定加载。每件展品都统一补齐了简介、三条亮点、关键参数、应用场景以及来源标注。",
+            "如果想快速找到新展品，可以在全部展品页点击“前沿科技”分类筛选，或直接搜索“量子”“无人机”“电池”等关键词定位。"
+          ]
+        }
+      ],
+      takeaways: [
+        "展品总数从 7 件增至 12 件，涵盖人工智能、航空航天、前沿科技三大展区。",
+        "航空航天新增低空经济无人机，与火箭回收形成低空与高空的姿态控制对照。",
+        "全部展品配图已统一本地存储并标注对应作者、来源或开源许可协议。"
+      ]
+    },
+    {
+      id: "digital-twin",
+      date: "2026-12-19",
+      dateLabel: "2026 年 12 月 19 日",
+      tag: "展品科普",
+      readTime: "阅读约 2 分钟",
+      title: "多给十秒绿灯，车就不堵了吗？",
+      summary: "眼前的车队变短，下一处路口却可能排起长队。数字孪生城市把道路模型和观测数据连在一起，让规划者先在模型里试错。",
+      img: "images/digital-city.jpg",
+      alt: "上海夜景中的高架道路、车流与城市天际线",
+      caption: "图片来源 · Unsplash · Yiran Ding",
+      ctaText: "探索数字孪生城市 →",
+      ctaHref: "exhibits.html?cat=前沿科技#digital-city-detail",
+      sections: [
+        {
+          heading: "为什么不能只盯着一个路口？",
+          paragraphs: [
+            "早高峰时，一条主干道绿灯延长十秒，这个路口等待的车辆确实会更快放行。但如果下游路口没有同步调整，原本分散到达的车流会集中涌向下一处红灯，把拥堵“平移”到几百米之外。",
+            "城市交通是一张相互关联的网，改动一个节点的放行时间，往往会在几分钟内影响相邻几条支路和匝道。"
+          ]
+        },
+        {
+          heading: "数字孪生怎样把现实“搬进”电脑？",
+          paragraphs: [
+            "数字孪生并不是只做一张好看的三维夜景图。工程师要先给每段道路、每个路口和监测点编好唯一标识，再把车流量（辆/小时）、平均车速（千米/小时）等观测数据按时间间隔持续更新到模型里。",
+            "当虚拟模型与现实路况保持同步后，规划人员就可以在电脑里改变信号灯配时、模拟临时封路，提前对比不同方案下各个路口的排队长度。"
+          ]
+        },
+        {
+          heading: "验证才是关键一步",
+          paragraphs: [
+            "模型跑出结果后，并不会直接替代现场观察。工程师会把试运行后的真实车流数据再代回模型，检查预测误差来自哪里：是因为雨天车速变慢，还是忽略了路口掉头车辆的干扰？",
+            "通过“观测—模拟—调整—再观测”的循环，数字孪生才能越来越贴近真实城市的运行节奏。"
+          ]
+        }
+      ],
+      takeaways: [
+        "局部延长绿灯可能只是把排队转移到下游路口，需要整片路网协同评估。",
+        "车流量、平均车速和数据更新间隔决定了交通模型能看到多细的变化。",
+        "模型必须不断用真实观测结果校对，才能用于可靠的方案推演。"
+      ]
+    },
+    {
+      id: "booking-open",
+      date: "2026-12-18",
+      dateLabel: "2026 年 12 月 18 日",
+      tag: "参观服务",
+      readTime: "阅读约 2 分钟",
+      title: "三个展区均已开放模拟预约",
+      summary: "预约参观页现已支持人工智能、航空航天、前沿科技与全馆通览四种选择，并按当前浏览器时间自动判断当天可约场次。",
+      img: "images/solid-battery.jpg",
+      alt: "电动汽车侧面的充电口连接着充电枪",
+      caption: "图片来源 · Unsplash · CHUTTERSNAP",
+      ctaText: "选择参观时段 →",
+      ctaHref: "visit.html",
+      sections: [
+        {
+          heading: "四种预约范围，怎么选最省心？",
+          paragraphs: [
+            "如果时间充裕、想一次看完 12 件展品，可以直接选择“全馆通览”。如果只对某一个方向更感兴趣，也可以单选“人工智能”“航空航天”或“前沿科技”，页面下方的本机预约概览会分别统计四个选项的有效笔数。",
+            "每次提交只选择一个时段（上午 09:30–11:30 或下午 14:00–16:30）。如果想规划上下午结合的全日行程，分开提交两次预约即可。"
+          ]
+        },
+        {
+          heading: "自动过滤已结束的时段",
+          paragraphs: [
+            "为了贴近真实预约流程，系统会读取当前设备的本地日期和时间：上午场在 11:30 结束后自动置灰不可选，下午场在 16:30 结束后提示选择其他日期。即使页面一直开着不刷新，跨过场次结束时间点后也会自动更新状态。",
+            "提交前还会检查同一参观人、同一展区、同一天、同一时段是否已有有效预约，避免手抖重复下单。"
+          ]
+        },
+        {
+          heading: "本机存储与示例隔离",
+          paragraphs: [
+            "所有预约记录仅保存在当前浏览器的 localStorage 中，不上传服务器，也不会生成线下门票。默认预置的两条演示记录被单独折叠在“示例记录（不计入预约）”中，确保统计数字始终真实反映你自己的有效预约。"
+          ]
+        }
+      ],
+      takeaways: [
+        "支持单选三个主题展区或全馆通览，四个统计卡片实时同步更新。",
+        "已结束时段会自动禁用并在提交前二次校验，防止误约过期场次。",
+        "示例记录与有效预约完全分离，未结束的本人预约可随时点击取消并删除。"
+      ]
+    },
+    {
+      id: "quiz-moved",
+      date: "2026-12-15",
+      dateLabel: "2026 年 12 月 15 日",
+      tag: "参观服务",
+      readTime: "阅读约 1 分钟",
+      title: "科技倾向测试现已移至预约参观页",
+      summary: "为了让顶部导航更简洁，也为了让选展区和填表单更顺畅，五道兴趣测试的入口已整合到预约参观页顶部。",
+      img: "images/wearable.jpg",
+      alt: "佩戴在手腕上的 Apple Watch 智能手表",
+      caption: "图片来源 · Unsplash · Tyler Hendy",
+      ctaText: "前往预约参观测试 →",
+      ctaHref: "visit.html#visit-quiz",
+      sections: [
+        {
+          heading: "为什么把测试放到预约参观里？",
+          paragraphs: [
+            "原本顶部“服务”下拉菜单里同时放了五项链接，而在真实参观场景中，观众通常只有在“准备预约、但还没想好先看哪一区”时，才最需要这个小测试。",
+            "把入口移到预约参观页表单上方后，顶部导航更清爽，也把“测试—推荐—预约”自然连成了一条直线。"
+          ]
+        },
+        {
+          heading: "测完可以一键带回推荐展区",
+          paragraphs: [
+            "完成五道选择题后，结果卡片会同时提供两个按钮：主按钮直接带你去逛推荐展区（人工智能、航空航天、前沿科技或全部展品）；新增的“去预约该展区”按钮会带着展区参数跳回预约页，并自动把下拉框选中成对应展区。",
+            "如果出现最高票并列，系统不会强行偏袒某一个选项，而是直接推荐“全馆通览”综合路线。"
+          ]
+        }
+      ],
+      takeaways: [
+        "顶部导航“服务”菜单精简为四项：预约参观、参观指南、展览动态、观众留言。",
+        "测试页面依然保留全部五道题，并新增“返回预约参观”快捷链接。",
+        "结果卡片新增“去预约该展区”，支持一键预填预约表单的展区选项。"
+      ]
+    },
+    {
+      id: "quantum-measure",
+      date: "2026-12-12",
+      dateLabel: "2026 年 12 月 12 日",
+      tag: "展品科普",
+      readTime: "阅读约 2 分钟",
+      title: "量子计算为什么要反复测量很多次？",
+      summary: "和日常开关非 0 即 1 不同，单个量子比特在测量前可以处在叠加态；想看清结果分布，往往需要重复运行同一段电路。",
+      img: "images/quantum.jpg",
+      alt: "德国埃宁根机房内的 IBM Quantum System One 量子计算机",
+      caption: "图片来源 · Wikimedia Commons · IBM Research · CC BY 2.0",
+      ctaText: "查看量子计算详情 →",
+      ctaHref: "exhibits.html?cat=前沿科技#quantum-computing-detail",
+      sections: [
+        {
+          heading: "经典比特与量子比特有什么差别？",
+          paragraphs: [
+            "在普通电脑里，一个比特某一时刻要么是 0，要么是 1，读一次就能确定结果。量子比特同样只有 0 和 1 两个计算基测量结果，但在测量之前，它可以处在两个基态的叠加态中。",
+            "可以把这个状态想象成还没停下来的旋转硬币：你无法只看一眼停下来之前的状态就宣布它是绝对的正面或反面。"
+          ]
+        },
+        {
+          heading: "为什么只测一次远远不够？",
+          paragraphs: [
+            "一旦按计算基对量子比特进行测量，你拿到的依然只是一个确定的 0 或 1，而不会直接读出背后完整的叠加概率。因此，研究者会把同一组量子门操作连续执行很多次（通常成百上千次），把每次测得的 0 和 1 计数汇总，再估计每种结果出现的概率分布。"
+          ]
+        },
+        {
+          heading: "为什么量子计算机需要安静极冷的环境？",
+          paragraphs: [
+            "真实的超导量子硬件非常怕周围的热噪声和电磁干扰，稍微受到扰动就可能丢失叠加与干涉特性，这也就是展品参数中常提到的“相干时间”和“操作误差”。",
+            "图中的 IBM Quantum System One 外壳和多层制冷结构，正是为了把内部芯片隔离并冷却到极低温度。"
+          ]
+        }
+      ],
+      takeaways: [
+        "按计算基测量单个量子比特，单次结果仍是 0 或 1。",
+        "只有重复执行同一电路并统计频次，才能估计出结果的概率分布。",
+        "评估量子硬件除了比特数量，还要同时看相干时间和门操作误差。"
+      ]
+    },
+    {
+      id: "robot-compare",
+      date: "2026-12-08",
+      dateLabel: "2026 年 12 月 8 日",
+      tag: "展区导览",
+      readTime: "阅读约 2 分钟",
+      title: "对比两款人形机器人，先看这三个细节",
+      summary: "人工智能展区把宇树 G1 与 Tesla Optimus 放进同一个切换卡里。从身高重量、自由度到应用场景，看懂两者的设计取舍。",
+      img: "images/tesla-optimus.jpg",
+      alt: "Tesla Optimus 人形机器人",
+      caption: "图片来源 · Tesla「We, Robot」",
+      ctaText: "打开机器人对比 →",
+      ctaHref: "zone-ai.html#robot-compare",
+      sections: [
+        {
+          heading: "第一看：身材与整机重量",
+          paragraphs: [
+            "点击切换可以看到，宇树 G1 参考身高约 127–132 cm、整机约 35 kg，体积相对紧凑，屈膝折叠后便于实验室搬运和收纳；而 Tesla Optimus（Gen 2）身高约 173 cm、重约 57 kg，更接近成年人尺寸，方便直接伸手够到工厂或家庭中的常规操作台。"
+          ]
+        },
+        {
+          heading: "第二看：关节自由度与灵巧手",
+          paragraphs: [
+            "自由度越多，机器人能完成的转动方向就越灵活，但同时也会增加结构重量、控制难度和能耗。G1 系列不同配置拥有 23 至 43 个关节电机，重点验证双足步态与动态平衡；Optimus Gen 2 的官方演示则强调颈部 2 个自由度和单手 11 个自由度，结合触觉反馈去抓握鸡蛋或分拣零件。"
+          ]
+        },
+        {
+          heading: "第三看：它们各自在解决什么问题",
+          paragraphs: [
+            "评判一款人形机器人并不是“谁参数大谁更好”，而是看它是否匹配目标场景。紧凑轻巧的机型适合教学科研和快速迭代控制算法，接近成人身高的机型则更面向取放物品、重复装配等生活与工业辅助任务。"
+          ]
+        }
+      ],
+      takeaways: [
+        "G1 紧凑轻便（约 35 kg），便于折叠收纳与双足步态算法实验。",
+        "Optimus Gen 2 接近成人尺寸（173 cm / 57 kg），强调多指手部抓握与触觉反馈。",
+        "参数要结合场景看：高自由度带来灵活性，也增加控制与维护成本。"
+      ]
+    },
+    {
+      id: "eeg-blink",
+      date: "2026-12-03",
+      dateLabel: "2026 年 12 月 3 日",
+      tag: "展品科普",
+      readTime: "阅读约 2 分钟",
+      title: "脑电帽采集的信号，为什么最怕眨眼？",
+      summary: "非侵入式头皮脑电（EEG）不用做手术，但穿过头骨的电位非常微弱；一次不经意的眨眼，就可能盖过真正想读的信号。",
+      img: "images/brain-computer-interface.jpg",
+      alt: "参与者佩戴脑电帽进行非侵入式脑机接口实验",
+      caption: "图片来源 · Laurens R. Krol · CC BY 4.0",
+      ctaText: "了解脑机接口实验 →",
+      ctaHref: "exhibits.html?cat=人工智能#brain-interface-detail",
+      sections: [
+        {
+          heading: "电极贴在头皮上，听到的其实是“远处的合唱”",
+          paragraphs: [
+            "非侵入式脑机接口常通过脑电帽在头皮表面记录电位变化。因为中间隔着头骨和皮肤，电极测到的信号往往非常微弱，需要多通道放大和采样才能看出波形起伏。",
+            "展板中提到的“通道数”决定同时从头皮多少个位置记录信号，“采样率（赫兹）”则决定每秒钟截取多少个时间点。"
+          ]
+        },
+        {
+          heading: "眨眼和咬牙为什么会“抢话筒”？",
+          paragraphs: [
+            "人在眨眼、转动眼球或皱眉咀嚼时，眼部与面部肌肉会产生明显得多的电位变化。这些来自非大脑目标活动的干扰被称为伪影。",
+            "如果不先辨别和剔除这些波形，后面的分类算法很容易把“你刚眨了一下眼”误当成“你想把光标向左移动”。"
+          ]
+        },
+        {
+          heading: "从波形到光标控制，还要经过哪几步？",
+          paragraphs: [
+            "一段可用的非侵入式脑机接口演示通常要走完四个环节：信号采集、滤波去噪（识别眨眼等干扰）、特征提取与模式识别，最后才把识别出的模式映射成光标移动或选项确认等指令。"
+          ]
+        }
+      ],
+      takeaways: [
+        "头皮脑电（EEG）属于非侵入式采集，安全便携但信号微弱。",
+        "眨眼和肌肉放电幅度远大于目标脑电波，分析前必须先识别并过滤伪影。",
+        "通道数衡量空间覆盖路数，采样率决定时间分辨精细度。"
+      ]
+    },
+    {
+      id: "space-hotspots",
+      date: "2026-11-28",
+      dateLabel: "2026 年 11 月 28 日",
+      tag: "展馆消息",
+      readTime: "阅读约 2 分钟",
+      title: "航空航天展区上线助推器热点图与轨道观测",
+      summary: "点击双助推器着陆照片上的标记拆解回收步骤，同时用一张坦诚标注来源的 NASA 照片带大家体会近地轨道视角。",
+      img: "images/space.jpg",
+      alt: "NASA 拍摄的地球云层与航天器局部",
+      caption: "图片来源 · Unsplash · NASA。图示轨道观测视角，非中国空间站照片。",
+      ctaText: "进入航空航天展区 →",
+      ctaHref: "zone-space.html",
+      sections: [
+        {
+          heading: "一张着陆照片里藏着三个关键动作",
+          paragraphs: [
+            "在航空航天展区的“可回收火箭”板块，我们保留了猎鹰重型火箭两枚侧助推器同步降落的实拍照片，并加上了“双助推器”“着陆腿”“反推喷焰”三个可点击热点。",
+            "观众可以逐个点开观察：左侧助推器离地面更近，底部的四根着陆腿已经完全展开，发动机重新点火喷出明亮反推焰柱，把下降速度降到足以平稳触地。"
+          ]
+        },
+        {
+          heading: "为什么配图要如实写明“非中国空间站”？",
+          paragraphs: [
+            "在“中国空间站与轨道观测”展板中，文字介绍的是中国空间站的天和核心舱、问天和梦天实验舱三舱基本构型（典型轨道高度约 400 千米、绕地一周约 90 分钟）。",
+            "但当前使用的配图来自 Unsplash 公开的 NASA 地球与航天器照片，它能够直观展示近地轨道回望云层和海岸线的视角，却并不是中国空间站实拍。我们认为科普展览的第一条底线就是如实标注图源，不把不同来源的照片混为一谈。"
+          ]
+        }
+      ],
+      takeaways: [
+        "火箭热点图拆解双助推器高度差、着陆腿展开与反推减速喷焰三个细节。",
+        "中国空间站基本构型为三舱，典型轨道高度约 400 千米，绕地一周约 90 分钟。",
+        "轨道配图已在展品页、专题页和新闻页统一注明为 NASA 照片，非中国空间站实拍。"
+      ]
+    },
+    {
+      id: "gpu-parallel",
+      date: "2026-11-22",
+      dateLabel: "2026 年 11 月 22 日",
+      tag: "展品科普",
+      readTime: "阅读约 2 分钟",
+      title: "一张图有几百万像素，芯片怎么同时算完？",
+      summary: "近距离观察 GeForce RTX 3090 芯片实拍图，认识图形处理器如何靠大量并行核心、基板与外围电容协作完成渲染。",
+      img: "images/nvidia-rtx-3090-chip.jpg",
+      alt: "NVIDIA GeForce RTX 3090 GPU 芯片实拍",
+      caption: "图片来源 · Wikimedia Commons · Fritzchens Fritz · CC0",
+      ctaText: "查看芯片部位图 →",
+      ctaHref: "zone-ai.html#ai-chip-hotspot",
+      sections: [
+        {
+          heading: "并行计算：把大任务拆成同时进行的许多小任务",
+          paragraphs: [
+            "一块高清屏幕动辄包含数百万个像素，如果在每一帧画面里都让极少数核心排队一个一个算，画面就会明显卡顿。图形处理器（GPU）的思路正好相反：把彼此独立、适合同时计算的像素与顶点任务分给大量计算核心并行处理，大幅缩短等待时间。"
+          ]
+        },
+        {
+          heading: "热点图里的三个部件各管什么？",
+          paragraphs: [
+            "在人工智能展区的芯片热点图中，最中央印有 GA102-300-A1 标识的区域是核心计算芯片；外圈青绿色的方形区域是多层封装基板，负责把芯片内部极细的连线引出到更大的电路板上；环绕核心排成一圈的小方块则是微型贴片电容，负责在高速运行时稳压滤波。"
+          ]
+        },
+        {
+          heading: "为什么显存容量也很重要？",
+          paragraphs: [
+            "算得快只是第一步，核心还需要随时拿到纹理贴图、三维模型和计算中间结果。RTX 3090 配备 10,496 个 CUDA 核心和 24 GB GDDR6X 显存，正是为了在建筑光影预览、视频特效合成等复杂场景中减少反复读写带来的瓶颈。"
+          ]
+        }
+      ],
+      takeaways: [
+        "GPU 擅长把大量互不依赖的像素/矩阵计算拆分到许多核心同时运行。",
+        "热点图可辨识 GA102 核心、绿色多层封装基板与外围贴片电容阵列。",
+        "核心数量与显存容量相互配合，共同影响复杂图形与模型的处理体验。"
+      ]
+    }
+  ];
+
+  const reqId = getQueryParam("id");
+  let index = 0;
+  for (let i = 0; i < articles.length; i++) {
+    if (articles[i].id === reqId) {
+      index = i;
+      break;
+    }
+  }
+  const item = articles[index];
+
+  document.title = item.title + " · OpenWorld";
+  const dateEl = document.getElementById("article-date");
+  dateEl.setAttribute("datetime", item.date);
+  dateEl.textContent = item.dateLabel;
+  document.getElementById("article-tag").textContent = item.tag;
+  document.getElementById("article-read").textContent = item.readTime;
+  document.getElementById("article-title").textContent = item.title;
+  document.getElementById("article-summary").textContent = item.summary;
+
+  const imgEl = document.getElementById("article-img");
+  imgEl.src = item.img;
+  imgEl.alt = item.alt;
+  document.getElementById("article-caption").textContent = item.caption;
+
+  const bodyEl = document.getElementById("article-body");
+  bodyEl.innerHTML = "";
+  for (let s = 0; s < item.sections.length; s++) {
+    const sec = item.sections[s];
+    bodyEl.appendChild(makeElement("h2", sec.heading));
+    for (let p = 0; p < sec.paragraphs.length; p++) {
+      bodyEl.appendChild(makeElement("p", sec.paragraphs[p]));
+    }
+  }
+  if (item.takeaways && item.takeaways.length > 0) {
+    const aside = makeElement("aside", "", "article-callout");
+    aside.appendChild(makeElement("h3", "核心看点"));
+    const ul = document.createElement("ul");
+    for (let k = 0; k < item.takeaways.length; k++) {
+      ul.appendChild(makeElement("li", item.takeaways[k]));
+    }
+    aside.appendChild(ul);
+    bodyEl.appendChild(aside);
+  }
+
+  const primaryLink = document.getElementById("article-primary-link");
+  primaryLink.textContent = item.ctaText;
+  primaryLink.href = item.ctaHref;
+
+  const prevLink = document.getElementById("article-prev");
+  const nextLink = document.getElementById("article-next");
+  if (index > 0) {
+    const prev = articles[index - 1];
+    prevLink.href = "news-detail.html?id=" + prev.id;
+    prevLink.innerHTML = "";
+    prevLink.appendChild(makeElement("span", "← 上一篇", "pager-label"));
+    prevLink.appendChild(makeElement("strong", prev.title));
+    prevLink.hidden = false;
+  } else {
+    prevLink.hidden = true;
+  }
+  if (index < articles.length - 1) {
+    const next = articles[index + 1];
+    nextLink.href = "news-detail.html?id=" + next.id;
+    nextLink.innerHTML = "";
+    nextLink.appendChild(makeElement("span", "下一篇 →", "pager-label"));
+    nextLink.appendChild(makeElement("strong", next.title));
+    nextLink.hidden = false;
+  } else {
+    nextLink.hidden = true;
+  }
+
+  const relatedBox = document.getElementById("article-related");
+  relatedBox.innerHTML = "";
+  let added = 0;
+  for (let r = 0; r < articles.length && added < 3; r++) {
+    if (r === index) continue;
+    const rel = articles[r];
+    const card = makeElement("a", "", added === 2 ? "article-rel-card article-rel-card-last" : "article-rel-card");
+    card.href = "news-detail.html?id=" + rel.id;
+    card.appendChild(makeElement("span", rel.tag + " · " + rel.date, "article-rel-meta"));
+    card.appendChild(makeElement("strong", rel.title));
+    relatedBox.appendChild(card);
+    added++;
+  }
+}
+
 // 页面加载入口
 function initPage() {
   initNavigation();
@@ -902,6 +1348,8 @@ function initPage() {
     initQuiz();
   } else if (pageName === "feedback") {
     initFeedback();
+  } else if (pageName === "news-detail") {
+    initNewsDetail();
   }
 }
 
