@@ -160,7 +160,7 @@ textarea {
     margin-left: 0;
   }
 
-  /* 展品和服务统一下拉卡片：白底、圆角16px、轻阴影、胶囊下方8px。 */
+  /* 展品和观展统一下拉卡片：白底、圆角16px、轻阴影、胶囊下方8px。 */
   .nav-panel {
     position: absolute;
     top: 100%;
