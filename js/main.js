@@ -44,6 +44,8 @@ function initExhibits() {
   const filterBtns = document.querySelectorAll(".filters button");
   const rows = document.querySelectorAll(".exhibit-row");
   const searchInput = document.getElementById("search-input");
+  const resultCount = document.getElementById("result-count");
+  const zoneLinks = document.querySelectorAll("#exhibits-panel a");
   const emptyTip = document.getElementById("no-results");
   const frontierIntro = document.getElementById("frontier-intro");
   const searchTexts = [];
@@ -89,21 +91,29 @@ function initExhibits() {
     }
 
     frontierIntro.hidden = activeCategory !== "前沿科技";
+    resultCount.textContent = "共找到 " + visibleCount + " 件展品";
     emptyTip.style.display = visibleCount === 0 ? "block" : "none";
   }
 
   function setActiveFilter(targetBtn) {
     for (let i = 0; i < filterBtns.length; i++) {
-      filterBtns[i].classList.remove("active");
+      const selected = filterBtns[i] === targetBtn;
+      filterBtns[i].classList.toggle("active", selected);
+      filterBtns[i].setAttribute("aria-pressed", selected);
     }
-    targetBtn.classList.add("active");
     activeCategory = targetBtn.getAttribute("data-filter") || "全部";
+    const menuTitle = activeCategory === "全部" ? "全部展品" : activeCategory;
+    for (let i = 0; i < zoneLinks.length; i++) {
+      zoneLinks[i].classList.toggle("active", zoneLinks[i].textContent === menuTitle);
+    }
     applyExhibitFilter();
   }
 
   // 用书签保留手选分类，返回时可以恢复，切换分类也不会堆积历史记录。
   for (let i = 0; i < filterBtns.length; i++) {
     filterBtns[i].onclick = function () {
+      // 只在手动换区时清空关键词，从专题返回时仍保留搜索。
+      if (activeCategory !== filterBtns[i].getAttribute("data-filter")) searchInput.value = "";
       setActiveFilter(filterBtns[i]);
       window.location.replace("#filter-" + i);
     };
@@ -166,9 +176,7 @@ function initExhibits() {
     const id = window.location.hash.substring(1);
     if (id.indexOf("filter-") === 0) {
       const index = Number(id.substring(7));
-      if (filterBtns[index] && !filterBtns[index].classList.contains("active")) {
-        setActiveFilter(filterBtns[index]);
-      }
+      setActiveFilter(filterBtns[index] || filterBtns[0]);
     } else if (id) {
       showTarget(id);
     } else {
@@ -471,6 +479,7 @@ function initVisit() {
 function initQuiz() {
   const form = document.getElementById("quiz-form");
   const items = form.querySelectorAll(".quiz-item");
+  const radios = form.querySelectorAll(".quiz-option input");
   const resultBox = document.getElementById("quiz-result");
   const barSummary = document.getElementById("quiz-live-summary");
   const types = ["ai", "space", "frontier", "all"];
@@ -495,6 +504,10 @@ function initQuiz() {
   function updateQuizBar() {
     resultBox.style.display = "none";
     resultBox.innerHTML = "";
+    // 单选框的父元素是整行选项，改选和重置时一起更新。
+    for (let i = 0; i < radios.length; i++) {
+      radios[i].parentNode.classList.toggle("selected", radios[i].checked);
+    }
     let answered = 0;
     let missing = [];
     for (let i = 0; i < items.length; i++) {
@@ -561,6 +574,9 @@ function initQuiz() {
   };
 
   updateQuizBar();
+  window.onpageshow = function (event) {
+    if (!event.persisted) setTimeout(updateQuizBar, 0);
+  };
 }
 
 // 首页轮播。减少动态效果时只允许手动切换。
@@ -625,7 +641,6 @@ function initHomeEffects() {
   const carousel = document.querySelector(".hero-carousel");
   const cards = document.querySelectorAll(".home-stack-card");
   const progress = document.getElementById("home-scroll-progress");
-  const backTop = document.getElementById("home-back-top");
   const items = document.querySelectorAll("[data-reveal]");
   const pending = [];
 
@@ -659,7 +674,6 @@ function initHomeEffects() {
     }
 
     header.classList.toggle("over-hero", overHero);
-    backTop.classList.toggle("show", top > 600);
     const ratio = distance > 0 ? Math.min(1, top / distance) : 0;
     progress.style.transform = "scaleX(" + ratio + ")";
 
@@ -699,16 +713,27 @@ function initHomeEffects() {
   }
   const voices = document.querySelector(".home-voices");
   voices.classList.add("loop-ready");
-  backTop.onclick = function () {
-    window.scrollTo({ top: 0, behavior: motion.matches ? "auto" : "smooth" });
-  };
   window.onscroll = updatePage;
   window.onresize = updatePage;
   updatePage();
   initHomeCarousel(motion, updatePage);
 }
 
-// 4. 电脑端统一下拉菜单，手机端全屏抽屉导航。
+// 返回顶部与首页的滚动效果共用窗口，各自更新。
+function initBackTop() {
+  const button = document.querySelector(".back-top");
+  function updateBackTop() {
+    button.classList.toggle("show", window.scrollY > 400);
+  }
+  button.onclick = function () {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+  };
+  window.addEventListener("scroll", updateBackTop);
+  updateBackTop();
+}
+
+// 4. 电脑端下拉菜单与手机端抽屉导航。
 function initNavigation() {
   const header = document.querySelector(".site-header");
   const toggle = document.getElementById("menu-toggle");
@@ -893,7 +918,7 @@ function initNewsDetail() {
       tag: "展馆消息",
       readTime: "阅读约 2 分钟",
       title: "五件展品上新，展品总数增至十二件",
-      summary: "OpenWorld 本次新增五件实拍照片展品，并新设前沿科技展区，把能源、计算、城市、穿戴与低空飞行串成更完整的参观路线。",
+      summary: "从一架悬停的无人机出发，看看飞行、能源与计算怎样走进日常生活。",
       img: "images/drone.jpg",
       alt: "悬停中的四旋翼无人机与机载云台相机",
       caption: "图片来源 · Unsplash · Kevin Chow",
@@ -901,31 +926,30 @@ function initNewsDetail() {
       ctaHref: "exhibits.html?cat=航空航天#low-altitude-drone-detail",
       sections: [
         {
-          heading: "为什么从 7 件扩充到 12 件？",
+          heading: "先找找无人机的眼睛",
           paragraphs: [
-            "此前的展品主要集中在图形芯片、人形机器人、脑机接口、辅助驾驶、火箭回收与轨道观测。观众在浏览时常会问：除了“会思考”和“能上天”，工程技术还怎样影响日常的出行、电池和城市交通？",
-            "因此这次我们补上了五件与当下生活和前沿研究都密切相关的展品：固态电池与新能源、量子计算、低空经济无人机、数字孪生城市，以及柔性电子与智能穿戴。"
+            "想拍清一座桥上的裂缝，风却把无人机吹向一旁。怎样让裂缝一直留在画面中央？看一眼照片，先找机身四角的旋翼，再找挂在下方的相机。",
+            "旋翼转速的变化帮助飞机调整姿态，云台则能单独调整镜头朝向。下次再看航拍片时，你可以留意飞机转弯的瞬间，看看地平线有没有跟着倾斜。"
           ]
         },
         {
-          heading: "新展品分布与推荐看点",
+          heading: "从充电口走到城市路口",
           paragraphs: [
-            "低空经济无人机归入航空航天展区，方便观众把“低空悬停”与“火箭垂直着陆”放在一起对照：两者都要在空气和风的干扰下不断修正姿态。",
-            "其余四件组成全新的前沿科技展区。你可以先从电动汽车充电口认识固态电池的离子迁移，再看量子比特的叠加态与测量，最后回到熟悉的城市高架夜景和手腕上的传感器。"
+            "新开放的前沿科技展区里，还有四件展品。先从固态电池看起，沿着电路追踪电子，再看看锂离子在电池内部走哪条路。随后到量子计算机前，想想同一次实验为什么要做上许多遍。",
+            "最后两站都能在生活中找到对照。把你每天经过的路口放进数字孪生城市模型，猜猜多给十秒绿灯，哪条路会先堵起来。再弯一弯手腕，想想一块贴在皮肤上的传感器怎样跟着弯曲。"
           ]
         },
         {
-          heading: "图源核对与展板统一",
+          heading: "留一道跨展区的问题",
           paragraphs: [
-            "本次新增的全部五张照片均保存在本地 images 目录中，确保离线打开或课堂演示时也能稳定加载。每件展品都统一补齐了简介、三条亮点、关键参数、应用场景以及来源标注。",
-            "如果想快速找到新展品，可以在全部展品页点击“前沿科技”分类筛选，或直接搜索“量子”“无人机”“电池”等关键词定位。"
+            "无人机要在风里悬停，火箭助推器要在落地前减速。把两张照片放在一起看，试着指出各自用来调整飞行姿态的部件。"
           ]
         }
       ],
       takeaways: [
-        "展品总数从 7 件增至 12 件，涵盖人工智能、航空航天、前沿科技三大展区。",
-        "航空航天新增低空经济无人机，与火箭回收形成低空与高空的姿态控制对照。",
-        "全部展品配图已统一本地存储并标注对应作者、来源或开源许可协议。"
+        "航空航天展区新增一架四旋翼无人机。",
+        "前沿科技展区包括固态电池、量子计算、数字孪生城市和柔性电子。",
+        "全馆共十二件展品，可以按展区浏览，也可以搜索展品名称。"
       ]
     },
     {
@@ -977,7 +1001,7 @@ function initNewsDetail() {
       tag: "参观服务",
       readTime: "阅读约 2 分钟",
       title: "三个展区均已开放模拟预约",
-      summary: "预约参观页现已支持人工智能、航空航天、前沿科技与全馆通览四种选择，并按当前浏览器时间自动判断当天可约场次。",
+      summary: "想用一上午看懂机器人的步态，还是留出一天逛遍三个展区？选好起点，就能安排自己的模拟行程。",
       img: "images/solid-battery.jpg",
       alt: "电动汽车侧面的充电口连接着充电枪",
       caption: "图片来源 · Unsplash · CHUTTERSNAP",
@@ -985,30 +1009,30 @@ function initNewsDetail() {
       ctaHref: "visit.html",
       sections: [
         {
-          heading: "四种预约范围，怎么选最省心？",
+          heading: "从最想弄懂的问题出发",
           paragraphs: [
-            "如果时间充裕、想一次看完 12 件展品，可以直接选择“全馆通览”。如果只对某一个方向更感兴趣，也可以单选“人工智能”“航空航天”或“前沿科技”，页面下方的本机预约概览会分别统计四个选项的有效笔数。",
-            "每次提交只选择一个时段（上午 09:30–11:30 或下午 14:00–16:30）。如果想规划上下午结合的全日行程，分开提交两次预约即可。"
+            "如果你想知道汽车怎样看清道路，可以把上午留给人工智能展区。先在驾驶短片里找到屏幕上的前车，再到芯片照片里看看处理图像的硬件。",
+            "想比较火箭和无人机，就选航空航天。要是更好奇充电枪后面的电池，前沿科技展区会是合适的起点。三个方向都想看，可以选全馆通览。"
           ]
         },
         {
-          heading: "自动过滤已结束的时段",
+          heading: "半天还是一天？",
           paragraphs: [
-            "为了贴近真实预约流程，系统会读取当前设备的本地日期和时间：上午场在 11:30 结束后自动置灰不可选，下午场在 16:30 结束后提示选择其他日期。即使页面一直开着不刷新，跨过场次结束时间点后也会自动更新状态。",
-            "提交前还会检查同一参观人、同一展区、同一天、同一时段是否已有有效预约，避免手抖重复下单。"
+            "上午场为 09:30–11:30，下午场为 14:00–16:30。每次可以选一个时段，想逛一整天就分别安排上午和下午。当天已经结束的场次不能再选。"
           ]
         },
         {
-          heading: "本机存储与示例隔离",
+          heading: "行程变了怎么办？",
           paragraphs: [
-            "所有预约记录仅保存在当前浏览器的 localStorage 中，不上传服务器，也不会生成线下门票。默认预置的两条演示记录被单独折叠在“示例记录（不计入预约）”中，确保统计数字始终真实反映你自己的有效预约。"
+            "打开预约参观页的“查看本机预约”，找到还没结束的那一笔，取消后再选新时段即可。记录只在预约时使用的浏览器中可见，换设备前可以先记下行程。",
+            "这是一次模拟参观，不会生成线下门票。随时都可以在线浏览展品，无需先预约。"
           ]
         }
       ],
       takeaways: [
-        "支持单选三个主题展区或全馆通览，四个统计卡片实时同步更新。",
-        "已结束时段会自动禁用并在提交前二次校验，防止误约过期场次。",
-        "示例记录与有效预约完全分离，未结束的本人预约可随时点击取消并删除。"
+        "可以单选一个展区，也可以选择全馆通览。",
+        "全天行程需要分别预约上午场和下午场。",
+        "回到原来的浏览器，就能查看或取消未结束的预约。"
       ]
     },
     {
@@ -1017,33 +1041,38 @@ function initNewsDetail() {
       dateLabel: "2026 年 12 月 15 日",
       tag: "参观服务",
       readTime: "阅读约 1 分钟",
-      title: "科技倾向测试现已移至预约参观页",
-      summary: "为了让顶部导航更简洁，也为了让选展区和填表单更顺畅，五道兴趣测试的入口已整合到预约参观页顶部。",
+      title: "先逛哪个展区？用五道题选一条路线",
+      summary: "给你一节动手课，你想操控一架无人机，还是做一条能感知弯曲的腕带？从这些选择里，找出适合你的第一站。",
       img: "images/wearable.jpg",
       alt: "佩戴在手腕上的 Apple Watch 智能手表",
       caption: "图片来源 · Unsplash · Tyler Hendy",
-      ctaText: "前往预约参观测试 →",
+      ctaText: "试试科技倾向测试 →",
       ctaHref: "visit.html#visit-quiz",
       sections: [
         {
-          heading: "为什么把测试放到预约参观里？",
+          heading: "和同伴各选一次",
           paragraphs: [
-            "原本顶部“观展”下拉菜单里同时放了五项链接，而在真实参观场景中，观众通常只有在“准备预约、但还没想好先看哪一区”时，才最需要这个小测试。",
-            "把入口移到预约参观页表单上方后，顶部导航更清爽，也把“测试—推荐—预约”自然连成了一条直线。"
+            "在预约参观页打开科技倾向测试，先别商量，各自选出最想看的展品、最想读的报道和最想动手做的事。五道题都没有标准答案。",
+            "同样对机器人感兴趣，有人会先看双腿怎样迈步，有人却想知道手腕上的传感器怎样贴合皮肤。你们的起点也许会因此落在两个不同的展区。"
           ]
         },
         {
-          heading: "测完可以一键带回推荐展区",
+          heading: "如果两个方向都喜欢",
           paragraphs: [
-            "完成五道选择题后，结果卡片会同时提供两个按钮：主按钮直接带你去逛推荐展区（人工智能、航空航天、前沿科技或全部展品）；新增的“去预约该展区”按钮会带着展区参数跳回预约页，并自动把下拉框选中成对应展区。",
-            "如果出现最高票并列，系统不会强行偏袒某一个选项，而是直接推荐“全馆通览”综合路线。"
+            "每次选择给相应的路线加一票。如果人工智能和航空航天各得两票，另一个方向得一票，就会推荐全馆综合路线。沿途可以比较机器人站稳和火箭落地各需要怎样的调整。"
+          ]
+        },
+        {
+          heading: "带着推荐路线出发",
+          paragraphs: [
+            "你可以直接进入推荐展区，也可以选择“去预约该展区”。推荐的方向会带回预约表单，全馆综合路线对应全馆通览。选好日期和时段，再提交模拟预约。"
           ]
         }
       ],
       takeaways: [
-        "顶部导航“观展”菜单精简为四项：预约参观、参观指南、展览动态、观众留言。",
-        "测试页面依然保留全部五道题，并新增“返回预约参观”快捷链接。",
-        "结果卡片新增“去预约该展区”，支持一键预填预约表单的展区选项。"
+        "五道题，每题选一个最吸引你的选项。",
+        "最高票并列时，推荐全馆综合路线。",
+        "可以直接看展品，也可以把推荐展区带到预约页。"
       ]
     },
     {
@@ -1094,7 +1123,7 @@ function initNewsDetail() {
       tag: "展区导览",
       readTime: "阅读约 2 分钟",
       title: "对比两款人形机器人，先看这三个细节",
-      summary: "人工智能展区把宇树 G1 与 Tesla Optimus 放进同一个切换卡里。从身高重量、自由度到应用场景，看懂两者的设计取舍。",
+      summary: "把宇树 G1 和 Tesla Optimus 放在一起看。身高、体重和关节的活动方式，会怎样影响它们能完成的任务？",
       img: "images/tesla-optimus.jpg",
       alt: "Tesla Optimus 人形机器人",
       caption: "图片来源 · Tesla「We, Robot」",
@@ -1102,28 +1131,28 @@ function initNewsDetail() {
       ctaHref: "zone-ai.html#robot-compare",
       sections: [
         {
-          heading: "第一看：身材与整机重量",
+          heading: "身高和体重影响哪些动作？",
           paragraphs: [
-            "点击切换可以看到，宇树 G1 参考身高约 127–132 cm、整机约 35 kg，体积相对紧凑，屈膝折叠后便于实验室搬运和收纳；而 Tesla Optimus（Gen 2）身高约 173 cm、重约 57 kg，更接近成年人尺寸，方便直接伸手够到工厂或家庭中的常规操作台。"
+            "宇树 G1 参考身高约 127–132 cm、整机约 35 kg，体积相对紧凑，屈膝折叠后便于实验室搬运和收纳。Tesla Optimus（Gen 2）身高约 173 cm、重约 57 kg，更接近成年人尺寸，方便直接伸手够到工厂或家庭中的常规操作台。"
           ]
         },
         {
-          heading: "第二看：关节自由度与灵巧手",
+          heading: "观察关节和灵巧手",
           paragraphs: [
             "自由度越多，机器人能完成的转动方向就越灵活，但同时也会增加结构重量、控制难度和能耗。G1 系列不同配置拥有 23 至 43 个关节电机，重点验证双足步态与动态平衡；Optimus Gen 2 的官方演示则强调颈部 2 个自由度和单手 11 个自由度，结合触觉反馈去抓握鸡蛋或分拣零件。"
           ]
         },
         {
-          heading: "第三看：它们各自在解决什么问题",
+          heading: "它们各自适合什么任务？",
           paragraphs: [
-            "评判一款人形机器人并不是“谁参数大谁更好”，而是看它是否匹配目标场景。紧凑轻巧的机型适合教学科研和快速迭代控制算法，接近成人身高的机型则更面向取放物品、重复装配等生活与工业辅助任务。"
+            "想象两个任务。一个是把机器人带到不同教室，演示怎样保持平衡。另一个是让机器人站在工作台旁，把物品放上架子。你会优先考虑能不能折叠，还是手臂能伸到多高？"
           ]
         }
       ],
       takeaways: [
         "G1 紧凑轻便（约 35 kg），便于折叠收纳与双足步态算法实验。",
         "Optimus Gen 2 接近成人尺寸（173 cm / 57 kg），强调多指手部抓握与触觉反馈。",
-        "参数要结合场景看：高自由度带来灵活性，也增加控制与维护成本。"
+        "比较关节自由度时，先确认数字对应的是全身还是局部。"
       ]
     },
     {
@@ -1173,8 +1202,8 @@ function initNewsDetail() {
       dateLabel: "2026 年 11 月 28 日",
       tag: "展馆消息",
       readTime: "阅读约 2 分钟",
-      title: "航空航天展区上线助推器热点图与轨道观测",
-      summary: "点击双助推器着陆照片上的标记拆解回收步骤，同时用一张坦诚标注来源的 NASA 照片带大家体会近地轨道视角。",
+      title: "从火箭着陆到轨道观测，换个高度看地球",
+      summary: "两枚助推器看起来几乎同时落地。哪一枚离地面更近？从照片里的细节找答案，再从轨道上回望地球。",
       img: "images/space.jpg",
       alt: "NASA 拍摄的地球云层与航天器局部",
       caption: "图片来源 · Unsplash · NASA。图示轨道观测视角，非中国空间站照片。",
@@ -1182,24 +1211,24 @@ function initNewsDetail() {
       ctaHref: "zone-space.html",
       sections: [
         {
-          heading: "一张着陆照片里藏着三个关键动作",
+          heading: "先看喷焰，再看着陆腿",
           paragraphs: [
-            "在航空航天展区的“可回收火箭”板块，我们保留了猎鹰重型火箭两枚侧助推器同步降落的实拍照片，并加上了“双助推器”“着陆腿”“反推喷焰”三个可点击热点。",
-            "观众可以逐个点开观察：左侧助推器离地面更近，底部的四根着陆腿已经完全展开，发动机重新点火喷出明亮反推焰柱，把下降速度降到足以平稳触地。"
+            "把视线从火箭顶端移到底部。左侧助推器的喷焰已经照亮地面，右侧那枚还留着一段空隙。两枚助推器虽然并排下降，离地高度却不完全相同。",
+            "着陆前，发动机再次点火，让下降速度慢下来。向外张开的着陆腿扩大了支撑范围。试着在航空航天展区的照片上找齐这两处细节。"
           ]
         },
         {
-          heading: "为什么配图要如实写明“非中国空间站”？",
+          heading: "从舷窗里能认出什么？",
           paragraphs: [
-            "在“中国空间站与轨道观测”展板中，文字介绍的是中国空间站的天和核心舱、问天和梦天实验舱三舱基本构型（典型轨道高度约 400 千米、绕地一周约 90 分钟）。",
-            "但当前使用的配图来自 Unsplash 公开的 NASA 地球与航天器照片，它能够直观展示近地轨道回望云层和海岸线的视角，却并不是中国空间站实拍。我们认为科普展览的第一条底线就是如实标注图源，不把不同来源的照片混为一谈。"
+            "来到轨道观测这一站，先沿着地球边缘看一圈，再看明亮的云层和近处的航天器。照片中哪些东西离镜头最近？哪些细节在地面上很难一眼看全？",
+            "这里介绍的中国空间站由天和核心舱、问天实验舱和梦天实验舱组成。上方的 NASA 照片用来呈现从轨道看地球的视角，图中航天器并非中国空间站。"
           ]
         }
       ],
       takeaways: [
-        "火箭热点图拆解双助推器高度差、着陆腿展开与反推减速喷焰三个细节。",
-        "中国空间站基本构型为三舱，典型轨道高度约 400 千米，绕地一周约 90 分钟。",
-        "轨道配图已在展品页、专题页和新闻页统一注明为 NASA 照片，非中国空间站实拍。"
+        "对比两枚侧助推器底部与地面的距离。",
+        "发动机反推帮助减速，着陆腿在触地后提供支撑。",
+        "从轨道看地球，可以观察大范围的云层和地球轮廓。"
       ]
     },
     {
@@ -1217,7 +1246,7 @@ function initNewsDetail() {
       ctaHref: "zone-ai.html#ai-chip-hotspot",
       sections: [
         {
-          heading: "并行计算：把大任务拆成同时进行的许多小任务",
+          heading: "一张图片可以怎样分工？",
           paragraphs: [
             "一块高清屏幕动辄包含数百万个像素，如果在每一帧画面里都让极少数核心排队一个一个算，画面就会明显卡顿。图形处理器（GPU）的思路正好相反：把彼此独立、适合同时计算的像素与顶点任务分给大量计算核心并行处理，大幅缩短等待时间。"
           ]
@@ -1254,6 +1283,7 @@ function initNewsDetail() {
   const item = articles[index];
 
   document.title = item.title + " · OpenWorld";
+  document.querySelector('meta[name="description"]').content = item.summary;
   const dateEl = document.getElementById("article-date");
   dateEl.setAttribute("datetime", item.date);
   dateEl.textContent = item.dateLabel;
@@ -1316,22 +1346,29 @@ function initNewsDetail() {
 
   const relatedBox = document.getElementById("article-related");
   relatedBox.innerHTML = "";
-  let added = 0;
-  for (let r = 0; r < articles.length && added < 3; r++) {
-    if (r === index) continue;
-    const rel = articles[r];
-    const card = makeElement("a", "", added === 2 ? "article-rel-card article-rel-card-last" : "article-rel-card");
+  // 从下一篇开始，读到末尾后回到第一篇，跳过当前文章。
+  const sameTag = [];
+  const otherTags = [];
+  for (let i = 1; i < articles.length; i++) {
+    const article = articles[(index + i) % articles.length];
+    if (article.tag === item.tag) sameTag.push(article);
+    else otherTags.push(article);
+  }
+  const related = sameTag.concat(otherTags);
+  for (let i = 0; i < 3 && i < related.length; i++) {
+    const rel = related[i];
+    const card = makeElement("a", "", i === 2 ? "article-rel-card article-rel-card-last" : "article-rel-card");
     card.href = "news-detail.html?id=" + rel.id;
     card.appendChild(makeElement("span", rel.tag + " · " + rel.date, "article-rel-meta"));
     card.appendChild(makeElement("strong", rel.title));
     relatedBox.appendChild(card);
-    added++;
   }
 }
 
 // 页面加载入口
 function initPage() {
   initNavigation();
+  initBackTop();
   let pageName = document.body.getAttribute("data-page");
   if (pageName === "index") {
     initHomeEffects();

@@ -1,4 +1,11 @@
 /* OpenWorld */
+@font-face {
+  font-family: "Orbitron";
+  src: url("../fonts/Orbitron.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -62,12 +69,17 @@ textarea {
   clear: both;
 }
 
+.site-logo,
+.wordmark {
+  font-family: "Orbitron", Arial, sans-serif;
+  font-weight: 700;
+}
+
 .site-logo {
   float: left;
   margin-top: 9px;
   font-size: 16px;
-  font-weight: bold;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.2px;
   line-height: 36px;
   color: inherit;
   transition: color 0.35s ease;
@@ -232,12 +244,12 @@ textarea {
   }
 }
 
-/* 两种核心按钮：深色实心与白色描边 */
+/* 全站的实心按钮和描边按钮共用胶囊形轮廓。 */
 .btn {
   display: inline-block;
   min-width: 164px;
   padding: 11px 28px;
-  border-radius: 4px;
+  border-radius: 999px;
   font-size: 14px;
   font-weight: bold;
   text-align: center;
@@ -749,7 +761,7 @@ textarea {
 .exhibit-controls {
   width: 92%;
   max-width: 980px;
-  margin: 0 auto 64px;
+  margin: 0 auto 34px;
   text-align: center;
 }
 
@@ -812,9 +824,9 @@ textarea {
   width: 100%;
   max-width: 380px;
   height: 42px;
-  padding: 8px 14px;
+  padding: 8px 18px;
   border: 1px solid #d0d1d2;
-  border-radius: 4px;
+  border-radius: 999px;
   background-color: #ffffff;
   color: #171a20;
 }
@@ -822,6 +834,12 @@ textarea {
 .search-row input:focus {
   outline: none;
   border-color: #171a20;
+}
+
+#result-count {
+  margin: 10px 0 0;
+  color: #5c5e62;
+  font-size: 13px;
 }
 
 .exhibit-list {
@@ -840,7 +858,11 @@ textarea {
   width: 56%;
   margin: 0;
   overflow: hidden;
-  border-radius: 4px;
+}
+
+.exhibit-media img,
+.exhibit-media video {
+  border-radius: 14px;
 }
 
 .exhibit-media img {
@@ -976,9 +998,9 @@ textarea {
   width: 100%;
   height: 44px;
   margin-top: 8px;
-  padding: 8px 12px;
+  padding: 8px 14px;
   border: 1px solid #d0d1d2;
-  border-radius: 4px;
+  border-radius: 12px;
   background-color: #ffffff;
   color: #171a20;
 }
@@ -1087,10 +1109,10 @@ textarea {
 
 .quiz-option {
   display: block;
-  padding: 11px 14px;
+  padding: 11px 18px 11px 44px;
   margin-bottom: 8px;
   border: 1px solid #e5e5e5;
-  border-radius: 4px;
+  border-radius: 16px;
   font-size: 15px;
   color: #171a20;
   cursor: pointer;
@@ -1103,8 +1125,16 @@ textarea {
 }
 
 .quiz-option input {
-  margin-right: 8px;
-  vertical-align: middle;
+  float: left;
+  width: 16px;
+  height: 16px;
+  margin: 4px 0 0 -27px;
+  accent-color: #171a20;
+}
+
+.quiz-option.selected {
+  border-color: #171a20;
+  background-color: #f1f3f6;
 }
 
 .quiz-actions {
@@ -1121,7 +1151,7 @@ textarea {
   margin-top: 28px;
   padding: 24px;
   border: 1px solid #e5e5e5;
-  border-radius: 4px;
+  border-radius: 12px;
   background-color: #ffffff;
 }
 
@@ -1153,7 +1183,7 @@ textarea {
   margin-top: 8px;
   padding: 10px 12px;
   border: 1px solid #d0d1d2;
-  border-radius: 4px;
+  border-radius: 12px;
   background-color: #ffffff;
   color: #171a20;
   line-height: 1.6;
@@ -1338,7 +1368,7 @@ textarea {
     text-align: left;
     text-shadow: none;
     border: 0;
-    border-radius: 12px;
+    border-radius: 999px;
     background-color: transparent;
   }
 
@@ -1560,7 +1590,7 @@ textarea {
   }
 
   .exhibit-controls {
-    margin-bottom: 40px;
+    margin-bottom: 24px;
   }
 
   .filters button {
@@ -1743,7 +1773,7 @@ textarea {
   width: 28%;
   height: 130px;
   object-fit: cover;
-  border-radius: 8px;
+  border-radius: 12px;
 }
 
 .news-small > div {
@@ -1793,9 +1823,9 @@ textarea {
   width: 100%;
   overflow: hidden;
   margin-bottom: 10px;
-  padding: 12px 14px;
+  padding: 12px 20px;
   border: 1px solid #d0d1d2;
-  border-radius: 4px;
+  border-radius: 999px;
   background-color: #ffffff;
   color: #171a20;
   text-align: left;
@@ -1809,7 +1839,7 @@ textarea {
 
 .option-card.active {
   border: 2px solid #171a20;
-  padding: 11px 13px;
+  padding: 11px 19px;
   background-color: #fafafa;
 }
 
@@ -1938,7 +1968,7 @@ body[data-page="feedback"] {
     max-width: 100%;
     height: 44px;
     margin: 8px 0 0;
-    padding: 0 12px;
+    padding: 0 14px;
     text-align: center;
     line-height: 44px;
   }
@@ -2177,11 +2207,10 @@ body[data-page="feedback"] {
   to { transform: translateY(50px); }
 }
 
-/* 首页按钮增加胶囊轮廓和轻微上浮，保留黑白极简配色。 */
+/* 首页按钮悬停时轻微上浮。 */
 .home .btn {
   position: relative;
   overflow: hidden;
-  border-radius: 999px;
   transition: transform 0.25s, box-shadow 0.25s, background-color 0.25s, color 0.25s, opacity 0.25s;
 }
 
@@ -2515,13 +2544,14 @@ body[data-page="feedback"] {
   to { transform: translateX(-50%); }
 }
 
-.home-back-top {
+.back-top {
   position: fixed;
   right: 24px;
   bottom: 24px;
   z-index: 95;
   width: 48px;
   height: 48px;
+  font-size: 21px;
   padding: 0;
   border: 1px solid #171a2026;
   border-radius: 50%;
@@ -2537,16 +2567,21 @@ body[data-page="feedback"] {
   transition: opacity 0.3s, transform 0.3s, visibility 0.3s, background-color 0.3s, color 0.3s;
 }
 
-.home-back-top.show {
+.back-top.show {
   opacity: 1;
   visibility: visible;
   transform: translateY(0);
 }
 
-.home-back-top:hover {
+.back-top:hover {
   color: #ffffff;
   background: #171a20;
   transform: translateY(-3px);
+}
+
+/* 避开预约页和测试页底部的固定操作栏。 */
+.has-sticky-bar .back-top {
+  bottom: 88px;
 }
 
 @media (max-width: 900px) {
@@ -2637,7 +2672,7 @@ body[data-page="feedback"] {
     min-height: 100px;
   }
 
-  .home-back-top {
+  .back-top {
     right: 16px;
     bottom: 16px;
     width: 44px;
@@ -2735,7 +2770,7 @@ body[data-page="feedback"] {
   overflow-wrap: anywhere;
 }
 
-#visit-records, .quiz-result {
+#visit-quiz, #visit-records, .quiz-result {
   scroll-margin-top: 96px;
 }
 
@@ -3042,6 +3077,48 @@ body:not(.home) main,
   .slot-table th, .slot-table td {
     padding: 9px 5px;
     font-size: 14px;
+  }
+
+  /* 手机只把观察清单分为三段，开放时间表仍按行列阅读。 */
+  .observation-list,
+  .observation-list tbody,
+  .observation-list tr,
+  .observation-list th,
+  .observation-list td {
+    display: block;
+  }
+
+  .observation-list thead {
+    display: none;
+  }
+
+  .observation-list tr {
+    margin-bottom: 12px;
+    padding: 16px 18px;
+    background-color: #f2f6fb;
+    border-radius: 12px;
+  }
+
+  .observation-list th,
+  .observation-list td {
+    padding: 0;
+    border: 0;
+  }
+
+  .observation-list th {
+    float: left;
+    color: #171a20;
+    font-size: 17px;
+  }
+
+  .observation-list td:first-of-type {
+    text-align: right;
+    line-height: 32px;
+  }
+
+  .observation-list td:last-child {
+    clear: both;
+    padding-top: 6px;
   }
 
   .about-zones h3 {
@@ -3375,7 +3452,7 @@ body:not(.home) main,
   width: 28%;
   display: block;
   overflow: hidden;
-  border-radius: 8px;
+  border-radius: 12px;
 }
 
 .news-wrap .news-thumb-link img {
@@ -3580,6 +3657,10 @@ body:not(.home) main,
   transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
+.article-pager a[hidden] {
+  display: none;
+}
+
 .article-pager a:hover {
   border-color: #171a20;
   background-color: #ffffff;
@@ -3676,5 +3757,311 @@ body:not(.home) main,
 
   .article-rel-card strong {
     min-height: 0;
+  }
+}
+
+/* 跟随系统的深色外观。只换界面配色，不反转展品照片。 */
+@media (prefers-color-scheme: dark) {
+  body {
+    color-scheme: dark;
+    background-color: #101115;
+    color: #f3f5f8;
+  }
+
+  body:not(.home) main,
+  .home-discover,
+  .home-voices {
+    background-color: #101115;
+    background-image:
+      linear-gradient(transparent, #101115 380px),
+      radial-gradient(ellipse 46% 260px at center 110px, #101115 14%, transparent 100%),
+      radial-gradient(circle, #99b2de30 1px, transparent 1.2px),
+      linear-gradient(110deg, #17202d, #101115 52%, #171d27);
+  }
+
+  /* 页眉、抽屉和按钮 */
+  .site-header,
+  .over-hero.light-hero,
+  .home .site-header:not(.over-hero):not(.menu-open),
+  .site-header.menu-open,
+  .back-top {
+    color: #f5f7fa;
+    background-color: #1c1f25eb;
+    border-color: #ffffff24;
+    box-shadow: 0 8px 26px #00000033;
+  }
+
+  .nav-panel-inner, .site-nav.open {
+    color: #f5f7fa;
+    background-color: #1c1f25;
+    border-color: #363a42;
+    box-shadow: 0 12px 30px #00000040;
+  }
+
+  .site-nav > ul > li {
+    border-color: #424752;
+  }
+
+  .site-nav .nav-parent::after {
+    border-color: #b1bdcf;
+  }
+
+  .site-nav > ul > li > a,
+  .site-nav > ul > li > .nav-parent,
+  .over-hero.light-hero .site-nav > ul > li > a,
+  .over-hero.light-hero .site-nav > ul > li > .nav-parent,
+  .site-nav .sub-nav a {
+    color: #d7dbe4;
+  }
+
+  .site-nav > ul > li > a:hover,
+  .site-nav > ul > li > a.active,
+  .site-nav > ul > li > .nav-parent:hover,
+  .site-nav > ul > li > .nav-parent.active,
+  .site-nav > ul > li > .nav-parent[aria-expanded="true"],
+  .over-hero.light-hero .site-nav > ul > li > a:hover,
+  .over-hero.light-hero .site-nav > ul > li > a.active,
+  .over-hero.light-hero .site-nav > ul > li > .nav-parent:hover,
+  .over-hero.light-hero .site-nav > ul > li > .nav-parent[aria-expanded="true"],
+  .site-nav .sub-nav a:hover, .site-nav .sub-nav a:focus-visible,
+  .site-nav .sub-nav a.active {
+    background-color: #ffffff1a;
+    color: #ffffff;
+  }
+
+  .btn-light, .board .btn-light, .filters button {
+    background-color: #1c1f25;
+    border-color: #555c67;
+    color: #e1e5eb;
+  }
+
+  .btn-light:hover, .filters button:hover {
+    color: #ffffff;
+    background-color: #30343d;
+    border-color: #ced3dc;
+  }
+
+  .btn-dark, .board-rocket .btn-dark, .nav-cta, .nav-mobile-cta,
+  .filters button.active, .back-top:hover {
+    color: #101115;
+    background-color: #f3f5f8;
+    border-color: #f3f5f8;
+  }
+
+  .board-rocket .btn-dark:hover {
+    background-color: #d6dae1;
+  }
+
+  .site-footer, .image-note, .exhibit-tag, .page-intro p,
+  .exhibit-desc, .exhibit-detail p, .empty-tip, #result-count,
+  .record-info p, .record-status, .record-empty, .form-note,
+  .quiz-result p, #count-total, .feedback-item small,
+  .spec-item span, .option-meta, .hotspot-panel p, .sticky-summary p,
+  .visit-quiz-copy p, .visit-tip-card p, .visit-guide-link, .about-stat-card span,
+  .home-section-heading p, .home-stack-copy p, .home-feature-copy p,
+  .home-news-body p, .home-quote-card p, .home-quote-person small,
+  .home-section-kicker, .home-stack-number, .home-quote-mark,
+  .news-lead p, .news-small p, .news-wrap .news-links .news-sub-link,
+  .article-back a, .article-read, .pager-label {
+    color: #afb6c3;
+  }
+
+  .page-intro h1, .exhibit-info h2, .exhibit-detail strong, .detail-link a,
+  .visit-form label, .status-msg, .records-head, .record-info h3,
+  .quiz-item h2, .quiz-option, .quiz-result h3, .spec-item strong,
+  .option-card, .hotspot-panel h3, .sticky-summary strong, .info-section h2,
+  .info-section h3, .info-section summary, .observation-list th,
+  .visit-quiz-copy h2, .visit-tips h2, .visit-tip-card h3, .about-stat-card strong,
+  .home-news-all, .home-news-body h3, .home-news-body a,
+  .home-news-body .home-news-title-link, .news-wrap a:not(.btn),
+  .news-wrap .news-links .news-read-more, .news-wrap .news-links .news-sub-link:hover,
+  .article-back a:hover, .article-head h1, .article-body h2, .article-callout h3,
+  .article-pager a, .article-more h2, .article-rel-card {
+    color: #f3f5f8;
+  }
+
+  .info-wrap, .article-body, .article-lead, .article-callout ul,
+  .exhibit-detail ul, .frontier-intro p {
+    color: #cdd3dd;
+  }
+
+  .info-section a, .frontier-route a, .info-label, .visit-tip-card a,
+  .visit-guide-link a, .visit-quiz-kicker, .quiz-back a, .quiz-item.missing h2,
+  .news-wrap .news-meta time, .home-news .news-meta time,
+  .article-head .news-meta time, .article-rel-meta {
+    color: #9dbfff;
+  }
+
+  /* 分隔线与卡片 */
+  .site-footer, .exhibit-detail, .visit-form, .record-item, .quiz-item,
+  .feedback-item, .summary-card, .news-lead, .news-small, .spec-row,
+  .info-section, .info-section details, .slot-table th, .slot-table td,
+  .about-zones article, .visit-tips, .article-cta, .home-news {
+    border-color: #31353d;
+  }
+
+  .summary-card, .quiz-option, .quiz-result, .visit-quiz-card, .visit-tip-card,
+  .about-stat-card, .company-intro, .route-row article, .option-card,
+  .hotspot-panel, .article-callout, .article-pager a, .article-rel-card,
+  .news-lead, .home-stack-card, .home-quote-card, .home-news-card {
+    background-color: #1b1e24;
+    border-color: #373c46;
+  }
+
+  .frontier-intro {
+    background: linear-gradient(110deg, #1d2635, #171b22);
+    border-color: #373f50;
+  }
+
+  .news-tag, .slot-table thead {
+    background-color: #273142;
+    color: #dee9ff;
+  }
+
+  .hotspot-panel, .article-callout, .quiz-item.missing h2 {
+    border-left-color: #9dbfff;
+  }
+
+  .exhibit-info .spacex-wordmark {
+    filter: invert(1);
+  }
+
+  .hotspot-pin {
+    box-shadow: 0 2px 10px #00000052;
+  }
+
+  .hotspot-pin.active {
+    border-color: #ffffff;
+  }
+
+  .sticky-bar {
+    background-color: #191c22;
+    border-color: #373c46;
+    box-shadow: 0 -4px 16px #00000040;
+  }
+
+  /* 输入和选中状态 */
+  .visit-form input, .visit-form select, .visit-form textarea, .search-row input {
+    background-color: #1a1d23;
+    color: #f3f5f8;
+    border-color: #535a68;
+  }
+
+  input::placeholder, textarea::placeholder {
+    color: #a3acbb;
+  }
+
+  #visit-form select {
+    background-image: none;
+    -webkit-appearance: auto;
+    appearance: auto;
+    padding-right: 12px;
+  }
+
+  .visit-form input:focus, .visit-form select:focus, .visit-form textarea:focus,
+  .search-row input:focus, .article-rel-card:hover {
+    border-color: #cdd9f0;
+  }
+
+  .quiz-option input {
+    accent-color: #bdcfff;
+  }
+
+  .option-card:hover, .quiz-option:hover, .article-pager a:hover {
+    border-color: #888f9d;
+    background-color: #242832;
+  }
+
+  .option-card.active, .quiz-option.selected {
+    background-color: #2b3240;
+    border-color: #dde6f8;
+  }
+
+  /* 首页照片上的文字和按钮保留独立的明暗层次。 */
+  .home-scroll-progress span {
+    background: linear-gradient(90deg, #416ef4, #64cdfb);
+  }
+
+  .home-motion-stack, .home-feature, .home-news {
+    background: #14171d;
+  }
+
+  .home-text-link {
+    border-color: #d7dbe4;
+  }
+
+  .carousel-arrow, .carousel-dots {
+    background-color: #151923c9;
+    border-color: #ffffff4a;
+    box-shadow: 0 4px 14px #00000030;
+  }
+
+  .carousel-arrow:hover {
+    background-color: #30343d;
+    box-shadow: 0 5px 16px #00000055;
+  }
+
+  .carousel-arrow span {
+    border-color: #ffffff;
+  }
+
+  .carousel-dot {
+    border-color: #878f9f;
+    background-color: #878f9f;
+  }
+
+  .carousel-dot.active {
+    border-color: #ffffff;
+    background-color: #ffffff;
+  }
+
+  .home .home-card {
+    color: #ffffff;
+    background-color: #181e27;
+  }
+
+  .home .home-card::after {
+    background: linear-gradient(180deg, #090e19e8, #090e19bf 26%, #090e1912 58%, #090e197d);
+  }
+
+  /* 柔光留在展板上，白底照片随鼠标移动时也能融入背景。 */
+  .board-robot {
+    background-color: #10141c;
+    background-image:
+      radial-gradient(ellipse 39% 48% at 50% 56%, #e6edf7, #8392a9 36%, transparent 94%),
+      radial-gradient(circle, #a0bbe624 1px, transparent 1.2px);
+    background-size: 100% 100%, 24px 24px;
+  }
+
+  .robot-frame {
+    border-radius: 14px;
+    background: radial-gradient(ellipse 60% 100%, #e6edf7, #7f91aa 48%, #1b212d);
+  }
+
+  .board-robot .hero-media, .robot-product-photo {
+    mix-blend-mode: multiply;
+  }
+
+  .board-robot .board-head, .board-robot.active ~ .hero-scroll-cue {
+    color: #ffffff;
+    text-shadow: 0 1px 5px #090e19;
+  }
+
+  .board-robot.active ~ .hero-scroll-cue i {
+    background-color: #ffffff66;
+  }
+
+  .board-robot.active ~ .hero-scroll-cue i::after {
+    background-color: #ffffff;
+  }
+}
+
+@media (max-width: 768px) and (prefers-color-scheme: dark) {
+  .observation-list tr {
+    background-color: #1b1e24;
+  }
+
+  .observation-list th {
+    background-color: transparent;
   }
 }

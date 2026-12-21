@@ -1,6 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-labelledby="title">
-  <title id="title">OpenWorld 轨道标志</title>
-  <circle cx="24" cy="24" r="15.6" fill="none" stroke="#254dd4" stroke-width="7"/>
-  <ellipse cx="24" cy="24" rx="24" ry="7.6" transform="rotate(-32 24 24)" fill="none" stroke="#56c8ff" stroke-width="2.6"/>
-  <circle cx="42" cy="9" r="4" fill="#ff783e"/>
+  <title id="title">OpenWorld 探索之针</title>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="1" x2="1" y2="0">
+      <stop stop-color="#3558f5"/>
+      <stop offset="1" stop-color="#239cf8"/>
+    </linearGradient>
+  </defs>
+  <path d="M39 24A17 17 0 1 1 22 7" stroke="url(#sky)" stroke-width="8" fill="none"/>
+  <path d="M20 28L29 7L46 2L40 19Z" fill="#27b8ee"/>
 </svg>

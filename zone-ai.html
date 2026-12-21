@@ -5,14 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="在 OpenWorld 人工智能展区对照辅助驾驶画面，比较宇树 G1 与 Tesla Optimus，并点选图形芯片的不同部位。">
   <title>人工智能 · OpenWorld</title>
-  <link rel="icon" type="image/svg+xml" href="images/brand-mark.svg?v=ow">
-  <link rel="stylesheet" href="css/style.css?v=20261220-ow7">
-  <script src="js/main.js?v=20261220-ow7" defer></script>
+  <link rel="icon" type="image/svg+xml" href="images/brand-mark.svg?v=20261221-ow8">
+  <link rel="stylesheet" href="css/style.css?v=20261221-ow8">
+  <script src="js/main.js?v=20261221-ow8" defer></script>
 </head>
 <body data-page="zone-ai">
 <header class="site-header">
   <div class="header-inner">
-    <a class="site-logo" href="index.html"><img src="images/brand-mark.svg?v=ow" alt="" width="32" height="32">OpenWorld</a>
+    <a class="site-logo" href="index.html"><img src="images/brand-mark.svg?v=20261221-ow8" alt="" width="32" height="32">OpenWorld</a>
     <a class="nav-cta" href="visit.html">预约参观</a>
     <button type="button" class="menu-toggle" id="menu-toggle" aria-controls="site-nav" aria-expanded="false" aria-label="打开导航菜单"><span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span></button>
     <nav class="site-nav" id="site-nav" aria-label="主导航">
@@ -88,7 +88,9 @@
   <section class="exhibit-list" aria-labelledby="robot-title">
     <article class="exhibit-row" id="robot-compare">
       <figure class="exhibit-media">
-        <img id="robot-img" class="robot-product-photo" src="images/unitree-g1.jpg" alt="宇树 G1 人形机器人" decoding="async">
+        <div class="robot-frame">
+          <img id="robot-img" class="robot-product-photo" src="images/unitree-g1.jpg" alt="宇树 G1 人形机器人" decoding="async">
+        </div>
         <figcaption class="image-note">
           <span id="g1-note">图片来源 · <a href="https://shop.unitree.com/products/unitree-g1">宇树科技 G1 官方产品图</a></span>
           <span id="optimus-note" hidden>图片来源 · <a href="https://www.tesla.cn/we-robot">Tesla「We, Robot」</a></span>
@@ -169,6 +171,7 @@
   </section>
 </main>
 
+<button type="button" class="back-top" aria-label="返回顶部"><span aria-hidden="true">↑</span></button>
 <footer class="site-footer">Copyright © OpenWorld Company 2026 All rights reserved.</footer>
 </body>
 </html>
